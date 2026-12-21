@@ -105,6 +105,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .mbot p{margin:0 0 8px;font-size:14px;color:var(--mute);text-align:center}
 .mbot .btn{width:100%;background:var(--teal);color:var(--cream)}
 .t4upin{color:var(--red);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.phint{margin:8px 0 0;font-size:14px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -140,8 +141,9 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
     <label for="cam"><span data-t="takePhoto">Take a photo</span></label>
     <input id="cam" type="file" accept="image/*" capture="environment">
     <img id="thumb" alt="" hidden>
-    <button id="rmPhoto" hidden aria-label="Remove photo">✕</button>
+    <button id="rmPhoto" hidden aria-label="Noņemt foto">✕</button>
   </div>
+  <p class="phint" id="photoHint" hidden></p>
 
   <h2><span data-t="dir">Direction</span><small data-t="opt">optional</small></h2>
   <div class="chips" id="dirs"></div>
@@ -205,7 +207,7 @@ dirs:{up:"К курорту",down:"К Женеве",both:"В обе сторон
 chains:{tyres:"Зимней резины достаточно",rec:"Цепи рекомендованы",req:"Цепи обязательны",x4:"Только 4x4"},
 notes:{lane:"Открыта одна полоса",queue:"Длинная очередь",grit:"Работает техника",slow:"Ехать медленно",police:"На месте полиция",detour:"Есть объезд"},
 ev:{snow:"Снег на дороге",ice:"Гололёд",chains:"Нужны цепи",closed:"Дорога закрыта",accident:"ДТП",jam:"Пробка",works:"Дорожные работы",police:"Полиция",rock:"Камнепад",other:"Другое"}},
-lv:{insecure:"Atrašanās vieta strādā tikai, ja lapa atvērta caur saiti (https://…), nevis kā fails no telefona vai čata.",noLoc:"Atrašanās vieta netika atļauta.",failLoc:"Neizdevās noteikt atrašanās vietu.",retryAllow:"Atļaut atrašanās vietu",retryAgain:"Mēģināt vēlreiz",optGps:"Mana atrašanās vieta",optMap:"Atzīmēt kartē",optText:"Ierakstīt pašam",manualTitle:"Apraksti vietu",manualPh2:"piem. A40 virzienā uz Chamonix, tūlīt aiz Cluses izbrauktuves",save:"Saglabāt",cancel:"Atcelt",mapTitle:"Atzīmēt kartē",mapHint:"Pieskaries kartei, lai noliktu piespraudi. Velc to, lai precizētu.",mapUse:"Izmantot šo vietu",mapSearch:"Meklēt",searchPh:"Pilsēta, ceļš vai vieta",srcGps:"GPS",srcMap:"Piespraude",notFound:"Nekas netika atrasts",mapFail:"Karte neielādējās. Pārbaudi savienojumu.",s2:"Kur?",otherPh:"Ieraksti, kas notiek",permTitle:"Atļauj atrašanās vietu",permText:"T4U TRAFFIC katram brīdinājumam pievieno precīzu vietu un Google Maps saiti, lai tev nekas nav jāraksta.",permAllow:"Atļaut atrašanās vietu",permLater:"Vēlāk",locOff:"Atrašanās vieta izslēgta. Spied ⟳, lai atļautu, vai ieraksti vietu:",locDenied:"Atrašanās vieta bloķēta. iPhone: Iestatījumi → Privātums un drošība → Atrašanās vietas pakalpojumi → Safari vietnes → Lietotnes lietošanas laikā. Tad spied pogu vēlreiz. Vai atzīmē kartē.",tag:"Ceļu brīdinājumi Transfer4you šoferiem",s1:"Kas notiek?",photo:"Foto",opt:"nav obligāti",takePhoto:"Uzņemt foto",dir:"Virziens",more:"Ātrās piezīmes",addText:"Pievienot savu tekstu",send:"Sūtīt WhatsApp",copy:"Kopēt",
+lv:{photoCopied:"Foto nokopēts. WhatsApp čatā turi pirkstu uz teksta lauka un spied „Ielīmēt”.",photoHint:"Pēc „Sūtīt WhatsApp” atvērsies WhatsApp ar tekstu. Foto būs nokopēts: čatā turi pirkstu un spied „Ielīmēt”.",insecure:"Atrašanās vieta strādā tikai, ja lapa atvērta caur saiti (https://…), nevis kā fails no telefona vai čata.",noLoc:"Atrašanās vieta netika atļauta.",failLoc:"Neizdevās noteikt atrašanās vietu.",retryAllow:"Atļaut atrašanās vietu",retryAgain:"Mēģināt vēlreiz",optGps:"Mana atrašanās vieta",optMap:"Atzīmēt kartē",optText:"Ierakstīt pašam",manualTitle:"Apraksti vietu",manualPh2:"piem. A40 virzienā uz Chamonix, tūlīt aiz Cluses izbrauktuves",save:"Saglabāt",cancel:"Atcelt",mapTitle:"Atzīmēt kartē",mapHint:"Pieskaries kartei, lai noliktu piespraudi. Velc to, lai precizētu.",mapUse:"Izmantot šo vietu",mapSearch:"Meklēt",searchPh:"Pilsēta, ceļš vai vieta",srcGps:"GPS",srcMap:"Piespraude",notFound:"Nekas netika atrasts",mapFail:"Karte neielādējās. Pārbaudi savienojumu.",s2:"Kur?",otherPh:"Ieraksti, kas notiek",permTitle:"Atļauj atrašanās vietu",permText:"T4U TRAFFIC katram brīdinājumam pievieno precīzu vietu un Google Maps saiti, lai tev nekas nav jāraksta.",permAllow:"Atļaut atrašanās vietu",permLater:"Vēlāk",locOff:"Atrašanās vieta izslēgta. Spied ⟳, lai atļautu, vai ieraksti vietu:",locDenied:"Atrašanās vieta bloķēta. iPhone: Iestatījumi → Privātums un drošība → Atrašanās vietas pakalpojumi → Safari vietnes → Lietotnes lietošanas laikā. Tad spied pogu vēlreiz. Vai atzīmē kartē.",tag:"Ceļu brīdinājumi Transfer4you šoferiem",s1:"Kas notiek?",photo:"Foto",opt:"nav obligāti",takePhoto:"Uzņemt foto",dir:"Virziens",more:"Ātrās piezīmes",addText:"Pievienot savu tekstu",send:"Sūtīt WhatsApp",copy:"Kopēt",
 safety:"Braucot: lai pogas spiež pasažieris, vai ziņo, kad droši apstājies. Ārkārtas gadījumā: 112.",
 locating:"Nosaka atrašanās vietu…",locFail:"GPS nav pieejams. Mēģini vēlreiz vai atzīmē kartē.",accuracy:"precizitāte",manualPh:"piem. A40 aiz Cluses izbrauktuves",
 pick:"Izvēlies notikumu. Vieta tiek pievienota automātiski.",copied:"Nokopēts.",copyFail:"Kopēšana bloķēta: iezīmē tekstu.",shared:"Nosūtīts.",captionHint:"Teksts arī nokopēts: ielīmē, ja WhatsApp to nepievieno.",heading:"kurss",map:"Karte",reporter:"Transfer4you šoferis",
@@ -389,7 +391,7 @@ node(around:8000,${lat},${lon})[place~"^(city|town|village)$"][name];
 $("cam").addEventListener("change",async e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
   try{S.photo=await shrink(f,1600,.82)}catch(err){S.photo=f}
-  $("thumb").src=URL.createObjectURL(S.photo);$("thumb").hidden=false;$("rmPhoto").hidden=false;
+  $("thumb").src=URL.createObjectURL(S.photo);$("thumb").hidden=false;$("rmPhoto").hidden=false;$("photoHint").textContent=t("photoHint");$("photoHint").hidden=false;
   e.target.value="";
 });
 function shrink(file,max,q){return new Promise((res,rej)=>{
@@ -401,15 +403,29 @@ function shrink(file,max,q){return new Promise((res,rej)=>{
 
 /* ---------- sending ---------- */
 async function copyText(txt){try{await navigator.clipboard.writeText(txt);return true}catch(e){return false}}
-function reset(){S.ev=null;S.dir=null;S.chains=null;S.notes.clear();S.note="";$("note").value="";S.other="";$("other").value="";S.photo=null;$("thumb").hidden=true;$("rmPhoto").hidden=true;render()}
+function reset(){S.ev=null;S.dir=null;S.chains=null;S.notes.clear();S.note="";$("note").value="";S.other="";$("other").value="";S.photo=null;$("thumb").hidden=true;$("rmPhoto").hidden=true;$("photoHint").hidden=true;render()}
+function toPng(file){return new Promise((res,rej)=>{
+  const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=img.width;c.height=img.height;c.getContext("2d").drawImage(img,0,0);c.toBlob(b=>b?res(b):rej(),"image/png");URL.revokeObjectURL(img.src)};
+  img.onerror=rej;img.src=URL.createObjectURL(file)})}
 async function send(){
-  const txt=buildText();
-  if(S.photo&&navigator.canShare&&navigator.canShare({files:[S.photo]})){
-    const copied=await copyText(txt);
-    try{await navigator.share({files:[S.photo],text:txt});say(copied?"captionHint":"shared");reset();return}
-    catch(e){if(e.name==="AbortError")return}
+  const txt=buildText(),wa="https://wa.me/?text="+encodeURIComponent(txt);
+  if(S.photo){
+    /* 1) copy the photo, then open WhatsApp straight away with the text; the driver pastes the photo in the chat */
+    try{
+      if(!window.ClipboardItem||!navigator.clipboard?.write)throw 0;
+      await navigator.clipboard.write([new ClipboardItem({"image/png":toPng(S.photo)})]);
+      say("photoCopied");
+      setTimeout(()=>{location.href=wa},400);
+      setTimeout(reset,2500);return;
+    }catch(e){}
+    /* 2) fallback: the phone's share sheet */
+    if(navigator.canShare&&navigator.canShare({files:[S.photo]})){
+      const copied=await copyText(txt);
+      try{await navigator.share({files:[S.photo],text:txt});say(copied?"captionHint":"shared");reset();return}
+      catch(e){if(e.name==="AbortError")return}
+    }
   }
-  location.href="https://wa.me/?text="+encodeURIComponent(txt);
+  location.href=wa;
   setTimeout(reset,1500);
 }
 
@@ -430,7 +446,7 @@ document.addEventListener("click",async e=>{
   if(x.dataset.dir){S.dir=S.dir===x.dataset.dir?null:x.dataset.dir;render();return}
   if(x.dataset.ch){S.chains=S.chains===x.dataset.ch?null:x.dataset.ch;render();return}
   if(x.dataset.note){const n=x.dataset.note;S.notes.has(n)?S.notes.delete(n):S.notes.add(n);render();return}
-  if(x.id==="rmPhoto"){S.photo=null;$("thumb").hidden=true;x.hidden=true;return}
+  if(x.id==="rmPhoto"){S.photo=null;$("thumb").hidden=true;x.hidden=true;$("photoHint").hidden=true;return}
   if(x.id==="copy"){if(await copyText(buildText()))say("copied");else{say("copyFail","var(--red)");const r=document.createRange();r.selectNodeContents($("preview"));const s=getSelection();s.removeAllRanges();s.addRange(r)}return}
   if(x.id==="wa"){send();return}
 });
