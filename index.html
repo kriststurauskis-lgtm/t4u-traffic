@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="T4U TRAFFIC">
+<meta name="theme-color" content="#0b3536">
+<title>T4U TRAFFIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0b3536;--teal2:#134647;--cream:#fdf1c4;--bg:#f6f6f3;--card:#fff;--ink:#0b3536;--mute:#5e7272;--line:#dfe4e3;--red:#d7263d;--org:#ee7d1a;--amb:#d4a300;--blu:#2f7fc9;--grn:#2e9e5b}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--teal)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom));min-height:100vh}
+h1,h2{font-weight:400;line-height:1.05;margin:0}
+h2{font-family:"Source Sans 3",sans-serif;font-weight:700}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header{background:var(--teal);color:#fff;padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;gap:10px;padding-block:14px 18px}
+.brand{flex:1}
+header h1{font-family:"Gilda Display",Georgia,serif;font-size:clamp(24px,7vw,32px);white-space:nowrap;letter-spacing:.5px;color:var(--cream)}
+header h1 span{color:#fff}
+.sub{font-weight:300;font-size:15px;color:#cfe0df;margin-top:4px}
+.langs{display:flex;gap:4px}
+.langs button{border:1px solid #2c5d5e;background:transparent;color:#fff;border-radius:999px;min-width:42px;min-height:40px;font-weight:600;font-size:13px}
+.langs button[aria-pressed=true]{background:var(--cream);color:var(--teal);border-color:var(--cream)}
+
+.locopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;padding:10px 6px;border:2px solid transparent;border-radius:14px;background:var(--card);color:var(--teal);font-weight:700;font-size:14px;line-height:1.15;text-align:center;box-shadow:0 1px 3px rgba(11,53,54,.08)}
+.lo[aria-pressed=true]{background:var(--teal);color:var(--cream)}
+.loc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0 0;padding:16px;border-radius:16px;background:var(--card);box-shadow:0 10px 30px rgba(11,53,54,.18)}
+.loc .l1{font-weight:700;font-size:18px;line-height:1.25}
+.loc .l2{color:var(--mute);font-size:14px;margin-top:2px}
+.loc .l2 a{color:var(--teal);font-weight:700}
+.loc[hidden],.loc [hidden]{display:none}
+.loc .retry{grid-column:1/-1;min-height:52px;border-radius:999px;border:0;background:var(--teal);color:var(--cream);font-size:16px}
+.loc .l3{margin-top:4px;font-weight:600}
+.loc button{min-height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-weight:700;font-size:16px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mute);margin-inline-end:8px;vertical-align:1px}
+.dot.ok{background:var(--grn)}.dot.wait{background:var(--amb);animation:pulse 1s infinite alternate}.dot.bad{background:var(--red)}
+@keyframes pulse{to{opacity:.3}}
+#manual{width:100%;margin-top:8px;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:48px}
+
+h2{font-size:20px;margin:22px 0 10px}
+h2 small{font-weight:400;font-size:14px;color:var(--mute);margin-inline-start:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ev{display:flex;align-items:center;gap:10px;text-align:start;min-height:66px;padding:10px 12px;border:2px solid transparent;border-radius:12px;background:var(--card);font-weight:700;font-size:16px;line-height:1.15;box-shadow:0 1px 3px rgba(11,53,54,.08)}
+.ev i{flex:none;width:10px;align-self:stretch;border-radius:4px;background:var(--c)}
+.ev[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;min-height:44px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--teal);color:var(--cream);border-color:var(--teal)}
+
+.photo{display:flex;gap:10px;align-items:center}
+.photo label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;flex:1;border:2px dashed var(--teal);border-radius:12px;font-weight:700;cursor:pointer;background:var(--card)}
+.photo input{position:absolute;opacity:0;width:1px;height:1px}
+.photo img{width:72px;height:56px;object-fit:cover;border-radius:10px}
+.photo button{min-height:56px;min-width:56px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-weight:700}
+
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+#note{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:48px}
+.preview{margin-top:20px;padding:16px;border-radius:14px;background:var(--teal);color:#e3eeed;white-space:pre-wrap;font-size:15px}
+.safety{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--cream);color:var(--teal);font-size:15px;font-weight:600}
+
+.send{position:fixed;left:0;right:0;bottom:0;background:var(--teal);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.send .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:999px;border:0;font-weight:700;font-size:18px;padding:0 20px;text-decoration:none}
+.btn.wa{background:var(--cream);color:var(--teal)}
+.btn.sec{background:transparent;color:#fff;border:1px solid #4a7778;font-size:16px}
+.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+#msg{grid-column:1/-1;font-weight:600;font-size:14px;min-height:0;text-align:center;color:var(--cream)!important}
+.other{width:100%;margin-top:8px;font-size:17px;padding:14px;border:2px solid var(--teal);border-radius:12px;background:var(--card);min-height:52px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(11,53,54,.72);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet[hidden]{display:none}
+.sheet .card{width:100%;max-width:460px;background:var(--card);border-radius:20px;padding:24px 20px 14px;text-align:center}
+.sheet .pin{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--teal);color:var(--cream);display:grid;place-items:center}
+.sheet h2{font-family:"Gilda Display",Georgia,serif;font-weight:400;font-size:26px;margin:0 0 8px}
+.sheet p{margin:0 0 18px;color:var(--mute)}
+.sheet .btn{width:100%;background:var(--teal);color:var(--cream)}
+.sheet .later{margin-top:6px;min-height:48px;width:100%;border:0;background:none;font-weight:600;color:var(--mute)}
+#manualTxt{width:100%;font-size:17px;padding:12px;border:2px solid var(--teal);border-radius:12px;margin:4px 0 14px;resize:vertical;font-family:inherit}
+.msheet{position:fixed;inset:0;z-index:30;background:var(--card);display:flex;flex-direction:column}
+.msheet[hidden]{display:none}
+.mtop{background:var(--teal);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mhead h2{font-family:"Gilda Display",Georgia,serif;font-weight:400;font-size:24px;margin:0;color:var(--cream)}
+.mhead .x{min-width:44px;min-height:44px;border-radius:50%;border:1px solid #4a7778;background:none;color:#fff;font-size:18px}
+.msearch{display:flex;gap:6px;margin-top:10px}
+.msearch input{flex:1;font-size:16px;padding:10px 12px;border-radius:999px;border:0;min-height:46px}
+.msearch button{min-height:46px;padding:0 16px;border-radius:999px;border:0;background:var(--cream);color:var(--teal);font-weight:700}
+#map{flex:1;min-height:200px;background:#e8ecea}
+.mbot{padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.mbot p{margin:0 0 8px;font-size:14px;color:var(--mute);text-align:center}
+.mbot .btn{width:100%;background:var(--teal);color:var(--cream)}
+.t4upin{color:var(--red);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><h1>T4U <span>TRAFFIC</span></h1><div class="sub" data-t="tag">Road alerts for Transfer4you drivers</div></div>
+</div></header>
+
+<main class="wrap">
+
+  <h2 data-t="s1">What's happening?</h2>
+  <div class="grid" id="events"></div>
+  <input id="other" type="text" maxlength="80" class="other" hidden>
+
+  <h2 data-t="s2">Where?</h2>
+  <div class="locopts">
+    <button class="lo" id="optGps" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-t="optGps"></span></button>
+    <button class="lo" id="optMap" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span data-t="optMap"></span></button>
+    <button class="lo" id="optText" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg><span data-t="optText"></span></button>
+  </div>
+  <section class="loc" id="locCard" aria-live="polite" hidden>
+    <div>
+      <div class="l1" id="locRow"><span class="dot" id="dot"></span><span id="locMain"></span></div>
+      <div class="l2" id="locSub"></div>
+      <div class="l3" id="locManual" hidden></div>
+    </div>
+    <button id="locClear" aria-label="Notīrīt">✕</button>
+    <button id="locRetry" class="retry" hidden></button>
+  </section>
+
+  <h2><span data-t="photo">Photo</span><small data-t="opt">optional</small></h2>
+  <div class="photo">
+    <label for="cam"><span data-t="takePhoto">Take a photo</span></label>
+    <input id="cam" type="file" accept="image/*" capture="environment">
+    <img id="thumb" alt="" hidden>
+    <button id="rmPhoto" hidden aria-label="Remove photo">✕</button>
+  </div>
+
+  <h2><span data-t="dir">Direction</span><small data-t="opt">optional</small></h2>
+  <div class="chips" id="dirs"></div>
+
+
+  <details>
+    <summary data-t="addText">Add your own text</summary>
+    <input id="note" type="text" maxlength="200">
+  </details>
+
+  <div class="preview" id="preview"></div>
+  <div class="safety" data-t="safety"></div>
+</main>
+
+<div class="sheet" id="txtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="txtT"><div class="card">
+  <h2 id="txtT" data-t="manualTitle"></h2>
+  <textarea id="manualTxt" maxlength="160" rows="3"></textarea>
+  <button class="btn wa" id="txtSave" data-t="save"></button>
+  <button class="later" id="txtCancel" data-t="cancel"></button>
+</div></div>
+
+<div class="msheet" id="mapSheet" hidden role="dialog" aria-modal="true" aria-labelledby="mapT">
+  <div class="mtop">
+    <div class="mhead"><h2 id="mapT" data-t="mapTitle"></h2><button class="x" id="mapCancel" aria-label="Close">✕</button></div>
+    <form class="msearch" id="mapSearch"><input id="mapQ" type="search" autocomplete="off"><button data-t="mapSearch"></button></form>
+  </div>
+  <div id="map"></div>
+  <div class="mbot"><p id="mapHint" data-t="mapHint"></p><button class="btn wa" id="mapUse" aria-disabled="true" data-t="mapUse"></button></div>
+</div>
+
+<div class="send"><div class="wrap">
+  <button class="btn wa" id="wa" aria-disabled="true" data-t="send">Send to WhatsApp</button>
+  <button class="btn sec" id="copy" aria-disabled="true" data-t="copy">Copy</button>
+  <div id="msg" role="status"></div>
+</div></div>
+
+<script>
+{
+const T={
+en:{optGps:"My location",optMap:"Pick on map",optText:"Type it",manualTitle:"Describe the place",manualPh2:"e.g. A40 towards Chamonix, just after the Cluses exit",save:"Save",cancel:"Cancel",mapTitle:"Pick on map",mapHint:"Tap the map to drop a pin. Drag it to adjust.",mapUse:"Use this place",mapSearch:"Search",searchPh:"Town, road or place",srcGps:"GPS",srcMap:"Map pin",notFound:"Nothing found",mapFail:"Map could not load. Check your connection.",s2:"Where?",otherPh:"Write what's happening",permTitle:"Allow your location",permText:"T4U TRAFFIC adds your exact location and a Google Maps link to every alert, so you never have to type where you are.",permAllow:"Allow location",permLater:"Not now",locOff:"Location is off. Tap ⟳ to allow it, or type the place:",locDenied:"Location is blocked. On iPhone: Settings → Privacy & Security → Location Services → Safari Websites → While Using the App. Then tap the button again. Or pick it on the map.",tag:"Road alerts for Transfer4you drivers",s1:"What's happening?",photo:"Photo",opt:"optional",takePhoto:"Take a photo",dir:"Direction",more:"Quick notes",addText:"Add your own text",send:"Send to WhatsApp",copy:"Copy",
+safety:"Driving: let a passenger tap, or report when stopped safely. Emergency: 112.",
+locating:"Finding your location…",locFail:"Could not get GPS. Try again, or pick it on the map.",accuracy:"accuracy",manualPh:"e.g. A40 after Cluses exit",
+pick:"Tap an event. Location is added automatically.",copied:"Copied.",copyFail:"Copy blocked: select the preview text.",shared:"Sent.",captionHint:"Text copied too: paste it if WhatsApp drops the caption.",heading:"heading",map:"Map",reporter:"Transfer4you driver",
+dirs:{up:"Towards resort",down:"Towards Geneva",both:"Both ways"},
+chains:{tyres:"Winter tyres OK",rec:"Chains recommended",req:"Chains required",x4:"4x4 only"},
+notes:{lane:"One lane open",queue:"Long queue",grit:"Gritters working",slow:"Drive slowly",police:"Police on site",detour:"Detour in place"},
+ev:{snow:"Snow on road",ice:"Black ice",chains:"Chains required",closed:"Road closed",accident:"Accident",jam:"Traffic jam",works:"Roadworks",police:"Police check",rock:"Rockfall",other:"Something else"}},
+fr:{optGps:"Ma position",optMap:"Choisir sur la carte",optText:"Écrire",manualTitle:"Décrivez le lieu",manualPh2:"ex. A40 vers Chamonix, juste après la sortie Cluses",save:"Enregistrer",cancel:"Annuler",mapTitle:"Choisir sur la carte",mapHint:"Touchez la carte pour poser une épingle. Faites-la glisser pour ajuster.",mapUse:"Utiliser ce lieu",mapSearch:"Chercher",searchPh:"Ville, route ou lieu",srcGps:"GPS",srcMap:"Épingle",notFound:"Aucun résultat",mapFail:"La carte ne se charge pas. Vérifiez la connexion.",s2:"Où ?",otherPh:"Décrivez ce qui se passe",permTitle:"Autoriser la localisation",permText:"T4U TRAFFIC ajoute votre position exacte et un lien Google Maps à chaque alerte : plus besoin d'écrire où vous êtes.",permAllow:"Autoriser la localisation",permLater:"Plus tard",locOff:"Localisation désactivée. Appuyez sur ⟳ pour l'autoriser, ou tapez le lieu :",locDenied:"Localisation bloquée. Sur iPhone : Réglages → Confidentialité et sécurité → Service de localisation → Sites web Safari → Lorsque l'app est active. Puis réessayez. Ou choisissez sur la carte.",tag:"Alertes routières des chauffeurs Transfer4you",s1:"Que se passe-t-il ?",photo:"Photo",opt:"facultatif",takePhoto:"Prendre une photo",dir:"Sens",more:"Notes rapides",addText:"Ajouter un texte",send:"Envoyer sur WhatsApp",copy:"Copier",
+safety:"En conduisant : laissez un passager appuyer, ou signalez à l'arrêt. Urgence : 112.",
+locating:"Localisation en cours…",locFail:"GPS indisponible. Réessayez ou choisissez sur la carte.",accuracy:"précision",manualPh:"ex. A40 après la sortie Cluses",
+pick:"Choisissez un événement. Le lieu est ajouté automatiquement.",copied:"Copié.",copyFail:"Copie bloquée : sélectionnez le texte.",shared:"Envoyé.",captionHint:"Texte copié aussi : collez-le si WhatsApp perd la légende.",heading:"cap",map:"Carte",reporter:"Chauffeur Transfer4you",
+dirs:{up:"Vers la station",down:"Vers Genève",both:"Les deux sens"},
+chains:{tyres:"Pneus hiver OK",rec:"Chaînes conseillées",req:"Chaînes obligatoires",x4:"4x4 uniquement"},
+notes:{lane:"Une voie ouverte",queue:"Longue file",grit:"Saleuses en action",slow:"Roulez lentement",police:"Police sur place",detour:"Déviation en place"},
+ev:{snow:"Neige sur la route",ice:"Verglas",chains:"Chaînes obligatoires",closed:"Route fermée",accident:"Accident",jam:"Bouchon",works:"Travaux",police:"Contrôle de police",rock:"Chute de pierres",other:"Autre chose"}},
+ru:{optGps:"Моё местоположение",optMap:"Отметить на карте",optText:"Написать",manualTitle:"Опишите место",manualPh2:"напр. A40 в сторону Шамони, сразу после съезда Cluses",save:"Сохранить",cancel:"Отмена",mapTitle:"Отметить на карте",mapHint:"Нажмите на карту, чтобы поставить метку. Перетащите для точности.",mapUse:"Выбрать это место",mapSearch:"Найти",searchPh:"Город, дорога или место",srcGps:"GPS",srcMap:"Метка",notFound:"Ничего не найдено",mapFail:"Карта не загрузилась. Проверьте связь.",s2:"Где?",otherPh:"Опишите, что случилось",permTitle:"Разрешите геолокацию",permText:"T4U TRAFFIC добавляет точное место и ссылку Google Maps в каждое сообщение — писать, где вы, не нужно.",permAllow:"Разрешить геолокацию",permLater:"Не сейчас",locOff:"Геолокация выключена. Нажмите ⟳, чтобы разрешить, или введите место:",locDenied:"Геолокация заблокирована. На iPhone: Настройки → Конфиденциальность и безопасность → Службы геолокации → Сайты Safari → При использовании. Затем повторите. Или отметьте на карте.",tag:"Дорожные оповещения водителей Transfer4you",s1:"Что случилось?",photo:"Фото",opt:"необязательно",takePhoto:"Сделать фото",dir:"Направление",more:"Быстрые заметки",addText:"Добавить свой текст",send:"Отправить в WhatsApp",copy:"Копировать",
+safety:"За рулём: пусть нажимает пассажир, или сообщайте на остановке. Экстренная служба: 112.",
+locating:"Определяю местоположение…",locFail:"GPS недоступен. Повторите или отметьте на карте.",accuracy:"точность",manualPh:"напр. A40 после съезда Cluses",
+pick:"Выберите событие. Место добавится автоматически.",copied:"Скопировано.",copyFail:"Копирование заблокировано: выделите текст.",shared:"Отправлено.",captionHint:"Текст тоже скопирован: вставьте, если WhatsApp потеряет подпись.",heading:"курс",map:"Карта",reporter:"Водитель Transfer4you",
+dirs:{up:"К курорту",down:"К Женеве",both:"В обе стороны"},
+chains:{tyres:"Зимней резины достаточно",rec:"Цепи рекомендованы",req:"Цепи обязательны",x4:"Только 4x4"},
+notes:{lane:"Открыта одна полоса",queue:"Длинная очередь",grit:"Работает техника",slow:"Ехать медленно",police:"На месте полиция",detour:"Есть объезд"},
+ev:{snow:"Снег на дороге",ice:"Гололёд",chains:"Нужны цепи",closed:"Дорога закрыта",accident:"ДТП",jam:"Пробка",works:"Дорожные работы",police:"Полиция",rock:"Камнепад",other:"Другое"}},
+lv:{insecure:"Atrašanās vieta strādā tikai, ja lapa atvērta caur saiti (https://…), nevis kā fails no telefona vai čata.",noLoc:"Atrašanās vieta netika atļauta.",failLoc:"Neizdevās noteikt atrašanās vietu.",retryAllow:"Atļaut atrašanās vietu",retryAgain:"Mēģināt vēlreiz",optGps:"Mana atrašanās vieta",optMap:"Atzīmēt kartē",optText:"Ierakstīt pašam",manualTitle:"Apraksti vietu",manualPh2:"piem. A40 virzienā uz Chamonix, tūlīt aiz Cluses izbrauktuves",save:"Saglabāt",cancel:"Atcelt",mapTitle:"Atzīmēt kartē",mapHint:"Pieskaries kartei, lai noliktu piespraudi. Velc to, lai precizētu.",mapUse:"Izmantot šo vietu",mapSearch:"Meklēt",searchPh:"Pilsēta, ceļš vai vieta",srcGps:"GPS",srcMap:"Piespraude",notFound:"Nekas netika atrasts",mapFail:"Karte neielādējās. Pārbaudi savienojumu.",s2:"Kur?",otherPh:"Ieraksti, kas notiek",permTitle:"Atļauj atrašanās vietu",permText:"T4U TRAFFIC katram brīdinājumam pievieno precīzu vietu un Google Maps saiti, lai tev nekas nav jāraksta.",permAllow:"Atļaut atrašanās vietu",permLater:"Vēlāk",locOff:"Atrašanās vieta izslēgta. Spied ⟳, lai atļautu, vai ieraksti vietu:",locDenied:"Atrašanās vieta bloķēta. iPhone: Iestatījumi → Privātums un drošība → Atrašanās vietas pakalpojumi → Safari vietnes → Lietotnes lietošanas laikā. Tad spied pogu vēlreiz. Vai atzīmē kartē.",tag:"Ceļu brīdinājumi Transfer4you šoferiem",s1:"Kas notiek?",photo:"Foto",opt:"nav obligāti",takePhoto:"Uzņemt foto",dir:"Virziens",more:"Ātrās piezīmes",addText:"Pievienot savu tekstu",send:"Sūtīt WhatsApp",copy:"Kopēt",
+safety:"Braucot: lai pogas spiež pasažieris, vai ziņo, kad droši apstājies. Ārkārtas gadījumā: 112.",
+locating:"Nosaka atrašanās vietu…",locFail:"GPS nav pieejams. Mēģini vēlreiz vai atzīmē kartē.",accuracy:"precizitāte",manualPh:"piem. A40 aiz Cluses izbrauktuves",
+pick:"Izvēlies notikumu. Vieta tiek pievienota automātiski.",copied:"Nokopēts.",copyFail:"Kopēšana bloķēta: iezīmē tekstu.",shared:"Nosūtīts.",captionHint:"Teksts arī nokopēts: ielīmē, ja WhatsApp to nepievieno.",heading:"kurss",map:"Karte",reporter:"Transfer4you šoferis",
+dirs:{up:"Uz kūrortu",down:"Uz Ženēvu",both:"Abos virzienos"},
+chains:{tyres:"Ziemas riepas pietiek",rec:"Ķēdes ieteicamas",req:"Ķēdes obligātas",x4:"Tikai 4x4"},
+notes:{lane:"Atvērta viena josla",queue:"Gara rinda",grit:"Strādā kaisītāji",slow:"Brauciet lēni",police:"Policija uz vietas",detour:"Ir apbraucamais ceļš"},
+ev:{snow:"Sniegs uz ceļa",ice:"Apledojums",chains:"Ķēdes obligātas",closed:"Ceļš slēgts",accident:"Avārija",jam:"Sastrēgums",works:"Ceļa darbi",police:"Policijas kontrole",rock:"Akmeņu nogruvums",other:"Kaut kas cits"}}
+};
+const SEV={tea:"var(--teal)",red:"var(--red)",org:"var(--org)",amb:"var(--amb)",blu:"var(--blu)",grn:"var(--grn)"};
+const EVENTS=[["closed","red"],["accident","red"],["chains","org"],["ice","org"],["rock","org"],["snow","amb"],["jam","blu"],["works","blu"],["police","blu"],["other","tea"]];
+const EMO={closed:"⛔",accident:"🚨",chains:"⛓",ice:"🧊",rock:"🪨",snow:"❄️",jam:"🚗",works:"🚧",police:"👮",other:"⚠️"};
+const COMPASS=["N","NE","E","SE","S","SW","W","NW"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let saved={};try{saved=JSON.parse(localStorage.getItem("t4utraffic")||"{}")}catch(e){}
+const S={lang:"lv",ev:null,dir:null,chains:null,notes:new Set(),note:"",other:"",pos:null,src:"",place:"",geoState:"off",geoErr:"",manual:"",photo:null};
+const t=k=>T[S.lang][k]??T.en[k];
+
+/* ---------- rendering ---------- */
+function render(){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  $("events").innerHTML=EVENTS.map(([k,s])=>`<button class="ev" data-ev="${k}" style="--c:${SEV[s]}" aria-pressed="${S.ev===k}"><i></i>${esc(T[S.lang].ev[k])}</button>`).join("");
+  $("dirs").innerHTML=Object.keys(T.en.dirs).map(d=>`<button class="chip" data-dir="${d}" aria-pressed="${S.dir===d}">${esc(T[S.lang].dirs[d])}</button>`).join("");
+  $("manualTxt").placeholder=t("manualPh2");$("mapQ").placeholder=t("searchPh");$("other").placeholder=t("otherPh");
+  renderLoc();renderPreview();
+}
+function mapsUrl(){return S.pos?`https://www.google.com/maps/search/?api=1&query=${S.pos.lat.toFixed(5)},${S.pos.lon.toFixed(5)}`:""}
+function renderLoc(){
+  $("locRetry").hidden=true;
+  const busy=S.geoState==="wait",err=S.geoState==="denied"||S.geoState==="fail"||S.geoState==="insecure",man=S.manual.trim();
+  $("optGps").setAttribute("aria-pressed",String(S.src==="gps"&&!!S.pos));
+  $("optMap").setAttribute("aria-pressed",String(S.src==="map"&&!!S.pos));
+  $("optText").setAttribute("aria-pressed",String(!!man));
+  $("locCard").hidden=!(S.pos||man||busy||err);
+  $("locRow").hidden=!(S.pos||busy||err);
+  const dot=$("dot"),main=$("locMain"),sub=$("locSub");
+  $("locManual").hidden=!man;$("locManual").textContent=man?"✏️ "+man:"";
+  sub.textContent="";
+  if(busy){dot.className="dot wait";main.textContent=t("locating");return}
+  if(err&&!S.pos){dot.className="dot bad";if(S.geoState==="insecure"){main.textContent=t("insecure");return}
+    main.textContent=t(S.geoState==="denied"?"noLoc":"failLoc")+(S.geoErr?` (kods ${S.geoErr})`:"");$("locRetry").hidden=false;$("locRetry").textContent=t(S.geoState==="denied"?"retryAllow":"retryAgain");return}
+  if(S.pos){
+    dot.className="dot ok";
+    main.textContent=S.place||`${S.pos.lat.toFixed(5)}, ${S.pos.lon.toFixed(5)}`;
+    const bits=[esc(t(S.src==="map"?"srcMap":"srcGps"))];
+    if(S.pos.acc!=null)bits.push(`±${Math.round(S.pos.acc)} m`);
+    if(S.pos.head!=null)bits.push(`${esc(t("heading"))} ${COMPASS[Math.round(S.pos.head/45)%8]}`);
+    bits.push(`<a href="${mapsUrl()}" target="_blank" rel="noopener">${esc(t("map"))}</a>`);
+    sub.innerHTML=bits.join(" · ");
+  }
+}
+function hasLoc(){return !!S.pos||!!S.manual.trim()}
+function buildText(){
+  const L=T[S.lang],lines=[];
+  lines.push(`${EMO[S.ev]} ${(S.ev==="other"?(S.other.trim()||L.ev.other):L.ev[S.ev]).toUpperCase()}`);
+  if(S.pos){lines.push(`📍 ${S.place||`${S.pos.lat.toFixed(5)}, ${S.pos.lon.toFixed(5)}`}`)}
+  if(S.manual.trim())lines.push(`📝 ${S.manual.trim()}`);
+  const dir=[S.dir?L.dirs[S.dir]:"",S.pos&&S.pos.head!=null?`${L.heading} ${COMPASS[Math.round(S.pos.head/45)%8]}`:""].filter(Boolean).join(" · ");
+  if(dir)lines.push(`🧭 ${dir}`);
+  if(S.chains)lines.push(`🛞 ${L.chains[S.chains]}`);
+  const notes=[...S.notes].map(n=>L.notes[n]);if(S.note.trim())notes.push(S.note.trim());
+  if(notes.length)lines.push(`💬 ${notes.join(", ")}`);
+  if(S.pos)lines.push(`🗺 ${mapsUrl()}`);
+  const d=new Date();lines.push(`🕒 ${d.toLocaleTimeString(S.lang,{hour:"2-digit",minute:"2-digit"})}`);
+  lines.push(`— T4U TRAFFIC · ${L.reporter}`);
+  return lines.join("\n");
+}
+function renderPreview(){
+  const ok=!!S.ev&&hasLoc()&&(S.ev!=="other"||!!S.other.trim());
+  $("other").hidden=S.ev!=="other";
+  $("preview").textContent=S.ev?buildText():t("pick");
+  ["wa","copy"].forEach(id=>$(id).setAttribute("aria-disabled",String(!ok)));
+}
+function say(k,color){const m=$("msg");m.textContent=t(k);clearTimeout(say.tm);say.tm=setTimeout(()=>m.textContent="",7000)}
+
+/* ---------- location ---------- */
+let geoAbort=null;
+function locate(){
+  if(!window.isSecureContext){S.geoState="insecure";renderLoc();return}
+  if(!("geolocation" in navigator)){S.geoState="fail";S.geoErr="nav";renderLoc();return}
+  S.geoState="wait";S.geoErr="";renderLoc();
+  const ok=async p=>{
+    const c=p.coords;
+    S.pos={lat:c.latitude,lon:c.longitude,acc:c.accuracy,head:(c.heading!=null&&!isNaN(c.heading)&&c.speed>2)?c.heading:null};
+    S.geoState="ok";S.src="gps";try{localStorage.setItem("t4uLoc","1")}catch(e){}renderLoc();renderPreview();
+    await reverse();
+  };
+  const bad=err=>{S.geoState=err.code===1?"denied":"fail";S.geoErr=String(err.code||"");renderLoc();renderPreview()};
+  // 1st try: precise GPS. If GPS is slow or unavailable, fall back to network location.
+  navigator.geolocation.getCurrentPosition(ok,err=>{
+    if(err.code===1)return bad(err);
+    navigator.geolocation.getCurrentPosition(ok,bad,{enableHighAccuracy:false,timeout:20000,maximumAge:120000});
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+}
+async function reverse(){
+  if(!S.pos)return;
+  geoAbort?.abort();geoAbort=new AbortController();const tm=setTimeout(()=>geoAbort.abort(),7000);
+  try{
+    const u=`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&addressdetails=1&namedetails=1&accept-language=${S.lang==="ru"?"en":S.lang==="lv"?"en":S.lang}&lat=${S.pos.lat}&lon=${S.pos.lon}`;
+    const r=await fetch(u,{signal:geoAbort.signal,headers:{"Accept":"application/json"}});
+    const j=await r.json();const a=j.address||{};
+    const ref=j.namedetails?.ref||"";
+    const roadTxt=[...new Set([ref,a.road].filter(Boolean))].join(" ");
+    const town=a.village||a.town||a.city||a.hamlet||a.suburb||a.municipality||"";
+    const area=a.county||a.state||"";
+    S.place=[roadTxt,town,a.postcode,(!town?area:"")].filter(Boolean).join(", ")||j.display_name||"";
+  }catch(e){/* keep coordinates only */}
+  clearTimeout(tm);renderLoc();renderPreview();
+}
+
+/* ---------- photo ---------- */
+$("cam").addEventListener("change",async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{S.photo=await shrink(f,1600,.82)}catch(err){S.photo=f}
+  $("thumb").src=URL.createObjectURL(S.photo);$("thumb").hidden=false;$("rmPhoto").hidden=false;
+  e.target.value="";
+});
+function shrink(file,max,q){return new Promise((res,rej)=>{
+  const img=new Image();img.onload=()=>{
+    const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");
+    c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    c.toBlob(b=>b?res(new File([b],"t4u-traffic.jpg",{type:"image/jpeg"})):rej(),"image/jpeg",q);URL.revokeObjectURL(img.src)};
+  img.onerror=rej;img.src=URL.createObjectURL(file)})}
+
+/* ---------- sending ---------- */
+async function copyText(txt){try{await navigator.clipboard.writeText(txt);return true}catch(e){return false}}
+function reset(){S.ev=null;S.dir=null;S.chains=null;S.notes.clear();S.note="";$("note").value="";S.other="";$("other").value="";S.photo=null;$("thumb").hidden=true;$("rmPhoto").hidden=true;render()}
+async function send(){
+  const txt=buildText();
+  if(S.photo&&navigator.canShare&&navigator.canShare({files:[S.photo]})){
+    const copied=await copyText(txt);
+    try{await navigator.share({files:[S.photo],text:txt});say(copied?"captionHint":"shared");reset();return}
+    catch(e){if(e.name==="AbortError")return}
+  }
+  location.href="https://wa.me/?text="+encodeURIComponent(txt);
+  setTimeout(reset,1500);
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",async e=>{
+  const x=e.target.closest("button");if(!x)return;
+  if(x.dataset.l){S.lang=x.dataset.l;try{localStorage.setItem("t4utraffic",JSON.stringify({lang:S.lang}))}catch(e){}render();if(S.pos)reverse();return}
+  if(x.dataset.ev){S.ev=S.ev===x.dataset.ev?null:x.dataset.ev;render();if(S.ev==="other")$("other").focus();return}
+  if(x.id==="optGps"){locate();return}
+  if(x.id==="locRetry"){if(S.geoState==="denied"){try{sessionStorage.setItem("t4uAsk","1")}catch(e){}location.reload()}else locate();return}
+  if(x.id==="optText"){$("manualTxt").value=S.manual;$("txtSheet").hidden=false;$("manualTxt").focus();return}
+  if(x.id==="txtSave"){S.manual=$("manualTxt").value;$("txtSheet").hidden=true;renderLoc();renderPreview();return}
+  if(x.id==="txtCancel"){$("txtSheet").hidden=true;return}
+  if(x.id==="optMap"){openMap();return}
+  if(x.id==="mapCancel"){$("mapSheet").hidden=true;return}
+  if(x.id==="mapUse"){useMap();return}
+  if(x.id==="locClear"){S.pos=null;S.place="";S.src="";S.manual="";S.geoState="off";renderLoc();renderPreview();return}
+  if(x.dataset.dir){S.dir=S.dir===x.dataset.dir?null:x.dataset.dir;render();return}
+  if(x.dataset.ch){S.chains=S.chains===x.dataset.ch?null:x.dataset.ch;render();return}
+  if(x.dataset.note){const n=x.dataset.note;S.notes.has(n)?S.notes.delete(n):S.notes.add(n);render();return}
+  if(x.id==="rmPhoto"){S.photo=null;$("thumb").hidden=true;x.hidden=true;return}
+  if(x.id==="copy"){if(await copyText(buildText()))say("copied");else{say("copyFail","var(--red)");const r=document.createRange();r.selectNodeContents($("preview"));const s=getSelection();s.removeAllRanges();s.addRange(r)}return}
+  if(x.id==="wa"){send();return}
+});
+$("other").addEventListener("input",e=>{S.other=e.target.value;renderPreview()});
+$("note").addEventListener("input",e=>{S.note=e.target.value;renderPreview()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.pos&&Date.now()-lastLoc>120000){lastLoc=Date.now();locate()}});
+let lastLoc=Date.now();
+
+/* ---------- map picker ---------- */
+let map=null,mk=null,pick=null,leaf=null;
+function loadLeaflet(){
+  if(leaf)return leaf;
+  leaf=new Promise((res,rej)=>{
+    const l=document.createElement("link");l.rel="stylesheet";l.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(l);
+    const sc=document.createElement("script");sc.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";sc.onload=res;sc.onerror=()=>{leaf=null;rej()};document.head.appendChild(sc);
+  });return leaf;
+}
+const PIN_ICON='<svg class="t4upin" viewBox="0 0 24 32" width="36" height="48"><path fill="currentColor" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 32 12 32s12-11.5 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.5" r="4.5" fill="#fff"/></svg>';
+async function openMap(){
+  $("mapSheet").hidden=false;$("mapHint").textContent=t("mapHint");
+  try{await loadLeaflet()}catch(e){$("mapHint").textContent=t("mapFail");return}
+  const start=S.pos?[S.pos.lat,S.pos.lon]:[46.05,6.55],z=S.pos?15:9;
+  if(!map){
+    map=L.map("map",{zoomControl:true}).setView(start,z);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+    map.on("click",e=>setPick(e.latlng));
+  }else map.setView(start,z);
+  setTimeout(()=>map.invalidateSize(),60);
+  pick=null;if(mk){mk.remove();mk=null}
+  if(S.pos)setPick({lat:S.pos.lat,lng:S.pos.lon});
+  $("mapUse").setAttribute("aria-disabled",String(!pick));
+}
+function setPick(ll){
+  pick={lat:ll.lat,lng:ll.lng};
+  if(!mk){mk=L.marker(ll,{draggable:true,icon:L.divIcon({className:"",html:PIN_ICON,iconSize:[36,48],iconAnchor:[18,48]})}).addTo(map);mk.on("dragend",()=>{const p=mk.getLatLng();pick={lat:p.lat,lng:p.lng}})}
+  else mk.setLatLng(ll);
+  $("mapUse").setAttribute("aria-disabled","false");
+}
+function useMap(){
+  if(!pick)return;
+  S.pos={lat:pick.lat,lon:pick.lng,acc:null,head:null};S.src="map";S.place="";S.geoState="ok";
+  $("mapSheet").hidden=true;renderLoc();renderPreview();reverse();
+}
+$("mapSearch").addEventListener("submit",async e=>{
+  e.preventDefault();const q=$("mapQ").value.trim();if(!q||!map)return;
+  try{
+    const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=fr,ch,it&accept-language=${S.lang==="fr"?"fr":"en"}&q=${encodeURIComponent(q)}`);
+    const j=await r.json();
+    if(!j.length){$("mapHint").textContent=t("notFound");return}
+    const ll={lat:+j[0].lat,lng:+j[0].lon};map.setView(ll,15);setPick(ll);$("mapHint").textContent=t("mapHint");
+  }catch(err){$("mapHint").textContent=t("notFound")}
+});
+
+render();
+(async()=>{
+  let st="";try{st=(await navigator.permissions.query({name:"geolocation"})).state}catch(e){}
+  let known=false;try{known=localStorage.getItem("t4uLoc")==="1"}catch(e){}
+  let ask=false;try{ask=sessionStorage.getItem("t4uAsk")==="1";sessionStorage.removeItem("t4uAsk")}catch(e){}
+  if(ask||st==="granted"||(!st&&known))locate();
+})();
+}
+</script>
+</body>
+</html>
