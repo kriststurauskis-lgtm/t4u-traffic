@@ -106,6 +106,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .mbot .btn{width:100%;background:var(--teal);color:var(--cream)}
 .t4upin{color:var(--red);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 .phint{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.ver{margin:10px 0 0;text-align:center;font-size:13px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -156,6 +157,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 
   <div class="preview" id="preview"></div>
   <div class="safety" data-t="safety"></div>
+  <p class="ver" id="ver">versija 8</p>
 </main>
 
 <div class="sheet" id="txtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="txtT"><div class="card">
@@ -414,10 +416,10 @@ async function send(){
     try{
       if(!window.ClipboardItem||!navigator.clipboard?.write)throw 0;
       await navigator.clipboard.write([new ClipboardItem({"image/png":toPng(S.photo)})]);
-      say("photoCopied");
+      say("photoCopied");$("ver").textContent="versija 8 · foto kopēts";
       setTimeout(()=>{location.href=wa},400);
       setTimeout(reset,2500);return;
-    }catch(e){}
+    }catch(e){$("ver").textContent="versija 8 · kopēšana neizdevās: "+(e&&e.name||e)}
     /* 2) fallback: the phone's share sheet */
     if(navigator.canShare&&navigator.canShare({files:[S.photo]})){
       const copied=await copyText(txt);
