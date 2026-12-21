@@ -344,13 +344,11 @@ async function describe(){
   if(!S.pos)return;
   const {lat,lon}=S.pos;S.desc="";
   descAbort?.abort();descAbort=new AbortController();const tm=setTimeout(()=>descAbort.abort(),30000);
-  const q=`[out:json][timeout:9];(
+  const q=`[out:json][timeout:15];(
 node(around:4000,${lat},${lon})[highway=motorway_junction];
 node(around:2000,${lat},${lon})[mountain_pass=yes][name];
-node(around:2000,${lat},${lon})[natural=saddle][name];
 way(around:250,${lat},${lon})[highway][tunnel=yes][name];
-way(around:250,${lat},${lon})[highway][bridge=yes][name];
-node(around:12000,${lat},${lon})[place~"^(city|town|village)$"][name];
+node(around:8000,${lat},${lon})[place~"^(city|town|village)$"][name];
 );out center tags;`;
   try{
     const els=await overpass(q);
