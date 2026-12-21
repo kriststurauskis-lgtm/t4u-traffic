@@ -43,6 +43,7 @@ header h1 span{color:#fff}
 .loc .l2 a{color:var(--teal);font-weight:700}
 .loc[hidden],.loc [hidden]{display:none}
 .loc .retry{grid-column:1/-1;min-height:52px;border-radius:999px;border:0;background:var(--teal);color:var(--cream);font-size:16px}
+.loc .desc{color:var(--ink);font-weight:600;margin-top:6px}
 .loc .l3{margin-top:4px;font-weight:600}
 .loc button{min-height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-weight:700;font-size:16px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mute);margin-inline-end:8px;vertical-align:1px}
@@ -127,6 +128,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
     <div>
       <div class="l1" id="locRow"><span class="dot" id="dot"></span><span id="locMain"></span></div>
       <div class="l2" id="locSub"></div>
+      <div class="l2 desc" id="locDesc" hidden></div>
       <div class="l3" id="locManual" hidden></div>
     </div>
     <button id="locClear" aria-label="Notīrīt">✕</button>
@@ -219,7 +221,7 @@ const COMPASS=["N","NE","E","SE","S","SW","W","NW"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let saved={};try{saved=JSON.parse(localStorage.getItem("t4utraffic")||"{}")}catch(e){}
-const S={lang:"lv",ev:null,dir:null,chains:null,notes:new Set(),note:"",other:"",pos:null,src:"",place:"",geoState:"off",geoErr:"",manual:"",photo:null};
+const S={lang:"lv",ev:null,dir:null,chains:null,notes:new Set(),note:"",other:"",pos:null,src:"",place:"",desc:"",roadRef:"",geoState:"off",geoErr:"",manual:"",photo:null};
 const t=k=>T[S.lang][k]??T.en[k];
 
 /* ---------- rendering ---------- */
@@ -241,6 +243,7 @@ function renderLoc(){
   $("locCard").hidden=!(S.pos||man||busy||err);
   $("locRow").hidden=!(S.pos||busy||err);
   const dot=$("dot"),main=$("locMain"),sub=$("locSub");
+  $("locDesc").hidden=!(S.pos&&S.desc);$("locDesc").textContent=S.desc?"ℹ️ "+S.desc:"";
   $("locManual").hidden=!man;$("locManual").textContent=man?"✏️ "+man:"";
   sub.textContent="";
   if(busy){dot.className="dot wait";main.textContent=t("locating");return}
@@ -260,7 +263,7 @@ function hasLoc(){return !!S.pos||!!S.manual.trim()}
 function buildText(){
   const L=T[S.lang],lines=[];
   lines.push(`${EMO[S.ev]} ${(S.ev==="other"?(S.other.trim()||L.ev.other):L.ev[S.ev]).toUpperCase()}`);
-  if(S.pos){lines.push(`📍 ${S.place||`${S.pos.lat.toFixed(5)}, ${S.pos.lon.toFixed(5)}`}`)}
+  if(S.pos){lines.push(`📍 ${S.place||`${S.pos.lat.toFixed(5)}, ${S.pos.lon.toFixed(5)}`}`);if(S.desc)lines.push(`ℹ️ ${S.desc}`)}
   if(S.manual.trim())lines.push(`📝 ${S.manual.trim()}`);
   const dir=[S.dir?L.dirs[S.dir]:"",S.pos&&S.pos.head!=null?`${L.heading} ${COMPASS[Math.round(S.pos.head/45)%8]}`:""].filter(Boolean).join(" · ");
   if(dir)lines.push(`🧭 ${dir}`);
@@ -303,7 +306,7 @@ async function reverse(){
   if(!S.pos)return;
   geoAbort?.abort();geoAbort=new AbortController();const tm=setTimeout(()=>geoAbort.abort(),7000);
   try{
-    const u=`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&addressdetails=1&namedetails=1&accept-language=${S.lang==="ru"?"en":S.lang==="lv"?"en":S.lang}&lat=${S.pos.lat}&lon=${S.pos.lon}`;
+    const u=`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&addressdetails=1&namedetails=1&accept-language=fr&lat=${S.pos.lat}&lon=${S.pos.lon}`;
     const r=await fetch(u,{signal:geoAbort.signal,headers:{"Accept":"application/json"}});
     const j=await r.json();const a=j.address||{};
     const ref=j.namedetails?.ref||"";
@@ -311,7 +314,54 @@ async function reverse(){
     const town=a.village||a.town||a.city||a.hamlet||a.suburb||a.municipality||"";
     const area=a.county||a.state||"";
     S.place=[roadTxt,town,a.postcode,(!town?area:"")].filter(Boolean).join(", ")||j.display_name||"";
+    S.roadRef=ref;
   }catch(e){/* keep coordinates only */}
+  clearTimeout(tm);renderLoc();renderPreview();
+  describe();
+}
+
+/* ---------- short description of the spot, from OpenStreetMap data ---------- */
+const DIR8=["Z","ZA","A","DA","D","DR","R","ZR"];
+function distM(a,b,c,d){const R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function bearing(a,b,c,d){const r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);return (Math.atan2(y,x)/r+360)%360}
+function fmtD(m){return m<950?`${Math.max(100,Math.round(m/100)*100)} m`:`${(m/1000).toFixed(m<9500?1:0).replace(".",",")} km`}
+let descAbort=null;
+async function describe(){
+  if(!S.pos)return;
+  const {lat,lon}=S.pos;S.desc="";
+  descAbort?.abort();descAbort=new AbortController();const tm=setTimeout(()=>descAbort.abort(),10000);
+  const q=`[out:json][timeout:9];(
+node(around:4000,${lat},${lon})[highway=motorway_junction];
+node(around:2000,${lat},${lon})[mountain_pass=yes][name];
+node(around:2000,${lat},${lon})[natural=saddle][name];
+way(around:250,${lat},${lon})[highway][tunnel=yes][name];
+way(around:250,${lat},${lon})[highway][bridge=yes][name];
+node(around:12000,${lat},${lon})[place~"^(city|town|village)$"][name];
+);out center tags;`;
+  try{
+    const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(q),headers:{"Content-Type":"application/x-www-form-urlencoded"},signal:descAbort.signal});
+    const els=(await r.json()).elements||[];
+    const pt=e=>{const la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon;return{e,d:distM(lat,lon,la,lo),la,lo}};
+    const all=els.map(pt).filter(x=>x.la!=null).sort((a,b)=>a.d-b.d);
+    const parts=[];
+    const tun=all.find(x=>x.e.type==="way"&&x.e.tags.tunnel==="yes");
+    if(tun)parts.push(`pie tuneļa ${tun.e.tags.name}`);
+    const pass=all.find(x=>x.e.tags.mountain_pass==="yes"||x.e.tags.natural==="saddle");
+    if(pass)parts.push(`${pass.d<300?"uz":"pie"} pārejas ${pass.e.tags.name}`);
+    const motorway=/^A\s?\d/.test(S.roadRef||"");
+    const jn=all.find(x=>x.e.tags.highway==="motorway_junction"&&(motorway||x.d<1200));
+    if(jn){const t=jn.e.tags,nm=t.name||t.destination||"";parts.push(`${fmtD(jn.d)} no izbrauktuves${t.ref?" "+t.ref:""}${nm?` (${nm})`:""}`)}
+    if(!tun){const br=all.find(x=>x.e.type==="way"&&x.e.tags.bridge==="yes");if(br&&br.d<150)parts.push(`uz tilta ${br.e.tags.name}`)}
+    const places=all.filter(x=>x.e.tags.place);
+    const big=places.find(x=>/city|town/.test(x.e.tags.place)&&x.d<12000);
+    const near=places[0];
+    const pl=near&&near.d<1500?near:(big||near);
+    if(pl){
+      if(pl.d<700)parts.push(`${pl.e.tags.name} centrā`);
+      else parts.push(`${fmtD(pl.d)} uz ${DIR8[Math.round(bearing(pl.la,pl.lo,lat,lon)/45)%8]} no ${pl.e.tags.name}`);
+    }
+    S.desc=parts.slice(0,3).join(", ");
+  }catch(e){/* no description, the address is enough */}
   clearTimeout(tm);renderLoc();renderPreview();
 }
 
@@ -356,7 +406,7 @@ document.addEventListener("click",async e=>{
   if(x.id==="optMap"){openMap();return}
   if(x.id==="mapCancel"){$("mapSheet").hidden=true;return}
   if(x.id==="mapUse"){useMap();return}
-  if(x.id==="locClear"){S.pos=null;S.place="";S.src="";S.manual="";S.geoState="off";renderLoc();renderPreview();return}
+  if(x.id==="locClear"){S.pos=null;S.place="";S.desc="";S.src="";S.manual="";S.geoState="off";renderLoc();renderPreview();return}
   if(x.dataset.dir){S.dir=S.dir===x.dataset.dir?null:x.dataset.dir;render();return}
   if(x.dataset.ch){S.chains=S.chains===x.dataset.ch?null:x.dataset.ch;render();return}
   if(x.dataset.note){const n=x.dataset.note;S.notes.has(n)?S.notes.delete(n):S.notes.add(n);render();return}
@@ -401,7 +451,7 @@ function setPick(ll){
 }
 function useMap(){
   if(!pick)return;
-  S.pos={lat:pick.lat,lon:pick.lng,acc:null,head:null};S.src="map";S.place="";S.geoState="ok";
+  S.pos={lat:pick.lat,lon:pick.lng,acc:null,head:null};S.src="map";S.place="";S.desc="";S.geoState="ok";
   $("mapSheet").hidden=true;renderLoc();renderPreview();reverse();
 }
 $("mapSearch").addEventListener("submit",async e=>{
