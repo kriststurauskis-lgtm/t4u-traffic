@@ -329,7 +329,7 @@ const OVERPASS=["https://overpass-api.de/api/interpreter","https://maps.mail.ru/
 const DBG=[];
 async function overpass(q){
   for(const url of OVERPASS){
-    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),6000);
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),14000);
     try{
       const r=await fetch(url+"?data="+encodeURIComponent(q.replace(/\n/g,"")),{signal:ac.signal});
       clearTimeout(tm);if(!r.ok){DBG.push(url.split("/")[2]+" "+r.status);continue}
@@ -343,7 +343,15 @@ let descAbort=null;
 async function describe(){
   if(!S.pos)return;
   const {lat,lon}=S.pos;S.desc="";
-  descAbort?.abort();descAbort=new AbortController();const tm=setTimeout(()=>descAbort.abort(),30000);
+  const pos0=S.pos;
+  /* step 1 (fast): distance from the nearest town, from the address service */
+  try{
+    const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=12&accept-language=fr&lat=${lat}&lon=${lon}`);
+    const j=await r.json();const nm=j.name||j.address?.town||j.address?.city||j.address?.village;
+    if(nm&&j.lat&&S.pos===pos0){const d=distM(+j.lat,+j.lon,lat,lon);S.desc=d<700?`${nm} centrā`:`${fmtD(d)} uz ${DIR8[Math.round(bearing(+j.lat,+j.lon,lat,lon)/45)%8]} no ${nm}`;renderLoc();renderPreview()}
+  }catch(e){DBG.push("nominatim "+e.name)}
+  /* step 2 (slow, optional): exits, tunnels and passes from Overpass */
+  descAbort?.abort();descAbort=new AbortController();const tm=setTimeout(()=>descAbort.abort(),45000);
   const q=`[out:json][timeout:15];(
 node(around:4000,${lat},${lon})[highway=motorway_junction];
 node(around:2000,${lat},${lon})[mountain_pass=yes][name];
@@ -371,16 +379,9 @@ node(around:8000,${lat},${lon})[place~"^(city|town|village)$"][name];
       if(pl.d<700)parts.push(`${pl.e.tags.name} centrā`);
       else parts.push(`${fmtD(pl.d)} uz ${DIR8[Math.round(bearing(pl.la,pl.lo,lat,lon)/45)%8]} no ${pl.e.tags.name}`);
     }
-    S.desc=parts.slice(0,3).join(", ");
-  }catch(e){
-    /* all map-data servers down: at least say how far from the nearest town */
-    try{
-      const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=fr&lat=${lat}&lon=${lon}`,{signal:descAbort.signal});
-      const j=await r.json();const nm=j.name||j.address?.town||j.address?.city||j.address?.village;
-      if(nm&&j.lat){const d=distM(+j.lat,+j.lon,lat,lon);S.desc=d<700?`${nm} centrā`:`${fmtD(d)} uz ${DIR8[Math.round(bearing(+j.lat,+j.lon,lat,lon)/45)%8]} no ${nm}`}
-    }catch(e2){DBG.push("nominatim "+e2.name)}
-  }
-  if(location.search.includes("debug")&&!S.desc)S.desc="DEBUG: "+DBG.join(" | ");
+    if(parts.length&&S.pos===pos0)S.desc=parts.slice(0,3).join(", ");
+  }catch(e){/* keep the quick town description */}
+  if(location.search.includes("debug"))S.desc=(S.desc||"")+" | DEBUG: "+DBG.join(" | ");
   clearTimeout(tm);renderLoc();renderPreview();
 }
 
