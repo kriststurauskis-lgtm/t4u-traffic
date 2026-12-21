@@ -157,7 +157,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 
   <div class="preview" id="preview"></div>
   <div class="safety" data-t="safety"></div>
-  <p class="ver" id="ver">versija 8</p>
+  <p class="ver" id="ver">versija 9</p>
 </main>
 
 <div class="sheet" id="txtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="txtT"><div class="card">
@@ -343,16 +343,32 @@ async function overpass(q){
   }
   throw new Error("no overpass");
 }
+/* ---------- AI description (optional, via our Cloudflare Worker) ---------- */
+const AI_URL=""; // e.g. "https://t4u-ai.<name>.workers.dev" — empty = AI off
+async function aiDescribe(){
+  if(!AI_URL||!S.pos||!S.facts)return;
+  const pos0=S.pos;
+  const f={...S.facts,brauc_virziena:S.dir?T.lv.dirs[S.dir]:"",kurss:S.pos.head!=null?COMPASS[Math.round(S.pos.head/45)%8]:""};
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
+  try{
+    const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(f),signal:ac.signal});
+    const j=await r.json();
+    if(j.text&&S.pos===pos0){S.desc=j.text.slice(0,200);S.aiDesc=true;renderLoc();renderPreview()}
+    else DBG.push("ai "+(j.error||"empty"));
+  }catch(e){DBG.push("ai "+e.name)}
+  clearTimeout(tm);
+}
 let descAbort=null;
 async function describe(){
   if(!S.pos)return;
   const {lat,lon}=S.pos;S.desc="";
   const pos0=S.pos;
+  const facts={adrese:S.place||"",cels:S.roadRef||""};
   /* step 1 (fast): distance from the nearest town, from the address service */
   try{
     const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=12&accept-language=fr&lat=${lat}&lon=${lon}`);
     const j=await r.json();const nm=j.name||j.address?.town||j.address?.city||j.address?.village;
-    if(nm&&j.lat&&S.pos===pos0){const d=distM(+j.lat,+j.lon,lat,lon);S.desc=d<700?`${nm} centrā`:`${fmtD(d)} uz ${DIR8[Math.round(bearing(+j.lat,+j.lon,lat,lon)/45)%8]} no ${nm}`;renderLoc();renderPreview()}
+    if(nm&&j.lat&&S.pos===pos0){const d=distM(+j.lat,+j.lon,lat,lon);facts.tuvaka_vieta={nosaukums:nm,attalums_m:Math.round(d),virziens_no_tas:DIR8[Math.round(bearing(+j.lat,+j.lon,lat,lon)/45)%8]};S.desc=d<700?`${nm} centrā`:`${fmtD(d)} uz ${DIR8[Math.round(bearing(+j.lat,+j.lon,lat,lon)/45)%8]} no ${nm}`;renderLoc();renderPreview()}
   }catch(e){DBG.push("nominatim "+e.name)}
   /* step 2 (slow, optional): exits, tunnels and passes from Overpass */
   descAbort?.abort();descAbort=new AbortController();const tm=setTimeout(()=>descAbort.abort(),45000);
@@ -368,23 +384,25 @@ node(around:8000,${lat},${lon})[place~"^(city|town|village)$"][name];
     const all=els.map(pt).filter(x=>x.la!=null).sort((a,b)=>a.d-b.d);
     const parts=[];
     const tun=all.find(x=>x.e.type==="way"&&x.e.tags.tunnel==="yes");
-    if(tun)parts.push(`pie tuneļa ${tun.e.tags.name}`);
+    if(tun){parts.push(`pie tuneļa ${tun.e.tags.name}`);facts.tunelis={nosaukums:tun.e.tags.name,attalums_m:Math.round(tun.d)}}
     const pass=all.find(x=>x.e.tags.mountain_pass==="yes"||x.e.tags.natural==="saddle");
-    if(pass)parts.push(`${pass.d<300?"uz":"pie"} pārejas ${pass.e.tags.name}`);
+    if(pass){parts.push(`${pass.d<300?"uz":"pie"} pārejas ${pass.e.tags.name}`);facts.pareja={nosaukums:pass.e.tags.name,attalums_m:Math.round(pass.d)}}
     const motorway=/^A\s?\d/.test(S.roadRef||"");
     const jn=all.find(x=>x.e.tags.highway==="motorway_junction"&&(motorway||x.d<1200));
-    if(jn){const t=jn.e.tags,nm=t.name||t.destination||"";parts.push(`${fmtD(jn.d)} no izbrauktuves${t.ref?" "+t.ref:""}${nm?` (${nm})`:""}`)}
+    if(jn){const t=jn.e.tags,nm=t.name||t.destination||"";facts.izbrauktuve={nr:t.ref||"",nosaukums:nm,attalums_m:Math.round(jn.d)};parts.push(`${fmtD(jn.d)} no izbrauktuves${t.ref?" "+t.ref:""}${nm?` (${nm})`:""}`)}
     if(!tun){const br=all.find(x=>x.e.type==="way"&&x.e.tags.bridge==="yes");if(br&&br.d<150)parts.push(`uz tilta ${br.e.tags.name}`)}
     const places=all.filter(x=>x.e.tags.place);
     const big=places.find(x=>/city|town/.test(x.e.tags.place)&&x.d<12000);
     const near=places[0];
     const pl=near&&near.d<1500?near:(big||near);
     if(pl){
+      facts.tuvaka_vieta={nosaukums:pl.e.tags.name,attalums_m:Math.round(pl.d),virziens_no_tas:DIR8[Math.round(bearing(pl.la,pl.lo,lat,lon)/45)%8]};
       if(pl.d<700)parts.push(`${pl.e.tags.name} centrā`);
       else parts.push(`${fmtD(pl.d)} uz ${DIR8[Math.round(bearing(pl.la,pl.lo,lat,lon)/45)%8]} no ${pl.e.tags.name}`);
     }
     if(parts.length&&S.pos===pos0)S.desc=parts.slice(0,3).join(", ");
   }catch(e){/* keep the quick town description */}
+  if(S.pos===pos0){S.facts=facts;await aiDescribe()}
   if(location.search.includes("debug"))S.desc=(S.desc||"")+" | DEBUG: "+DBG.join(" | ");
   clearTimeout(tm);renderLoc();renderPreview();
 }
@@ -416,10 +434,10 @@ async function send(){
     try{
       if(!window.ClipboardItem||!navigator.clipboard?.write)throw 0;
       await navigator.clipboard.write([new ClipboardItem({"image/png":toPng(S.photo)})]);
-      say("photoCopied");$("ver").textContent="versija 8 · foto kopēts";
+      say("photoCopied");$("ver").textContent="versija 9 · foto kopēts";
       setTimeout(()=>{location.href=wa},400);
       setTimeout(reset,2500);return;
-    }catch(e){$("ver").textContent="versija 8 · kopēšana neizdevās: "+(e&&e.name||e)}
+    }catch(e){$("ver").textContent="versija 9 · kopēšana neizdevās: "+(e&&e.name||e)}
     /* 2) fallback: the phone's share sheet */
     if(navigator.canShare&&navigator.canShare({files:[S.photo]})){
       const copied=await copyText(txt);
@@ -445,7 +463,7 @@ document.addEventListener("click",async e=>{
   if(x.id==="mapCancel"){$("mapSheet").hidden=true;return}
   if(x.id==="mapUse"){useMap();return}
   if(x.id==="locClear"){S.pos=null;S.place="";S.desc="";S.src="";S.manual="";S.geoState="off";renderLoc();renderPreview();return}
-  if(x.dataset.dir){S.dir=S.dir===x.dataset.dir?null:x.dataset.dir;render();return}
+  if(x.dataset.dir){S.dir=S.dir===x.dataset.dir?null:x.dataset.dir;render();aiDescribe();return}
   if(x.dataset.ch){S.chains=S.chains===x.dataset.ch?null:x.dataset.ch;render();return}
   if(x.dataset.note){const n=x.dataset.note;S.notes.has(n)?S.notes.delete(n):S.notes.add(n);render();return}
   if(x.id==="rmPhoto"){S.photo=null;$("thumb").hidden=true;x.hidden=true;$("photoHint").hidden=true;return}
