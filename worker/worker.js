@@ -2,7 +2,7 @@
 // Ielīmē šo kodu Cloudflare Worker redaktorā.
 // Iestatījumos pievieno slepeno mainīgo (Secret): ANTHROPIC_API_KEY = tava Claude API atslēga.
 
-const ALLOWED_ORIGIN = "https://kriststurauskis-lgtm.github.io";
+const ALLOWED_ORIGIN = "https://transfer4yo-traffic.github.io";
 const MODEL = "claude-haiku-5-5";
 
 const SYSTEM = `Tu palīdzi Transfer4yo šoferiem Francijas un Šveices Alpos brīdināt vienam otru par situāciju uz ceļa.
