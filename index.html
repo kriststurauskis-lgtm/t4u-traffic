@@ -111,6 +111,9 @@ header{position:relative;overflow:hidden}
 header .wrap{position:relative;z-index:1;padding-block:26px 30px}
 .bglogo{position:absolute;right:-28px;top:-34px;height:210px;width:auto;color:var(--cream);opacity:.24;stroke-width:3.5;pointer-events:none}
 @media(min-width:720px){.bglogo{right:8%;height:260px;top:-50px}}
+.ev[data-ev=help]{grid-column:1/-1;justify-content:center;background:var(--red);color:#fff;font-size:18px;min-height:60px}
+.ev[data-ev=help] i{display:none}
+.ev[data-ev=help][aria-pressed=true]{background:#a3172a;border-color:#fff;box-shadow:0 0 0 3px var(--red)}
 </style>
 </head>
 <body>
@@ -150,7 +153,7 @@ header .wrap{position:relative;z-index:1;padding-block:26px 30px}
   <textarea id="note" maxlength="300" rows="3"></textarea>
 
   <div class="preview" id="preview"></div>
-  <p class="ver" id="ver">versija 13</p>
+  <p class="ver" id="ver">versija 14</p>
 </main>
 
 <div class="sheet" id="txtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="txtT"><div class="card">
@@ -209,11 +212,11 @@ pick:"Izvēlies notikumu. Vieta tiek pievienota automātiski.",copied:"Nokopēts
 dirs:{up:"Uz kūrortu",down:"Uz Ženēvu",both:"Abos virzienos"},
 chains:{tyres:"Ziemas riepas pietiek",rec:"Ķēdes ieteicamas",req:"Ķēdes obligātas",x4:"Tikai 4x4"},
 notes:{lane:"Atvērta viena josla",queue:"Gara rinda",grit:"Strādā kaisītāji",slow:"Brauciet lēni",police:"Policija uz vietas",detour:"Ir apbraucamais ceļš"},
-ev:{snow:"Sniegs uz ceļa",ice:"Apledojums",chains:"Ķēdes obligātas",closed:"Ceļš slēgts",accident:"Avārija",jam:"Sastrēgums",works:"Ceļa darbi",police:"Policijas kontrole",rock:"Akmeņu nogruvums",other:"Kaut kas cits"}}
+ev:{snow:"Sniegs uz ceļa",ice:"Apledojums",chains:"Ķēdes obligātas",closed:"Ceļš slēgts",accident:"Avārija",jam:"Sastrēgums",works:"Ceļa darbi",police:"Policijas kontrole",rock:"Akmeņu nogruvums",other:"Kaut kas cits",help:"Palīdzība vajadzīga"}}
 };
 const SEV={tea:"var(--teal)",red:"var(--red)",org:"var(--org)",amb:"var(--amb)",blu:"var(--blu)",grn:"var(--grn)"};
-const EVENTS=[["closed","red"],["accident","red"],["chains","org"],["ice","org"],["rock","org"],["snow","amb"],["jam","blu"],["works","blu"],["police","blu"],["other","tea"]];
-const EMO={closed:"⛔",accident:"🚨",chains:"⛓",ice:"🧊",rock:"🪨",snow:"❄️",jam:"🚗",works:"🚧",police:"👮",other:"⚠️"};
+const EVENTS=[["help","red"],["closed","red"],["accident","red"],["chains","org"],["ice","org"],["rock","org"],["snow","amb"],["jam","blu"],["works","blu"],["police","blu"],["other","tea"]];
+const EMO={help:"🆘",closed:"⛔",accident:"🚨",chains:"⛓",ice:"🧊",rock:"🪨",snow:"❄️",jam:"🚗",works:"🚧",police:"👮",other:"⚠️"};
 const COMPASS=["N","NE","E","SE","S","SW","W","NW"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -421,10 +424,10 @@ async function send(){
     try{
       if(!window.ClipboardItem||!navigator.clipboard?.write)throw 0;
       await navigator.clipboard.write([new ClipboardItem({"image/png":toPng(S.photo)})]);
-      say("photoCopied");$("ver").textContent="versija 13 · foto kopēts";
+      say("photoCopied");$("ver").textContent="versija 14 · foto kopēts";
       setTimeout(()=>{location.href=wa},400);
       setTimeout(reset,2500);return;
-    }catch(e){$("ver").textContent="versija 13 · kopēšana neizdevās: "+(e&&e.name||e)}
+    }catch(e){$("ver").textContent="versija 14 · kopēšana neizdevās: "+(e&&e.name||e)}
     /* 2) fallback: the phone's share sheet */
     if(navigator.canShare&&navigator.canShare({files:[S.photo]})){
       const copied=await copyText(txt);
