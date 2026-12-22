@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-title" content="T4U TRAFFIC">
 <meta name="theme-color" content="#0b3536">
 <title>T4U TRAFFIC</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -153,7 +156,7 @@ header .wrap{position:relative;z-index:1;padding-block:26px 30px}
   <textarea id="note" maxlength="300" rows="3"></textarea>
 
   <div class="preview" id="preview"></div>
-  <p class="ver" id="ver">versija 14</p>
+  <p class="ver" id="ver">versija 15</p>
 </main>
 
 <div class="sheet" id="txtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="txtT"><div class="card">
@@ -424,10 +427,10 @@ async function send(){
     try{
       if(!window.ClipboardItem||!navigator.clipboard?.write)throw 0;
       await navigator.clipboard.write([new ClipboardItem({"image/png":toPng(S.photo)})]);
-      say("photoCopied");$("ver").textContent="versija 14 · foto kopēts";
+      say("photoCopied");$("ver").textContent="versija 15 · foto kopēts";
       setTimeout(()=>{location.href=wa},400);
       setTimeout(reset,2500);return;
-    }catch(e){$("ver").textContent="versija 14 · kopēšana neizdevās: "+(e&&e.name||e)}
+    }catch(e){$("ver").textContent="versija 15 · kopēšana neizdevās: "+(e&&e.name||e)}
     /* 2) fallback: the phone's share sheet */
     if(navigator.canShare&&navigator.canShare({files:[S.photo]})){
       const copied=await copyText(txt);
