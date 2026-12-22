@@ -107,10 +107,14 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .t4upin{color:var(--red);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 .phint{margin:8px 0 0;font-size:14px;color:var(--mute)}
 .ver{margin:10px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+header{position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1;padding-block:26px 30px}
+.bglogo{position:absolute;right:-28px;top:-34px;height:210px;width:auto;color:var(--cream);opacity:.24;stroke-width:3.5;pointer-events:none}
+@media(min-width:720px){.bglogo{right:8%;height:260px;top:-50px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<header><svg class="bglogo" viewBox="270 80 228 360" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="278" y="88" width="211" height="341" rx="105.5"/><path d="M281,305 C295,275 315,250 333,226 L344,204 L360,198 L385,176 L398,198 L409,222 L431,235 L444,252 L469,265 L488,276"/><path d="M385,176 L370,215 L384,250 L352,295 L340,336 L312,348 L302,395"/><path d="M340,336 C362,345 375,370 382,422"/><path d="M384,250 L438,290 L486,318"/><path d="M438,290 L444,330 L434,406"/></svg><div class="wrap">
   <div class="brand"><h1>T4U <span>TRAFFIC</span></h1><div class="sub" data-t="tag">Road alerts for Transfer4you drivers</div></div>
 </div></header>
 
@@ -155,7 +159,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 
   <div class="preview" id="preview"></div>
   <div class="safety" data-t="safety"></div>
-  <p class="ver" id="ver">versija 10</p>
+  <p class="ver" id="ver">versija 11</p>
 </main>
 
 <div class="sheet" id="txtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="txtT"><div class="card">
@@ -431,10 +435,10 @@ async function send(){
     try{
       if(!window.ClipboardItem||!navigator.clipboard?.write)throw 0;
       await navigator.clipboard.write([new ClipboardItem({"image/png":toPng(S.photo)})]);
-      say("photoCopied");$("ver").textContent="versija 10 · foto kopēts";
+      say("photoCopied");$("ver").textContent="versija 11 · foto kopēts";
       setTimeout(()=>{location.href=wa},400);
       setTimeout(reset,2500);return;
-    }catch(e){$("ver").textContent="versija 10 · kopēšana neizdevās: "+(e&&e.name||e)}
+    }catch(e){$("ver").textContent="versija 11 · kopēšana neizdevās: "+(e&&e.name||e)}
     /* 2) fallback: the phone's share sheet */
     if(navigator.canShare&&navigator.canShare({files:[S.photo]})){
       const copied=await copyText(txt);
