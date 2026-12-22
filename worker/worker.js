@@ -5,7 +5,7 @@
 const ALLOWED_ORIGIN = "https://kriststurauskis-lgtm.github.io";
 const MODEL = "claude-haiku-5-5";
 
-const SYSTEM = `Tu palīdzi Transfer4you šoferiem Francijas un Šveices Alpos brīdināt vienam otru par situāciju uz ceļa.
+const SYSTEM = `Tu palīdzi Transfer4yo šoferiem Francijas un Šveices Alpos brīdināt vienam otru par situāciju uz ceļa.
 No dotajiem karšu datiem uzraksti VIENU īsu teikumu latviešu valodā (līdz 18 vārdiem), kas precīzi pasaka, KUR tieši tas ir, lai cits šoferis uzreiz saprot.
 Noteikumi:
 - Sāc ar ceļa numuru, ja tas ir zināms (piem. A40, N205, D902).
