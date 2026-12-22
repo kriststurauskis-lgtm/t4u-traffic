@@ -70,7 +70,7 @@ h2 small{font-weight:400;font-size:14px;color:var(--mute);margin-inline-start:6p
 
 details{margin-top:14px}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-#note{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:48px}
+#note{width:100%;font-size:17px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:96px;resize:vertical;font-family:inherit;line-height:1.4}
 .preview{margin-top:20px;padding:16px;border-radius:14px;background:var(--teal);color:#e3eeed;white-space:pre-wrap;font-size:15px}
 .safety{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--cream);color:var(--teal);font-size:15px;font-weight:600}
 
@@ -150,14 +150,12 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
   <div class="chips" id="dirs"></div>
 
 
-  <details>
-    <summary data-t="addText">Add your own text</summary>
-    <input id="note" type="text" maxlength="200">
-  </details>
+  <h2><span data-t="comment">Komentārs</span><small data-t="opt">nav obligāti</small></h2>
+  <textarea id="note" maxlength="300" rows="3"></textarea>
 
   <div class="preview" id="preview"></div>
   <div class="safety" data-t="safety"></div>
-  <p class="ver" id="ver">versija 9</p>
+  <p class="ver" id="ver">versija 10</p>
 </main>
 
 <div class="sheet" id="txtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="txtT"><div class="card">
@@ -209,7 +207,7 @@ dirs:{up:"К курорту",down:"К Женеве",both:"В обе сторон
 chains:{tyres:"Зимней резины достаточно",rec:"Цепи рекомендованы",req:"Цепи обязательны",x4:"Только 4x4"},
 notes:{lane:"Открыта одна полоса",queue:"Длинная очередь",grit:"Работает техника",slow:"Ехать медленно",police:"На месте полиция",detour:"Есть объезд"},
 ev:{snow:"Снег на дороге",ice:"Гололёд",chains:"Нужны цепи",closed:"Дорога закрыта",accident:"ДТП",jam:"Пробка",works:"Дорожные работы",police:"Полиция",rock:"Камнепад",other:"Другое"}},
-lv:{photoCopied:"Foto nokopēts. WhatsApp čatā turi pirkstu uz teksta lauka un spied „Ielīmēt”.",photoHint:"Pēc „Sūtīt WhatsApp” atvērsies WhatsApp ar tekstu. Foto būs nokopēts: čatā turi pirkstu un spied „Ielīmēt”.",insecure:"Atrašanās vieta strādā tikai, ja lapa atvērta caur saiti (https://…), nevis kā fails no telefona vai čata.",noLoc:"Atrašanās vieta netika atļauta.",failLoc:"Neizdevās noteikt atrašanās vietu.",retryAllow:"Atļaut atrašanās vietu",retryAgain:"Mēģināt vēlreiz",optGps:"Mana atrašanās vieta",optMap:"Atzīmēt kartē",optText:"Ierakstīt pašam",manualTitle:"Apraksti vietu",manualPh2:"piem. A40 virzienā uz Chamonix, tūlīt aiz Cluses izbrauktuves",save:"Saglabāt",cancel:"Atcelt",mapTitle:"Atzīmēt kartē",mapHint:"Pieskaries kartei, lai noliktu piespraudi. Velc to, lai precizētu.",mapUse:"Izmantot šo vietu",mapSearch:"Meklēt",searchPh:"Pilsēta, ceļš vai vieta",srcGps:"GPS",srcMap:"Piespraude",notFound:"Nekas netika atrasts",mapFail:"Karte neielādējās. Pārbaudi savienojumu.",s2:"Kur?",otherPh:"Ieraksti, kas notiek",permTitle:"Atļauj atrašanās vietu",permText:"T4U TRAFFIC katram brīdinājumam pievieno precīzu vietu un Google Maps saiti, lai tev nekas nav jāraksta.",permAllow:"Atļaut atrašanās vietu",permLater:"Vēlāk",locOff:"Atrašanās vieta izslēgta. Spied ⟳, lai atļautu, vai ieraksti vietu:",locDenied:"Atrašanās vieta bloķēta. iPhone: Iestatījumi → Privātums un drošība → Atrašanās vietas pakalpojumi → Safari vietnes → Lietotnes lietošanas laikā. Tad spied pogu vēlreiz. Vai atzīmē kartē.",tag:"Ceļu brīdinājumi Transfer4you šoferiem",s1:"Kas notiek?",photo:"Foto",opt:"nav obligāti",takePhoto:"Uzņemt foto",dir:"Virziens",more:"Ātrās piezīmes",addText:"Pievienot savu tekstu",send:"Sūtīt WhatsApp",copy:"Kopēt",
+lv:{comment:"Komentārs",commentPh:"Ieraksti jebko, ko gribi pateikt citiem šoferiem",photoCopied:"Foto nokopēts. WhatsApp čatā turi pirkstu uz teksta lauka un spied „Ielīmēt”.",photoHint:"Pēc „Sūtīt WhatsApp” atvērsies WhatsApp ar tekstu. Foto būs nokopēts: čatā turi pirkstu un spied „Ielīmēt”.",insecure:"Atrašanās vieta strādā tikai, ja lapa atvērta caur saiti (https://…), nevis kā fails no telefona vai čata.",noLoc:"Atrašanās vieta netika atļauta.",failLoc:"Neizdevās noteikt atrašanās vietu.",retryAllow:"Atļaut atrašanās vietu",retryAgain:"Mēģināt vēlreiz",optGps:"Mana atrašanās vieta",optMap:"Atzīmēt kartē",optText:"Ierakstīt pašam",manualTitle:"Apraksti vietu",manualPh2:"piem. A40 virzienā uz Chamonix, tūlīt aiz Cluses izbrauktuves",save:"Saglabāt",cancel:"Atcelt",mapTitle:"Atzīmēt kartē",mapHint:"Pieskaries kartei, lai noliktu piespraudi. Velc to, lai precizētu.",mapUse:"Izmantot šo vietu",mapSearch:"Meklēt",searchPh:"Pilsēta, ceļš vai vieta",srcGps:"GPS",srcMap:"Piespraude",notFound:"Nekas netika atrasts",mapFail:"Karte neielādējās. Pārbaudi savienojumu.",s2:"Kur?",otherPh:"Ieraksti, kas notiek",permTitle:"Atļauj atrašanās vietu",permText:"T4U TRAFFIC katram brīdinājumam pievieno precīzu vietu un Google Maps saiti, lai tev nekas nav jāraksta.",permAllow:"Atļaut atrašanās vietu",permLater:"Vēlāk",locOff:"Atrašanās vieta izslēgta. Spied ⟳, lai atļautu, vai ieraksti vietu:",locDenied:"Atrašanās vieta bloķēta. iPhone: Iestatījumi → Privātums un drošība → Atrašanās vietas pakalpojumi → Safari vietnes → Lietotnes lietošanas laikā. Tad spied pogu vēlreiz. Vai atzīmē kartē.",tag:"Ceļu brīdinājumi Transfer4you šoferiem",s1:"Kas notiek?",photo:"Foto",opt:"nav obligāti",takePhoto:"Uzņemt foto",dir:"Virziens",more:"Ātrās piezīmes",addText:"Pievienot savu tekstu",send:"Sūtīt WhatsApp",copy:"Kopēt",
 safety:"Braucot: lai pogas spiež pasažieris, vai ziņo, kad droši apstājies. Ārkārtas gadījumā: 112.",
 locating:"Nosaka atrašanās vietu…",locFail:"GPS nav pieejams. Mēģini vēlreiz vai atzīmē kartē.",accuracy:"precizitāte",manualPh:"piem. A40 aiz Cluses izbrauktuves",
 pick:"Izvēlies notikumu. Vieta tiek pievienota automātiski.",copied:"Nokopēts.",copyFail:"Kopēšana bloķēta: iezīmē tekstu.",shared:"Nosūtīts.",captionHint:"Teksts arī nokopēts: ielīmē, ja WhatsApp to nepievieno.",heading:"kurss",map:"Karte",reporter:"Transfer4you šoferis",
@@ -234,7 +232,7 @@ function render(){
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
   $("events").innerHTML=EVENTS.map(([k,s])=>`<button class="ev" data-ev="${k}" style="--c:${SEV[s]}" aria-pressed="${S.ev===k}"><i></i>${esc(T[S.lang].ev[k])}</button>`).join("");
   $("dirs").innerHTML=Object.keys(T.en.dirs).map(d=>`<button class="chip" data-dir="${d}" aria-pressed="${S.dir===d}">${esc(T[S.lang].dirs[d])}</button>`).join("");
-  $("manualTxt").placeholder=t("manualPh2");$("mapQ").placeholder=t("searchPh");$("other").placeholder=t("otherPh");
+  $("manualTxt").placeholder=t("manualPh2");$("mapQ").placeholder=t("searchPh");$("other").placeholder=t("otherPh");$("note").placeholder=t("commentPh");
   renderLoc();renderPreview();
 }
 function mapsUrl(){return S.pos?`https://www.google.com/maps/search/?api=1&query=${S.pos.lat.toFixed(5)},${S.pos.lon.toFixed(5)}`:""}
@@ -276,7 +274,6 @@ function buildText(){
   if(notes.length)lines.push(`💬 ${notes.join(", ")}`);
   if(S.pos)lines.push(`🗺 ${mapsUrl()}`);
   const d=new Date();lines.push(`🕒 ${d.toLocaleTimeString(S.lang,{hour:"2-digit",minute:"2-digit"})}`);
-  lines.push(`— T4U TRAFFIC · ${L.reporter}`);
   return lines.join("\n");
 }
 function renderPreview(){
@@ -434,10 +431,10 @@ async function send(){
     try{
       if(!window.ClipboardItem||!navigator.clipboard?.write)throw 0;
       await navigator.clipboard.write([new ClipboardItem({"image/png":toPng(S.photo)})]);
-      say("photoCopied");$("ver").textContent="versija 9 · foto kopēts";
+      say("photoCopied");$("ver").textContent="versija 10 · foto kopēts";
       setTimeout(()=>{location.href=wa},400);
       setTimeout(reset,2500);return;
-    }catch(e){$("ver").textContent="versija 9 · kopēšana neizdevās: "+(e&&e.name||e)}
+    }catch(e){$("ver").textContent="versija 10 · kopēšana neizdevās: "+(e&&e.name||e)}
     /* 2) fallback: the phone's share sheet */
     if(navigator.canShare&&navigator.canShare({files:[S.photo]})){
       const copied=await copyText(txt);
