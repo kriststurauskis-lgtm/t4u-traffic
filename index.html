@@ -141,14 +141,6 @@ header .wrap{position:relative;z-index:1;padding-block:26px 30px}
     <button id="locRetry" class="retry" hidden></button>
   </section>
 
-  <h2><span data-t="photo">Photo</span><small data-t="opt">optional</small></h2>
-  <div class="photo">
-    <label for="cam"><span data-t="takePhoto">Take a photo</span></label>
-    <input id="cam" type="file" accept="image/*" capture="environment">
-    <img id="thumb" alt="" hidden>
-    <button id="rmPhoto" hidden aria-label="Noņemt foto">✕</button>
-  </div>
-  <p class="phint" id="photoHint" hidden></p>
 
   <h2><span data-t="dir">Direction</span><small data-t="opt">optional</small></h2>
   <div class="chips" id="dirs"></div>
@@ -158,8 +150,7 @@ header .wrap{position:relative;z-index:1;padding-block:26px 30px}
   <textarea id="note" maxlength="300" rows="3"></textarea>
 
   <div class="preview" id="preview"></div>
-  <div class="safety" data-t="safety"></div>
-  <p class="ver" id="ver">versija 11</p>
+  <p class="ver" id="ver">versija 12</p>
 </main>
 
 <div class="sheet" id="txtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="txtT"><div class="card">
@@ -409,12 +400,7 @@ node(around:8000,${lat},${lon})[place~"^(city|town|village)$"][name];
 }
 
 /* ---------- photo ---------- */
-$("cam").addEventListener("change",async e=>{
-  const f=e.target.files&&e.target.files[0];if(!f)return;
-  try{S.photo=await shrink(f,1600,.82)}catch(err){S.photo=f}
-  $("thumb").src=URL.createObjectURL(S.photo);$("thumb").hidden=false;$("rmPhoto").hidden=false;$("photoHint").textContent=t("photoHint");$("photoHint").hidden=false;
-  e.target.value="";
-});
+
 function shrink(file,max,q){return new Promise((res,rej)=>{
   const img=new Image();img.onload=()=>{
     const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");
@@ -424,7 +410,7 @@ function shrink(file,max,q){return new Promise((res,rej)=>{
 
 /* ---------- sending ---------- */
 async function copyText(txt){try{await navigator.clipboard.writeText(txt);return true}catch(e){return false}}
-function reset(){S.ev=null;S.dir=null;S.chains=null;S.notes.clear();S.note="";$("note").value="";S.other="";$("other").value="";S.photo=null;$("thumb").hidden=true;$("rmPhoto").hidden=true;$("photoHint").hidden=true;render()}
+function reset(){S.ev=null;S.dir=null;S.chains=null;S.notes.clear();S.note="";$("note").value="";S.other="";$("other").value="";S.photo=null;render()}
 function toPng(file){return new Promise((res,rej)=>{
   const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=img.width;c.height=img.height;c.getContext("2d").drawImage(img,0,0);c.toBlob(b=>b?res(b):rej(),"image/png");URL.revokeObjectURL(img.src)};
   img.onerror=rej;img.src=URL.createObjectURL(file)})}
@@ -435,10 +421,10 @@ async function send(){
     try{
       if(!window.ClipboardItem||!navigator.clipboard?.write)throw 0;
       await navigator.clipboard.write([new ClipboardItem({"image/png":toPng(S.photo)})]);
-      say("photoCopied");$("ver").textContent="versija 11 · foto kopēts";
+      say("photoCopied");$("ver").textContent="versija 12 · foto kopēts";
       setTimeout(()=>{location.href=wa},400);
       setTimeout(reset,2500);return;
-    }catch(e){$("ver").textContent="versija 11 · kopēšana neizdevās: "+(e&&e.name||e)}
+    }catch(e){$("ver").textContent="versija 12 · kopēšana neizdevās: "+(e&&e.name||e)}
     /* 2) fallback: the phone's share sheet */
     if(navigator.canShare&&navigator.canShare({files:[S.photo]})){
       const copied=await copyText(txt);
@@ -467,7 +453,6 @@ document.addEventListener("click",async e=>{
   if(x.dataset.dir){S.dir=S.dir===x.dataset.dir?null:x.dataset.dir;render();aiDescribe();return}
   if(x.dataset.ch){S.chains=S.chains===x.dataset.ch?null:x.dataset.ch;render();return}
   if(x.dataset.note){const n=x.dataset.note;S.notes.has(n)?S.notes.delete(n):S.notes.add(n);render();return}
-  if(x.id==="rmPhoto"){S.photo=null;$("thumb").hidden=true;x.hidden=true;$("photoHint").hidden=true;return}
   if(x.id==="copy"){if(await copyText(buildText()))say("copied");else{say("copyFail","var(--red)");const r=document.createRange();r.selectNodeContents($("preview"));const s=getSelection();s.removeAllRanges();s.addRange(r)}return}
   if(x.id==="wa"){send();return}
 });
