@@ -50,7 +50,7 @@ async function trafficTile(request, env, url) {
 
 async function page(env, url) {
   const path = url.pathname === "/" ? "index.html" : url.pathname.slice(1), type = TYPES[path.split(".").pop()];
-  if (!type || !/^(?:(?:lib|fonts)\/)?[\w@-]+(?:[.-][\w-]+)*$/.test(path)) return new Response("Not found", { status: 404 });
+  if (!type || !/^(?:(?:lib|fonts)\/)?[\w@-]+(?:\.[\w-]+)*$/.test(path)) return new Response("Not found", { status: 404 });
   const r = await fetch(REPO + env.GIT + "/" + path, { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 86400, "400-599": 0 } } });
   if (!r.ok) return new Response("Not found", { status: r.status === 404 ? 404 : 502 });
   const live = path === "index.html" || path === "sw.js";
