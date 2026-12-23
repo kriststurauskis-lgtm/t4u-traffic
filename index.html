@@ -231,7 +231,7 @@ header h1 span{color:#fff}
   <textarea id="note" maxlength="300" rows="3" placeholder="Piem., viena josla slēgta, rinda 20 min"></textarea>
 
   <div id="prevBox" hidden><h2>Tāda būs ziņa</h2><div class="preview" id="preview"></div></div>
-  <section class="tstbox" id="tstBox"><b>Izmēģināšanai</b><p>Ieliek kartē izdomātu apledojumu 400 m no tevis, it kā to pirms 20 minūtēm būtu ziņojis cits šoferis. Tad lapa pajautās, vai tas vēl tur ir.</p><button id="demo">Ielikt izdomātu brīdinājumu</button><p id="demoT" role="status"></p></section>
+  <section class="tstbox" id="tstBox"><b>Izmēģināšanai</b><p>Ieliek kartē izdomātu apledojumu 700 m no tevis, it kā to pirms 20 minūtēm būtu ziņojis cits šoferis. Tad lapa pajautās, vai tas vēl tur ir.</p><button id="demo">Ielikt izdomātu brīdinājumu</button><p id="demoT" role="status"></p></section>
   <p class="ver">testa versija 1 · vietu dati: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, GeoNames</p>
 </main>
 
@@ -652,10 +652,12 @@ function showTab(waze){
 }
 $("tabOur").addEventListener("click",()=>showTab(false));$("tabWaze").addEventListener("click",()=>showTab(true));
 /* ---------- test helper: an invented alert next to the phone ---------- */
+let demoN=0;
 $("demo").addEventListener("click",()=>{
   if(!code){openShared();return}
   const p=S.src==="gps"&&S.pos||here;if(!p){set($("demoT"),"Vispirms nospied \"Mana atrašanās vieta\".");return}
-  enqueue({op:"add",demo:1,id:newId(),ev:"ice",title:"",place:"Izdomāts brīdinājums",descr:"",note:"Tests, īstenībā te nekā nav",dir:null,lat:p.lat+.0036,lon:p.lon,t:Date.now()-20*60000});
+  enqueue({op:"add",demo:1,id:newId(),ev:"ice",title:"",place:"Izdomāts brīdinājums",descr:"",note:"Tests, īstenībā te nekā nav",dir:null,lat:p.lat+Math.cos(demoN*Math.PI/4)*.0063,lon:p.lon+Math.sin(demoN*Math.PI/4)*.0063/Math.cos(p.lat*Math.PI/180),t:Date.now()-20*60000});
+  demoN++;
   set($("demoT"),"Ielikts. Jautājums parādīsies lapas augšā.");setTimeout(()=>scrollTo({top:0,behavior:"smooth"}),900);
 });
 $("shItems").addEventListener("click",e=>{
