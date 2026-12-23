@@ -9,516 +9,512 @@
 <meta name="apple-mobile-web-app-title" content="T4U TRAFFIC">
 <meta name="theme-color" content="#0b3536">
 <title>T4U TRAFFIC</title>
+<meta name="description" content="Ceļu brīdinājumi Transfer4yo šoferiem">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://transfer4yo-traffic.github.io/">
+<meta property="og:title" content="T4U TRAFFIC">
+<meta property="og:description" content="Ceļu brīdinājumi Transfer4yo šoferiem">
+<meta property="og:image" content="https://transfer4yo-traffic.github.io/preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("t4uTheme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{--teal:#0b3536;--teal2:#134647;--cream:#fdf1c4;--bg:#f6f6f3;--card:#fff;--ink:#0b3536;--mute:#5e7272;--line:#dfe4e3;--red:#d7263d;--org:#ee7d1a;--amb:#d4a300;--blu:#2f7fc9;--grn:#2e9e5b}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(fonts/ss3-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(fonts/ss3-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(fonts/ss3-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(fonts/ss3-latin-ext-600.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-display:swap;src:url(fonts/ss3-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-display:swap;src:url(fonts/ss3-latin-ext-700.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:"Gilda Display";font-display:swap;src:url(fonts/gilda.woff2) format("woff2")}
+:root{color-scheme:light;--brand:#0b3536;--cream:#fdf1c4;--bg:#f6f6f3;--card:#fff;--ink:#0b3536;--mute:#566a6a;--line:#d5dcda;--sel:#0b3536;--onsel:#fdf1c4;--msg:#e9eeec;--shadow:0 1px 3px rgba(11,53,54,.1);--red:#d7263d;--org:#d9620b;--amb:#e0b020;--blu:#2a74b8;--tea:#0b3536;--grn:#23824a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#081b1c;--card:#12302f;--ink:#eef4f1;--mute:#a3bab7;--line:#2a4b4a;--sel:#fdf1c4;--onsel:#0b3536;--msg:#0e2728;--shadow:none;--tea:#3d6766;--grn:#5cc98a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#081b1c;--card:#12302f;--ink:#eef4f1;--mute:#a3bab7;--line:#2a4b4a;--sel:#fdf1c4;--onsel:#0b3536;--msg:#0e2728;--shadow:none;--tea:#3d6766;--grn:#5cc98a}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--teal)}
+[hidden]{display:none!important}
+html{background:var(--brand);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom));min-height:100vh}
-h1,h2{font-weight:400;line-height:1.05;margin:0}
-h2{font-family:"Source Sans 3",sans-serif;font-weight:700}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}
+h2{font-size:20px;font-weight:700;line-height:1.1;margin:20px 0 10px}
+h2 small{font-weight:400;font-size:15px;color:var(--mute);margin-inline-start:6px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s}
+button:active{transform:scale(.98)}
 :focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+input[type=text],input[type=search],textarea{width:100%;font-size:17px;line-height:1.4;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+textarea{resize:vertical;display:block}
+::placeholder{color:var(--mute);opacity:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-header{background:var(--teal);color:#fff;padding-top:env(safe-area-inset-top)}
-header .wrap{display:flex;align-items:center;gap:10px;padding-block:14px 18px}
-.brand{flex:1}
-header h1{font-family:"Gilda Display",Georgia,serif;font-size:clamp(24px,7vw,32px);white-space:nowrap;letter-spacing:.5px;color:var(--cream)}
+header{position:relative;overflow:hidden;background:var(--brand);color:#fff;padding-top:env(safe-area-inset-top)}
+header .wrap{position:relative;display:flex;align-items:center;gap:12px;padding-block:12px}
+header h1{font:400 27px/1.1 "Gilda Display",Georgia,serif;letter-spacing:.5px;white-space:nowrap;color:var(--cream)}
 header h1 span{color:#fff}
-.sub{font-weight:300;font-size:15px;color:#cfe0df;margin-top:4px}
-.langs{display:flex;gap:4px}
-.langs button{border:1px solid #2c5d5e;background:transparent;color:#fff;border-radius:999px;min-width:42px;min-height:40px;font-weight:600;font-size:13px}
-.langs button[aria-pressed=true]{background:var(--cream);color:var(--teal);border-color:var(--cream)}
+.brandtxt{flex:1}
+.sub{font-size:14px;line-height:1.25;color:#cfe0df;margin-top:3px}
+.bglogo{position:absolute;right:44px;top:-18px;height:170px;width:auto;color:var(--cream);opacity:.26;stroke-width:4;pointer-events:none}
+@media(min-width:720px){.bglogo{right:12%}}
+.theme{width:46px;height:46px;border-radius:50%;border:1px solid #4a7778;background:var(--brand);color:var(--cream);display:grid;place-items:center}
+
+.last{margin-top:14px;padding:14px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line)}
+.last .top{display:flex;gap:10px;align-items:flex-start}
+.last .top>div{flex:1}
+.last small{display:block;font-size:14px;color:var(--mute)}
+.last b{display:block;line-height:1.25}
+.last .x{width:44px;height:44px;margin:-8px -8px 0 0;border:0;background:none;color:var(--mute);display:grid;place-items:center}
+.last .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.last .row button{flex:1 1 140px;min-height:48px;border-radius:999px;font-weight:700;font-size:16px;border:1px solid var(--line);background:none;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+.last .row .ok{background:var(--sel);color:var(--onsel);border-color:var(--sel)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.ev:not(.help){flex-direction:column;justify-content:center;text-align:center;padding-block:12px}}
+.ev{display:flex;align-items:center;gap:10px;text-align:start;min-height:56px;padding:7px 10px 7px 8px;border:2px solid transparent;border-radius:14px;background:var(--card);font-weight:700;font-size:16px;line-height:1.12;box-shadow:var(--shadow)}
+.ev i{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--c);color:#fff}
+.red{--c:var(--red)}.org{--c:var(--org)}.amb{--c:var(--amb)}.blu{--c:var(--blu)}.tea{--c:var(--tea)}
+.ev.amb i{color:#2b2000}
+.ev[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--card))}
+.ev[data-ev=help]{grid-column:1/-1;flex-direction:row;justify-content:center;background:var(--red);color:#fff;font-size:18px;min-height:56px}
+.ev[data-ev=help] i{background:none;width:28px}
+.ev[data-ev=help][aria-pressed=true]{background:#a3172a;border-color:#fff;box-shadow:0 0 0 3px var(--red)}
+@media(max-width:359px){.ev:not(.help){font-size:14px;gap:7px;padding-inline:5px}.ev i{width:32px;height:32px}.ev i .ic{width:20px;height:20px}.lo{font-size:13px}}
+#waI{display:flex}
+#other{margin-top:8px;border:2px solid var(--sel)}
 
 .locopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.lo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;padding:10px 6px;border:2px solid transparent;border-radius:14px;background:var(--card);color:var(--teal);font-weight:700;font-size:14px;line-height:1.15;text-align:center;box-shadow:0 1px 3px rgba(11,53,54,.08)}
-.lo[aria-pressed=true]{background:var(--teal);color:var(--cream)}
-.loc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0 0;padding:16px;border-radius:16px;background:var(--card);box-shadow:0 10px 30px rgba(11,53,54,.18)}
+.lo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:8px 4px;border:0;border-radius:14px;background:var(--card);font-weight:700;font-size:15px;line-height:1.12;text-align:center;box-shadow:var(--shadow)}
+.lo[aria-pressed=true]{background:var(--sel);color:var(--onsel)}
+.loc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;margin-top:8px;padding:14px;border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
 .loc .l1{font-weight:700;font-size:18px;line-height:1.25}
-.loc .l2{color:var(--mute);font-size:14px;margin-top:2px}
-.loc .l2 a{color:var(--teal);font-weight:700}
-.loc[hidden],.loc [hidden]{display:none}
-.loc .retry{grid-column:1/-1;min-height:52px;border-radius:999px;border:0;background:var(--teal);color:var(--cream);font-size:16px}
-.loc .desc{color:var(--ink);font-weight:600;margin-top:6px}
-.loc .l3{margin-top:4px;font-weight:600}
-.loc button{min-height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-weight:700;font-size:16px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mute);margin-inline-end:8px;vertical-align:1px}
-.dot.ok{background:var(--grn)}.dot.wait{background:var(--amb);animation:pulse 1s infinite alternate}.dot.bad{background:var(--red)}
+.loc .l2{color:var(--mute);font-size:15px;margin-top:3px}
+.loc .l2 a{color:var(--ink);font-weight:700;display:inline-block;padding:6px 0}
+.loc .desc,.loc .l3{font-weight:600;margin-top:4px}
+.loc .x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mute);display:grid;place-items:center}
+.loc .retry{grid-column:1/-1;min-height:52px;border-radius:999px;border:0;background:var(--sel);color:var(--onsel);font-weight:700}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:8px;background:var(--grn)}
+.dot.wait{background:var(--amb);animation:pulse 1s infinite alternate}.dot.bad{background:var(--red)}
 @keyframes pulse{to{opacity:.3}}
-#manual{width:100%;margin-top:8px;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:48px}
+.flash{animation:flash .5s 2}@keyframes flash{50%{opacity:.35}}
 
-h2{font-size:20px;margin:22px 0 10px}
-h2 small{font-weight:400;font-size:14px;color:var(--mute);margin-inline-start:6px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.ev{display:flex;align-items:center;gap:10px;text-align:start;min-height:66px;padding:10px 12px;border:2px solid transparent;border-radius:12px;background:var(--card);font-weight:700;font-size:16px;line-height:1.15;box-shadow:0 1px 3px rgba(11,53,54,.08)}
-.ev i{flex:none;width:10px;align-self:stretch;border-radius:4px;background:var(--c)}
-.ev[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;min-height:44px;font-weight:600;font-size:15px}
-.chip[aria-pressed=true]{background:var(--teal);color:var(--cream);border-color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;min-height:46px;font-weight:600;font-size:16px}
+.chip[aria-pressed=true]{background:var(--sel);color:var(--onsel);border-color:var(--sel)}
+.preview{padding:14px 16px;border-radius:14px;background:var(--msg);white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.ver{margin-top:18px;text-align:center;font-size:13px;color:var(--mute)}
+.ver a{color:inherit}
 
-.photo{display:flex;gap:10px;align-items:center}
-.photo label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;flex:1;border:2px dashed var(--teal);border-radius:12px;font-weight:700;cursor:pointer;background:var(--card)}
-.photo input{position:absolute;opacity:0;width:1px;height:1px}
-.photo img{width:72px;height:56px;object-fit:cover;border-radius:10px}
-.photo button{min-height:56px;min-width:56px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-weight:700}
+.send{position:fixed;inset:auto 0 0;z-index:10;background:var(--brand);color:#fff;padding:8px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid #2c5d5e}
+.status{display:flex;align-items:center;gap:6px;min-height:26px;font-size:15px;font-weight:600;color:#d9e8e6;margin-bottom:5px}
+.status span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border-radius:999px;border:0;font-weight:700;font-size:18px;padding:0 18px;background:var(--cream);color:var(--brand)}
+.btn.need{background:none;color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream)}
+.btn.sec{background:none;color:#fff;box-shadow:inset 0 0 0 1px #4a7778;font-size:16px}
+.btn[disabled]{opacity:.45}
 
-details{margin-top:14px}
-summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-#note{width:100%;font-size:17px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:96px;resize:vertical;font-family:inherit;line-height:1.4}
-.preview{margin-top:20px;padding:16px;border-radius:14px;background:var(--teal);color:#e3eeed;white-space:pre-wrap;font-size:15px}
-.safety{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--cream);color:var(--teal);font-size:15px;font-weight:600}
-
-.send{position:fixed;left:0;right:0;bottom:0;background:var(--teal);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
-.send .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:0}
-.btn{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:999px;border:0;font-weight:700;font-size:18px;padding:0 20px;text-decoration:none}
-.btn.wa{background:var(--cream);color:var(--teal)}
-.btn.sec{background:transparent;color:#fff;border:1px solid #4a7778;font-size:16px}
-.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
-#msg{grid-column:1/-1;font-weight:600;font-size:14px;min-height:0;text-align:center;color:var(--cream)!important}
-.other{width:100%;margin-top:8px;font-size:17px;padding:14px;border:2px solid var(--teal);border-radius:12px;background:var(--card);min-height:52px}
-.sheet{position:fixed;inset:0;z-index:20;background:rgba(11,53,54,.72);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
-.sheet[hidden]{display:none}
-.sheet .card{width:100%;max-width:460px;background:var(--card);border-radius:20px;padding:24px 20px 14px;text-align:center}
-.sheet .pin{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--teal);color:var(--cream);display:grid;place-items:center}
-.sheet h2{font-family:"Gilda Display",Georgia,serif;font-weight:400;font-size:26px;margin:0 0 8px}
-.sheet p{margin:0 0 18px;color:var(--mute)}
-.sheet .btn{width:100%;background:var(--teal);color:var(--cream)}
-.sheet .later{margin-top:6px;min-height:48px;width:100%;border:0;background:none;font-weight:600;color:var(--mute)}
-#manualTxt{width:100%;font-size:17px;padding:12px;border:2px solid var(--teal);border-radius:12px;margin:4px 0 14px;resize:vertical;font-family:inherit}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(4,20,20,.75);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet .box{width:100%;max-width:460px;background:var(--card);border-radius:20px;padding:22px 18px 12px}
+.sheet h2{font:400 25px/1.1 "Gilda Display",Georgia,serif;margin:0 0 12px;text-align:center}
+.sheet .btn{width:100%;margin-top:12px;background:var(--sel);color:var(--onsel)}
+.sheet .later{margin-top:4px;min-height:48px;width:100%;border:0;background:none;font-weight:600;color:var(--mute)}
 .msheet{position:fixed;inset:0;z-index:30;background:var(--card);display:flex;flex-direction:column}
-.msheet[hidden]{display:none}
-.mtop{background:var(--teal);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px}
-.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.mhead h2{font-family:"Gilda Display",Georgia,serif;font-weight:400;font-size:24px;margin:0;color:var(--cream)}
-.mhead .x{min-width:44px;min-height:44px;border-radius:50%;border:1px solid #4a7778;background:none;color:#fff;font-size:18px}
+.mtop{background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px}
+.mhead{display:flex;align-items:center;justify-content:space-between}
+.mhead h2{font:400 24px/1.1 "Gilda Display",Georgia,serif;margin:0;color:var(--cream)}
+.mhead .x{width:46px;height:46px;border-radius:50%;border:1px solid #4a7778;background:none;display:grid;place-items:center}
 .msearch{display:flex;gap:6px;margin-top:10px}
-.msearch input{flex:1;font-size:16px;padding:10px 12px;border-radius:999px;border:0;min-height:46px}
-.msearch button{min-height:46px;padding:0 16px;border-radius:999px;border:0;background:var(--cream);color:var(--teal);font-weight:700}
-#map{flex:1;min-height:200px;background:#e8ecea}
-.mbot{padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.mbot p{margin:0 0 8px;font-size:14px;color:var(--mute);text-align:center}
-.mbot .btn{width:100%;background:var(--teal);color:var(--cream)}
+.msearch input{border-radius:999px;border:0;min-height:48px}
+.msearch button{min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--cream);color:var(--brand);font-weight:700}
+#map{flex:1;min-height:160px;background:#dfe5e3;z-index:0}
+.mbot{padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+.mbot p{margin-bottom:8px;font-size:15px;color:var(--mute);text-align:center}
+.mbot .btn{width:100%;background:var(--sel);color:var(--onsel)}
 .t4upin{color:var(--red);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-.phint{margin:8px 0 0;font-size:14px;color:var(--mute)}
-.ver{margin:10px 0 0;text-align:center;font-size:13px;color:var(--mute)}
-header{position:relative;overflow:hidden}
-header .wrap{position:relative;z-index:1;padding-block:26px 30px}
-.bglogo{position:absolute;right:-28px;top:-34px;height:210px;width:auto;color:var(--cream);opacity:.24;stroke-width:3.5;pointer-events:none}
-@media(min-width:720px){.bglogo{right:8%;height:260px;top:-50px}}
-.ev[data-ev=help]{grid-column:1/-1;justify-content:center;background:var(--red);color:#fff;font-size:18px;min-height:60px}
-.ev[data-ev=help] i{display:none}
-.ev[data-ev=help][aria-pressed=true]{background:#a3172a;border-color:#fff;box-shadow:0 0 0 3px var(--red)}
+.darkmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.88)}
 </style>
 </head>
 <body>
 <header><svg class="bglogo" viewBox="270 80 228 360" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="278" y="88" width="211" height="341" rx="105.5"/><path d="M281,305 C295,275 315,250 333,226 L344,204 L360,198 L385,176 L398,198 L409,222 L431,235 L444,252 L469,265 L488,276"/><path d="M385,176 L370,215 L384,250 L352,295 L340,336 L312,348 L302,395"/><path d="M340,336 C362,345 375,370 382,422"/><path d="M384,250 L438,290 L486,318"/><path d="M438,290 L444,330 L434,406"/></svg><div class="wrap">
-  <div class="brand"><h1>T4U <span>TRAFFIC</span></h1><div class="sub" data-t="tag">Road alerts for Transfer4yo drivers</div></div>
+  <div class="brandtxt"><h1>T4U <span>TRAFFIC</span></h1><p class="sub">Ceļu brīdinājumi Transfer4yo šoferiem</p></div>
+  <button class="theme" id="theme" aria-label="Pārslēgt nakts režīmu"></button>
 </div></header>
 
 <main class="wrap">
+  <section class="last" id="last" hidden aria-label="Tavs pēdējais brīdinājums">
+    <div class="top"><div><small id="lastAge"></small><b id="lastTxt"></b></div><button class="x" id="lastX" aria-label="Aizvērt"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></svg></button></div>
+    <div class="row"><button class="ok" id="lastClear"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><span id="lastClearT"></span></button><button id="lastAgain">Sūtīt vēlreiz</button></div>
+  </section>
 
-  <h2 data-t="s1">What's happening?</h2>
-  <div class="grid" id="events"></div>
-  <input id="other" type="text" maxlength="80" class="other" hidden>
+  <h2 id="hWhat">Kas notiek?</h2>
+  <div class="grid" id="events">
+    <button class="ev red help" data-ev="help" aria-pressed="false"><i><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M15 15l3.35 3.35" /> <path d="M9 15l-3.35 3.35" /> <path d="M5.65 5.65l3.35 3.35" /> <path d="M18.35 5.65l-3.35 3.35" /></svg></i><span>Palīdzība vajadzīga</span></button>
+    <button class="ev red" data-ev="closed" aria-pressed="false"><i><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 19l3.332 -11.661" /> <path d="M16 5l2.806 9.823" /> <path d="M12 8v-2" /> <path d="M12 13v-1" /> <path d="M12 18v-2" /> <path d="M3 3l18 18" /></svg></i><span>Ceļš slēgts</span></button>
+    <button class="ev red" data-ev="accident" aria-pressed="false"><i><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M7 6l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-5m0 -6h8m-6 0v-5m2 0h-4" /> <path d="M14 8v-2" /> <path d="M19 12h2" /> <path d="M17.5 15.5l1.5 1.5" /> <path d="M17.5 8.5l1.5 -1.5" /></svg></i><span>Avārija</span></button>
+    <button class="ev org" data-ev="chains" aria-pressed="false"><i><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 15l6 -6" /> <path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464" /> <path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463" /></svg></i><span>Ķēdes obligātas</span></button>
+    <button class="ev org" data-ev="ice" aria-pressed="false"><i><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10 4l2 1l2 -1" /> <path d="M12 2v6.5l3 1.72" /> <path d="M17.928 6.268l.134 2.232l1.866 1.232" /> <path d="M20.66 7l-5.629 3.25l.01 3.458" /> <path d="M19.928 14.268l-1.866 1.232l-.134 2.232" /> <path d="M20.66 17l-5.629 -3.25l-2.99 1.738" /> <path d="M14 20l-2 -1l-2 1" /> <path d="M12 22v-6.5l-3 -1.72" /> <path d="M6.072 17.732l-.134 -2.232l-1.866 -1.232" /> <path d="M3.34 17l5.629 -3.25l-.01 -3.458" /> <path d="M4.072 9.732l1.866 -1.232l.134 -2.232" /> <path d="M3.34 7l5.629 3.25l2.99 -1.738" /></svg></i><span>Apledojums</span></button>
+    <button class="ev org" data-ev="rock" aria-pressed="false"><i><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 20h18l-6.921 -14.612a2.3 2.3 0 0 0 -4.158 0l-6.921 14.612" /> <path d="M7.5 11l2 2.5l2.5 -2.5l2 3l2.5 -2" /></svg></i><span>Akmeņu nogruvums</span></button>
+    <button class="ev amb" data-ev="snow" aria-pressed="false"><i><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7" /> <path d="M11 15v.01m0 3v.01m0 3v.01m4 -4v.01m0 3v.01" /></svg></i><span>Sniegs uz ceļa</span></button>
+    <button class="ev blu" data-ev="jam" aria-pressed="false"><i><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5" /></svg></i><span>Sastrēgums</span></button>
+    <button class="ev blu" data-ev="works" aria-pressed="false"><i><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8a1 1 0 0 1 1 -1h14a1 1 0 0 1 1 1v7a1 1 0 0 1 -1 1h-14a1 1 0 0 1 -1 -1l0 -7" /> <path d="M7 16v4" /> <path d="M7.5 16l9 -9" /> <path d="M13.5 16l6.5 -6.5" /> <path d="M4 13.5l6.5 -6.5" /> <path d="M17 16v4" /> <path d="M5 20h4" /> <path d="M15 20h4" /> <path d="M17 7v-2" /> <path d="M7 7v-2" /></svg></i><span>Ceļa darbi</span></button>
+    <button class="ev blu" data-ev="police" aria-pressed="false"><i><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" /></svg></i><span>Policijas kontrole</span></button>
+    <button class="ev tea" data-ev="other" aria-pressed="false"><i><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 11v.01" /> <path d="M8 11v.01" /> <path d="M16 11v.01" /> <path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3l12 0" /></svg></i><span>Kaut kas cits</span></button>
+  </div>
+  <input id="other" type="text" maxlength="80" placeholder="Ieraksti, kas notiek" aria-label="Kas notiek" hidden>
 
-  <h2 data-t="s2">Where?</h2>
-  <div class="locopts">
-    <button class="lo" id="optGps" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-t="optGps"></span></button>
-    <button class="lo" id="optMap" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span data-t="optMap"></span></button>
-    <button class="lo" id="optText" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg><span data-t="optText"></span></button>
+  <h2 id="hWhere">Kur?</h2>
+  <div class="locopts" id="locopts">
+    <button class="lo" id="optGps" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0" /> <path d="M12 2l0 2" /> <path d="M12 20l0 2" /> <path d="M20 12l2 0" /> <path d="M2 12l2 0" /></svg><span>Mana atrašanās vieta</span></button>
+    <button class="lo" id="optMap" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5" /> <path d="M9 4v13" /> <path d="M15 7v5.5" /> <path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879" /> <path d="M19 18v.01" /></svg><span>Atzīmēt kartē</span></button>
+    <button class="lo" id="optText" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" /> <path d="M13.5 6.5l4 4" /></svg><span>Ierakstīt pašam</span></button>
   </div>
   <section class="loc" id="locCard" aria-live="polite" hidden>
     <div>
       <div class="l1" id="locRow"><span class="dot" id="dot"></span><span id="locMain"></span></div>
+      <div class="desc" id="locDesc"></div>
       <div class="l2" id="locSub"></div>
-      <div class="l2 desc" id="locDesc" hidden></div>
-      <div class="l3" id="locManual" hidden></div>
+      <div class="l3" id="locManual"></div>
     </div>
-    <button id="locClear" aria-label="Notīrīt">✕</button>
-    <button id="locRetry" class="retry" hidden></button>
+    <button class="x" id="locClear" aria-label="Notīrīt vietu"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></svg></button>
+    <button class="retry" id="locRetry" hidden></button>
   </section>
 
+  <h2>Virziens<small>nav obligāti</small></h2>
+  <div class="chips" id="dirs"><button class="chip" data-dir="up" aria-pressed="false">Uz kūrortu</button><button class="chip" data-dir="down" aria-pressed="false">Uz Ženēvu</button><button class="chip" data-dir="both" aria-pressed="false">Abos virzienos</button></div>
 
-  <h2><span data-t="dir">Direction</span><small data-t="opt">optional</small></h2>
-  <div class="chips" id="dirs"></div>
+  <h2><label for="note">Komentārs<small>nav obligāti</small></label></h2>
+  <textarea id="note" maxlength="300" rows="3" placeholder="Ieraksti jebko, ko gribi pateikt citiem šoferiem"></textarea>
 
-
-  <h2><span data-t="comment">Komentārs</span><small data-t="opt">nav obligāti</small></h2>
-  <textarea id="note" maxlength="300" rows="3"></textarea>
-
-  <div class="preview" id="preview"></div>
-  <p class="ver" id="ver">versija 15</p>
+  <div id="prevBox" hidden><h2>Ziņa izskatīsies tā</h2><div class="preview" id="preview"></div></div>
+  <p class="ver">versija 16 · vietu dati: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, GeoNames</p>
 </main>
 
-<div class="sheet" id="txtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="txtT"><div class="card">
-  <h2 id="txtT" data-t="manualTitle"></h2>
-  <textarea id="manualTxt" maxlength="160" rows="3"></textarea>
-  <button class="btn wa" id="txtSave" data-t="save"></button>
-  <button class="later" id="txtCancel" data-t="cancel"></button>
+<div class="sheet" id="txtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="txtT"><div class="box">
+  <h2 id="txtT">Apraksti vietu</h2>
+  <textarea id="manualTxt" maxlength="160" rows="3" aria-labelledby="txtT" placeholder="piem. A40 virzienā uz Chamonix, tūlīt aiz Cluses izbrauktuves"></textarea>
+  <button class="btn" id="txtSave">Saglabāt</button>
+  <button class="later" id="txtCancel">Atcelt</button>
 </div></div>
 
 <div class="msheet" id="mapSheet" hidden role="dialog" aria-modal="true" aria-labelledby="mapT">
   <div class="mtop">
-    <div class="mhead"><h2 id="mapT" data-t="mapTitle"></h2><button class="x" id="mapCancel" aria-label="Close">✕</button></div>
-    <form class="msearch" id="mapSearch"><input id="mapQ" type="search" autocomplete="off"><button data-t="mapSearch"></button></form>
+    <div class="mhead"><h2 id="mapT">Atzīmēt kartē</h2><button class="x" id="mapCancel" aria-label="Aizvērt karti"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></svg></button></div>
+    <form class="msearch" id="mapSearch"><input id="mapQ" type="search" autocomplete="off" placeholder="Pilsēta, ceļš vai vieta" aria-label="Meklēt vietu"><button>Meklēt</button></form>
   </div>
   <div id="map"></div>
-  <div class="mbot"><p id="mapHint" data-t="mapHint"></p><button class="btn wa" id="mapUse" aria-disabled="true" data-t="mapUse"></button></div>
+  <div class="mbot"><p id="mapHint" role="status"></p><button class="btn" id="mapUse" disabled>Izmantot šo vietu</button></div>
 </div>
 
 <div class="send"><div class="wrap">
-  <button class="btn wa" id="wa" aria-disabled="true" data-t="send">Send to WhatsApp</button>
-  <button class="btn sec" id="copy" aria-disabled="true" data-t="copy">Copy</button>
-  <div id="msg" role="status"></div>
+  <div class="status" id="status" role="status"><span id="statusT"></span></div>
+  <div class="acts">
+    <button class="btn need" id="wa"><span id="waI"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /> <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg></span><span id="waT">Izvēlies notikumu</span></button>
+    <button class="btn sec" id="copy">Kopēt</button>
+  </div>
 </div></div>
 
 <script>
 {
-const T={
-en:{optGps:"My location",optMap:"Pick on map",optText:"Type it",manualTitle:"Describe the place",manualPh2:"e.g. A40 towards Chamonix, just after the Cluses exit",save:"Save",cancel:"Cancel",mapTitle:"Pick on map",mapHint:"Tap the map to drop a pin. Drag it to adjust.",mapUse:"Use this place",mapSearch:"Search",searchPh:"Town, road or place",srcGps:"GPS",srcMap:"Map pin",notFound:"Nothing found",mapFail:"Map could not load. Check your connection.",s2:"Where?",otherPh:"Write what's happening",permTitle:"Allow your location",permText:"T4U TRAFFIC adds your exact location and a Google Maps link to every alert, so you never have to type where you are.",permAllow:"Allow location",permLater:"Not now",locOff:"Location is off. Tap ⟳ to allow it, or type the place:",locDenied:"Location is blocked. On iPhone: Settings → Privacy & Security → Location Services → Safari Websites → While Using the App. Then tap the button again. Or pick it on the map.",tag:"Road alerts for Transfer4yo drivers",s1:"What's happening?",photo:"Photo",opt:"optional",takePhoto:"Take a photo",dir:"Direction",more:"Quick notes",addText:"Add your own text",send:"Send to WhatsApp",copy:"Copy",
-safety:"Driving: let a passenger tap, or report when stopped safely. Emergency: 112.",
-locating:"Finding your location…",locFail:"Could not get GPS. Try again, or pick it on the map.",accuracy:"accuracy",manualPh:"e.g. A40 after Cluses exit",
-pick:"Tap an event. Location is added automatically.",copied:"Copied.",copyFail:"Copy blocked: select the preview text.",shared:"Sent.",captionHint:"Text copied too: paste it if WhatsApp drops the caption.",heading:"heading",map:"Map",reporter:"Transfer4yo driver",
-dirs:{up:"Towards resort",down:"Towards Geneva",both:"Both ways"},
-chains:{tyres:"Winter tyres OK",rec:"Chains recommended",req:"Chains required",x4:"4x4 only"},
-notes:{lane:"One lane open",queue:"Long queue",grit:"Gritters working",slow:"Drive slowly",police:"Police on site",detour:"Detour in place"},
-ev:{snow:"Snow on road",ice:"Black ice",chains:"Chains required",closed:"Road closed",accident:"Accident",jam:"Traffic jam",works:"Roadworks",police:"Police check",rock:"Rockfall",other:"Something else"}},
-fr:{optGps:"Ma position",optMap:"Choisir sur la carte",optText:"Écrire",manualTitle:"Décrivez le lieu",manualPh2:"ex. A40 vers Chamonix, juste après la sortie Cluses",save:"Enregistrer",cancel:"Annuler",mapTitle:"Choisir sur la carte",mapHint:"Touchez la carte pour poser une épingle. Faites-la glisser pour ajuster.",mapUse:"Utiliser ce lieu",mapSearch:"Chercher",searchPh:"Ville, route ou lieu",srcGps:"GPS",srcMap:"Épingle",notFound:"Aucun résultat",mapFail:"La carte ne se charge pas. Vérifiez la connexion.",s2:"Où ?",otherPh:"Décrivez ce qui se passe",permTitle:"Autoriser la localisation",permText:"T4U TRAFFIC ajoute votre position exacte et un lien Google Maps à chaque alerte : plus besoin d'écrire où vous êtes.",permAllow:"Autoriser la localisation",permLater:"Plus tard",locOff:"Localisation désactivée. Appuyez sur ⟳ pour l'autoriser, ou tapez le lieu :",locDenied:"Localisation bloquée. Sur iPhone : Réglages → Confidentialité et sécurité → Service de localisation → Sites web Safari → Lorsque l'app est active. Puis réessayez. Ou choisissez sur la carte.",tag:"Alertes routières des chauffeurs Transfer4yo",s1:"Que se passe-t-il ?",photo:"Photo",opt:"facultatif",takePhoto:"Prendre une photo",dir:"Sens",more:"Notes rapides",addText:"Ajouter un texte",send:"Envoyer sur WhatsApp",copy:"Copier",
-safety:"En conduisant : laissez un passager appuyer, ou signalez à l'arrêt. Urgence : 112.",
-locating:"Localisation en cours…",locFail:"GPS indisponible. Réessayez ou choisissez sur la carte.",accuracy:"précision",manualPh:"ex. A40 après la sortie Cluses",
-pick:"Choisissez un événement. Le lieu est ajouté automatiquement.",copied:"Copié.",copyFail:"Copie bloquée : sélectionnez le texte.",shared:"Envoyé.",captionHint:"Texte copié aussi : collez-le si WhatsApp perd la légende.",heading:"cap",map:"Carte",reporter:"Chauffeur Transfer4yo",
-dirs:{up:"Vers la station",down:"Vers Genève",both:"Les deux sens"},
-chains:{tyres:"Pneus hiver OK",rec:"Chaînes conseillées",req:"Chaînes obligatoires",x4:"4x4 uniquement"},
-notes:{lane:"Une voie ouverte",queue:"Longue file",grit:"Saleuses en action",slow:"Roulez lentement",police:"Police sur place",detour:"Déviation en place"},
-ev:{snow:"Neige sur la route",ice:"Verglas",chains:"Chaînes obligatoires",closed:"Route fermée",accident:"Accident",jam:"Bouchon",works:"Travaux",police:"Contrôle de police",rock:"Chute de pierres",other:"Autre chose"}},
-ru:{optGps:"Моё местоположение",optMap:"Отметить на карте",optText:"Написать",manualTitle:"Опишите место",manualPh2:"напр. A40 в сторону Шамони, сразу после съезда Cluses",save:"Сохранить",cancel:"Отмена",mapTitle:"Отметить на карте",mapHint:"Нажмите на карту, чтобы поставить метку. Перетащите для точности.",mapUse:"Выбрать это место",mapSearch:"Найти",searchPh:"Город, дорога или место",srcGps:"GPS",srcMap:"Метка",notFound:"Ничего не найдено",mapFail:"Карта не загрузилась. Проверьте связь.",s2:"Где?",otherPh:"Опишите, что случилось",permTitle:"Разрешите геолокацию",permText:"T4U TRAFFIC добавляет точное место и ссылку Google Maps в каждое сообщение — писать, где вы, не нужно.",permAllow:"Разрешить геолокацию",permLater:"Не сейчас",locOff:"Геолокация выключена. Нажмите ⟳, чтобы разрешить, или введите место:",locDenied:"Геолокация заблокирована. На iPhone: Настройки → Конфиденциальность и безопасность → Службы геолокации → Сайты Safari → При использовании. Затем повторите. Или отметьте на карте.",tag:"Дорожные оповещения водителей Transfer4yo",s1:"Что случилось?",photo:"Фото",opt:"необязательно",takePhoto:"Сделать фото",dir:"Направление",more:"Быстрые заметки",addText:"Добавить свой текст",send:"Отправить в WhatsApp",copy:"Копировать",
-safety:"За рулём: пусть нажимает пассажир, или сообщайте на остановке. Экстренная служба: 112.",
-locating:"Определяю местоположение…",locFail:"GPS недоступен. Повторите или отметьте на карте.",accuracy:"точность",manualPh:"напр. A40 после съезда Cluses",
-pick:"Выберите событие. Место добавится автоматически.",copied:"Скопировано.",copyFail:"Копирование заблокировано: выделите текст.",shared:"Отправлено.",captionHint:"Текст тоже скопирован: вставьте, если WhatsApp потеряет подпись.",heading:"курс",map:"Карта",reporter:"Водитель Transfer4yo",
-dirs:{up:"К курорту",down:"К Женеве",both:"В обе стороны"},
-chains:{tyres:"Зимней резины достаточно",rec:"Цепи рекомендованы",req:"Цепи обязательны",x4:"Только 4x4"},
-notes:{lane:"Открыта одна полоса",queue:"Длинная очередь",grit:"Работает техника",slow:"Ехать медленно",police:"На месте полиция",detour:"Есть объезд"},
-ev:{snow:"Снег на дороге",ice:"Гололёд",chains:"Нужны цепи",closed:"Дорога закрыта",accident:"ДТП",jam:"Пробка",works:"Дорожные работы",police:"Полиция",rock:"Камнепад",other:"Другое"}},
-lv:{comment:"Komentārs",commentPh:"Ieraksti jebko, ko gribi pateikt citiem šoferiem",photoCopied:"Foto nokopēts. WhatsApp čatā turi pirkstu uz teksta lauka un spied „Ielīmēt”.",photoHint:"Pēc „Sūtīt WhatsApp” atvērsies WhatsApp ar tekstu. Foto būs nokopēts: čatā turi pirkstu un spied „Ielīmēt”.",insecure:"Atrašanās vieta strādā tikai, ja lapa atvērta caur saiti (https://…), nevis kā fails no telefona vai čata.",noLoc:"Atrašanās vieta netika atļauta.",failLoc:"Neizdevās noteikt atrašanās vietu.",retryAllow:"Atļaut atrašanās vietu",retryAgain:"Mēģināt vēlreiz",optGps:"Mana atrašanās vieta",optMap:"Atzīmēt kartē",optText:"Ierakstīt pašam",manualTitle:"Apraksti vietu",manualPh2:"piem. A40 virzienā uz Chamonix, tūlīt aiz Cluses izbrauktuves",save:"Saglabāt",cancel:"Atcelt",mapTitle:"Atzīmēt kartē",mapHint:"Pieskaries kartei, lai noliktu piespraudi. Velc to, lai precizētu.",mapUse:"Izmantot šo vietu",mapSearch:"Meklēt",searchPh:"Pilsēta, ceļš vai vieta",srcGps:"GPS",srcMap:"Piespraude",notFound:"Nekas netika atrasts",mapFail:"Karte neielādējās. Pārbaudi savienojumu.",s2:"Kur?",otherPh:"Ieraksti, kas notiek",permTitle:"Atļauj atrašanās vietu",permText:"T4U TRAFFIC katram brīdinājumam pievieno precīzu vietu un Google Maps saiti, lai tev nekas nav jāraksta.",permAllow:"Atļaut atrašanās vietu",permLater:"Vēlāk",locOff:"Atrašanās vieta izslēgta. Spied ⟳, lai atļautu, vai ieraksti vietu:",locDenied:"Atrašanās vieta bloķēta. iPhone: Iestatījumi → Privātums un drošība → Atrašanās vietas pakalpojumi → Safari vietnes → Lietotnes lietošanas laikā. Tad spied pogu vēlreiz. Vai atzīmē kartē.",tag:"Ceļu brīdinājumi Transfer4yo šoferiem",s1:"Kas notiek?",photo:"Foto",opt:"nav obligāti",takePhoto:"Uzņemt foto",dir:"Virziens",more:"Ātrās piezīmes",addText:"Pievienot savu tekstu",send:"Sūtīt WhatsApp",copy:"Kopēt",
-safety:"Braucot: lai pogas spiež pasažieris, vai ziņo, kad droši apstājies. Ārkārtas gadījumā: 112.",
-locating:"Nosaka atrašanās vietu…",locFail:"GPS nav pieejams. Mēģini vēlreiz vai atzīmē kartē.",accuracy:"precizitāte",manualPh:"piem. A40 aiz Cluses izbrauktuves",
-pick:"Izvēlies notikumu. Vieta tiek pievienota automātiski.",copied:"Nokopēts.",copyFail:"Kopēšana bloķēta: iezīmē tekstu.",shared:"Nosūtīts.",captionHint:"Teksts arī nokopēts: ielīmē, ja WhatsApp to nepievieno.",heading:"kurss",map:"Karte",reporter:"Transfer4yo šoferis",
-dirs:{up:"Uz kūrortu",down:"Uz Ženēvu",both:"Abos virzienos"},
-chains:{tyres:"Ziemas riepas pietiek",rec:"Ķēdes ieteicamas",req:"Ķēdes obligātas",x4:"Tikai 4x4"},
-notes:{lane:"Atvērta viena josla",queue:"Gara rinda",grit:"Strādā kaisītāji",slow:"Brauciet lēni",police:"Policija uz vietas",detour:"Ir apbraucamais ceļš"},
-ev:{snow:"Sniegs uz ceļa",ice:"Apledojums",chains:"Ķēdes obligātas",closed:"Ceļš slēgts",accident:"Avārija",jam:"Sastrēgums",works:"Ceļa darbi",police:"Policijas kontrole",rock:"Akmeņu nogruvums",other:"Kaut kas cits",help:"Palīdzība vajadzīga"}}
-};
-const SEV={tea:"var(--teal)",red:"var(--red)",org:"var(--org)",amb:"var(--amb)",blu:"var(--blu)",grn:"var(--grn)"};
-const EVENTS=[["help","red"],["closed","red"],["accident","red"],["chains","org"],["ice","org"],["rock","org"],["snow","amb"],["jam","blu"],["works","blu"],["police","blu"],["other","tea"]];
+const SEND_ICONS={moon:'<svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></svg>',sun:'<svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg>'};
+const NAMES={};document.querySelectorAll("[data-ev]").forEach(b=>NAMES[b.dataset.ev]=b.textContent.trim());
 const EMO={help:"🆘",closed:"⛔",accident:"🚨",chains:"⛓",ice:"🧊",rock:"🪨",snow:"❄️",jam:"🚗",works:"🚧",police:"👮",other:"⚠️"};
-const COMPASS=["N","NE","E","SE","S","SW","W","NW"];
+const DIRS={up:"Uz kūrortu",down:"Uz Ženēvu",both:"Abos virzienos"};
+const DIR8=["Z","ZA","A","DA","D","DR","R","ZR"];
+/* A place is "fresh" for this long after it was measured; then it is measured again before sending. */
+const FRESH=5*60000,FRESH_HELP=60000,SHOW_AGE=2*60000,LAST_KEEP=12*3600000;
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let saved={};try{saved=JSON.parse(localStorage.getItem("t4utraffic")||"{}")}catch(e){}
-const S={lang:"lv",ev:null,dir:null,chains:null,notes:new Set(),note:"",other:"",pos:null,src:"",place:"",desc:"",roadRef:"",geoState:"off",geoErr:"",manual:"",photo:null};
-const t=k=>T[S.lang][k]??T.en[k];
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const S={ev:null,other:"",dir:null,note:"",manual:"",pos:null,src:"",place:"",desc:"",roadRef:"",facts:null,geo:"off",err:"",staleOk:false};
+const hhmm=t=>new Date(t).toLocaleTimeString("lv",{hour:"2-digit",minute:"2-digit"});
+const mins=ms=>{const m=Math.max(1,Math.round(ms/60000));return m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:""}`};
+const age=()=>S.pos&&S.src==="gps"?Date.now()-S.pos.ts:0;
+const stale=()=>age()>(S.ev==="help"?FRESH_HELP:FRESH);
+const coords=()=>`${S.pos.lat.toFixed(5)}, ${S.pos.lon.toFixed(5)}`;
+const mapsUrl=()=>`https://www.google.com/maps/search/?api=1&query=${S.pos.lat.toFixed(5)},${S.pos.lon.toFixed(5)}`;
+const heading=()=>S.pos?.head!=null?`kurss ${DIR8[Math.round(S.pos.head/45)%8]}`:"";
 
-/* ---------- rendering ---------- */
-function render(){
-  document.documentElement.lang=S.lang;
-  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
-  $("events").innerHTML=EVENTS.map(([k,s])=>`<button class="ev" data-ev="${k}" style="--c:${SEV[s]}" aria-pressed="${S.ev===k}"><i></i>${esc(T[S.lang].ev[k])}</button>`).join("");
-  $("dirs").innerHTML=Object.keys(T.en.dirs).map(d=>`<button class="chip" data-dir="${d}" aria-pressed="${S.dir===d}">${esc(T[S.lang].dirs[d])}</button>`).join("");
-  $("manualTxt").placeholder=t("manualPh2");$("mapQ").placeholder=t("searchPh");$("other").placeholder=t("otherPh");$("note").placeholder=t("commentPh");
-  renderLoc();renderPreview();
+/* ---------- what is still missing before the alert can be sent ---------- */
+function need(){
+  if(!S.ev)return{t:"Izvēlies notikumu",go:"hWhat",el:"events"};
+  if(S.ev==="other"&&!S.other.trim())return{t:"Ieraksti, kas notiek",go:"other",el:"other",focus:1};
+  if(S.geo==="wait"&&((!S.pos&&!S.manual.trim())||(S.pos&&stale()&&!S.staleOk)))return{t:"Nosaka vietu…",busy:1};
+  if(!S.pos&&!S.manual.trim())return{t:"Norādi vietu",go:"hWhere",el:"locopts"};
+  return null;
 }
-function mapsUrl(){return S.pos?`https://www.google.com/maps/search/?api=1&query=${S.pos.lat.toFixed(5)},${S.pos.lon.toFixed(5)}`:""}
-function renderLoc(){
-  $("locRetry").hidden=true;
-  const busy=S.geoState==="wait",err=S.geoState==="denied"||S.geoState==="fail"||S.geoState==="insecure",man=S.manual.trim();
-  $("optGps").setAttribute("aria-pressed",String(S.src==="gps"&&!!S.pos));
-  $("optMap").setAttribute("aria-pressed",String(S.src==="map"&&!!S.pos));
-  $("optText").setAttribute("aria-pressed",String(!!man));
-  $("locCard").hidden=!(S.pos||man||busy||err);
-  $("locRow").hidden=!(S.pos||busy||err);
-  const dot=$("dot"),main=$("locMain"),sub=$("locSub");
-  $("locDesc").hidden=!(S.pos&&S.desc);$("locDesc").textContent=S.desc?"ℹ️ "+S.desc:"";
-  $("locManual").hidden=!man;$("locManual").textContent=man?"✏️ "+man:"";
-  sub.textContent="";
-  if(busy){dot.className="dot wait";main.textContent=t("locating");return}
-  if(err&&!S.pos){dot.className="dot bad";if(S.geoState==="insecure"){main.textContent=t("insecure");return}
-    main.textContent=t(S.geoState==="denied"?"noLoc":"failLoc")+(S.geoErr?` (kods ${S.geoErr})`:"");$("locRetry").hidden=false;$("locRetry").textContent=t(S.geoState==="denied"?"retryAllow":"retryAgain");return}
-  if(S.pos){
-    dot.className="dot ok";
-    main.textContent=S.place||`${S.pos.lat.toFixed(5)}, ${S.pos.lon.toFixed(5)}`;
-    const bits=[esc(t(S.src==="map"?"srcMap":"srcGps"))];
-    if(S.pos.acc!=null)bits.push(`±${Math.round(S.pos.acc)} m`);
-    if(S.pos.head!=null)bits.push(`${esc(t("heading"))} ${COMPASS[Math.round(S.pos.head/45)%8]}`);
-    bits.push(`<a href="${mapsUrl()}" target="_blank" rel="noopener">${esc(t("map"))}</a>`);
-    sub.innerHTML=bits.join(" · ");
-  }
-}
-function hasLoc(){return !!S.pos||!!S.manual.trim()}
 function buildText(){
-  const L=T[S.lang],lines=[];
-  lines.push(`${EMO[S.ev]} ${(S.ev==="other"?(S.other.trim()||L.ev.other):L.ev[S.ev]).toUpperCase()}`);
-  if(S.pos){lines.push(`📍 ${S.place||`${S.pos.lat.toFixed(5)}, ${S.pos.lon.toFixed(5)}`}`);if(S.desc)lines.push(`ℹ️ ${S.desc}`)}
-  if(S.manual.trim())lines.push(`📝 ${S.manual.trim()}`);
-  const dir=[S.dir?L.dirs[S.dir]:"",S.pos&&S.pos.head!=null?`${L.heading} ${COMPASS[Math.round(S.pos.head/45)%8]}`:""].filter(Boolean).join(" · ");
-  if(dir)lines.push(`🧭 ${dir}`);
-  if(S.chains)lines.push(`🛞 ${L.chains[S.chains]}`);
-  const notes=[...S.notes].map(n=>L.notes[n]);if(S.note.trim())notes.push(S.note.trim());
-  if(notes.length)lines.push(`💬 ${notes.join(", ")}`);
-  if(S.pos)lines.push(`🗺 ${mapsUrl()}`);
-  const d=new Date();lines.push(`🕒 ${d.toLocaleTimeString(S.lang,{hour:"2-digit",minute:"2-digit"})}`);
-  return lines.join("\n");
+  const l=[`${EMO[S.ev]} ${(S.ev==="other"?(S.other.trim()||NAMES.other):NAMES[S.ev]).toUpperCase()}`];
+  if(S.pos){l.push(`📍 ${S.place||coords()}`);if(S.desc)l.push(`ℹ️ ${S.desc}`)}
+  if(S.manual.trim())l.push(`📝 ${S.manual.trim()}`);
+  const d=[S.dir?DIRS[S.dir]:"",heading()].filter(Boolean).join(" · ");if(d)l.push(`🧭 ${d}`);
+  if(S.note.trim())l.push(`💬 ${S.note.trim()}`);
+  if(S.pos)l.push(`🗺 ${mapsUrl()}`);
+  l.push(`🕒 ${hhmm(Date.now())}`);
+  if(age()>SHOW_AGE)l.push(`⏱ Vieta noteikta ${hhmm(S.pos.ts)} (pirms ${mins(age())})`);
+  return l.join("\n");
 }
-function renderPreview(){
-  const ok=!!S.ev&&hasLoc()&&(S.ev!=="other"||!!S.other.trim());
+
+/* ---------- drawing ---------- */
+let note="",noteTm=0;
+function say(t){note=t;clearTimeout(noteTm);noteTm=setTimeout(()=>{note="";drawSend()},6000);drawSend()}
+function set(el,t){if(el.textContent!==t)el.textContent=t}
+function drawSend(){
+  const n=need(),b=$("wa");
+  b.classList.toggle("need",!!n);b.disabled=!!n?.busy;$("copy").disabled=!!n;$("waI").hidden=!!n;
+  set($("waT"),n?n.t:"Sūtīt WhatsApp");
+  let s=note;
+  if(!s&&!navigator.onLine)s=S.pos?`Nav interneta · ${S.place||coords()}`:"Nav interneta. GPS vieta strādā arī tā.";
+  if(!s&&S.pos)s=(S.place||coords())+(age()>SHOW_AGE?` · pirms ${mins(age())}`:"");
+  if(!s&&S.manual.trim())s=S.manual.trim();
+  set($("statusT"),s);$("status").hidden=!s;
+}
+function draw(){
+  document.querySelectorAll("[data-ev]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ev===S.ev)));
+  document.querySelectorAll("[data-dir]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.dir===S.dir)));
   $("other").hidden=S.ev!=="other";
-  $("preview").textContent=S.ev?buildText():t("pick");
-  ["wa","copy"].forEach(id=>$(id).setAttribute("aria-disabled",String(!ok)));
+  const man=S.manual.trim(),wait=S.geo==="wait",bad=!S.pos&&(S.geo==="denied"||S.geo==="fail"||S.geo==="insecure");
+  $("optGps").setAttribute("aria-pressed",String(!!S.pos&&S.src==="gps"));
+  $("optMap").setAttribute("aria-pressed",String(!!S.pos&&S.src==="map"));
+  $("optText").setAttribute("aria-pressed",String(!!man));
+  $("locCard").hidden=!(S.pos||man||wait||bad);
+  $("locRow").hidden=!(S.pos||wait||bad);
+  $("dot").className="dot"+(wait?" wait":bad?" bad":"");
+  set($("locMain"),S.pos?(S.place||coords()):wait?"Nosaka atrašanās vietu…":S.geo==="insecure"?"Atrašanās vieta strādā tikai, ja lapa atvērta caur saiti (https://…).":S.geo==="denied"?"Atrašanās vieta netika atļauta.":"Neizdevās noteikt atrašanās vietu.");
+  $("locDesc").hidden=!(S.pos&&S.desc);set($("locDesc"),S.desc);
+  $("locManual").hidden=!man;set($("locManual"),man);
+  $("locSub").hidden=!S.pos;
+  if(S.pos){
+    const a=document.createElement("a");a.href=mapsUrl();a.target="_blank";a.rel="noopener";a.textContent="Google Maps";
+    const bits=[S.src==="map"?"Piespraude":"GPS",S.pos.acc!=null?`±${Math.round(S.pos.acc)} m`:"",heading(),S.src==="gps"?(wait?"atjauno…":age()>SHOW_AGE?`pirms ${mins(age())}`:"tikko noteikta"):""].filter(Boolean);
+    $("locSub").replaceChildren(bits.join(" · ")+" · ",a);
+  }
+  $("locRetry").hidden=!(bad&&S.geo!=="insecure");set($("locRetry"),S.geo==="denied"?"Atļaut atrašanās vietu":"Mēģināt vēlreiz");
+  $("prevBox").hidden=!S.ev;if(S.ev)set($("preview"),buildText());
+  drawSend();
 }
-function say(k,color){const m=$("msg");m.textContent=t(k);clearTimeout(say.tm);say.tm=setTimeout(()=>m.textContent="",7000)}
 
 /* ---------- location ---------- */
-let geoAbort=null;
+let seq=0,lastTry=0;
 function locate(){
-  if(!window.isSecureContext){S.geoState="insecure";renderLoc();return}
-  if(!("geolocation" in navigator)){S.geoState="fail";S.geoErr="nav";renderLoc();return}
-  S.geoState="wait";S.geoErr="";renderLoc();
-  const ok=async p=>{
-    const c=p.coords;
-    S.pos={lat:c.latitude,lon:c.longitude,acc:c.accuracy,head:(c.heading!=null&&!isNaN(c.heading)&&c.speed>2)?c.heading:null};
-    S.geoState="ok";S.src="gps";try{localStorage.setItem("t4uLoc","1")}catch(e){}renderLoc();renderPreview();
-    await reverse();
+  if(!window.isSecureContext){S.geo="insecure";draw();return}
+  if(!("geolocation" in navigator)){S.geo="fail";draw();return}
+  if(S.geo==="wait")return;
+  const my=++seq;S.geo="wait";S.err="";S.staleOk=false;lastTry=Date.now();draw();
+  /* never hold an alert back for long: after 10 s an older place may be sent, marked with its age */
+  const tm=setTimeout(()=>{if(my===seq&&S.geo==="wait"){S.staleOk=true;draw()}},10000);
+  const ok=p=>{
+    if(my!==seq)return;clearTimeout(tm);
+    const c=p.coords,old=S.src==="gps"?S.pos:null;
+    S.pos={lat:c.latitude,lon:c.longitude,acc:c.accuracy,ts:Date.now(),head:(c.heading!=null&&!isNaN(c.heading)&&c.speed>2)?c.heading:null};
+    S.src="gps";S.geo="ok";put("t4uLoc","1");
+    if(!(old&&S.place&&distM(old.lat,old.lon,S.pos.lat,S.pos.lon)<60)){S.place=S.desc=S.roadRef="";S.facts=null;describePlace()}
+    draw();
   };
-  const bad=err=>{S.geoState=err.code===1?"denied":"fail";S.geoErr=String(err.code||"");renderLoc();renderPreview()};
-  // 1st try: precise GPS. If GPS is slow or unavailable, fall back to network location.
-  navigator.geolocation.getCurrentPosition(ok,err=>{
-    if(err.code===1)return bad(err);
-    navigator.geolocation.getCurrentPosition(ok,bad,{enableHighAccuracy:false,timeout:20000,maximumAge:120000});
+  const fail=e=>{if(my!==seq)return;clearTimeout(tm);S.geo=e.code===1?"denied":"fail";S.staleOk=true;draw()};
+  navigator.geolocation.getCurrentPosition(ok,e=>{
+    if(e.code===1||my!==seq)return fail(e);
+    navigator.geolocation.getCurrentPosition(ok,fail,{enableHighAccuracy:false,timeout:12000,maximumAge:60000});
   },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
 }
-async function reverse(){
-  if(!S.pos)return;
-  geoAbort?.abort();geoAbort=new AbortController();const tm=setTimeout(()=>geoAbort.abort(),7000);
-  try{
-    const u=`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&addressdetails=1&namedetails=1&accept-language=fr&lat=${S.pos.lat}&lon=${S.pos.lon}`;
-    const r=await fetch(u,{signal:geoAbort.signal,headers:{"Accept":"application/json"}});
-    const j=await r.json();const a=j.address||{};
-    const ref=j.namedetails?.ref||"";
-    const roadTxt=[...new Set([ref,a.road].filter(Boolean))].join(" ");
-    const town=a.village||a.town||a.city||a.hamlet||a.suburb||a.municipality||"";
-    const area=a.county||a.state||"";
-    S.place=[roadTxt,town,a.postcode,(!town?area:"")].filter(Boolean).join(", ")||j.display_name||"";
-    S.roadRef=ref;
-  }catch(e){/* keep coordinates only */}
-  clearTimeout(tm);renderLoc();renderPreview();
-  describe();
+function dropPlace(){seq++;S.pos=null;S.src=S.place=S.desc=S.roadRef="";S.facts=null;S.geo="off";S.staleOk=false}
+/* tapping an event fixes the place where it was tapped */
+function placeForEvent(){
+  if(S.src==="map")return;
+  if(S.pos){if(age()>15000)locate()}
+  else if(!S.manual.trim()&&S.geo==="off")locate();
 }
+function tick(){
+  if(document.hidden)return;
+  if(S.ev&&S.src==="gps"&&S.pos&&S.geo!=="wait"&&stale()&&Date.now()-lastTry>60000)locate();
+  draw();drawLast();
+}
+setInterval(tick,15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(S.pos&&S.src==="gps"&&age()>60000)locate();tick()}});
+addEventListener("online",()=>{if(S.pos&&!S.place)describePlace();draw()});
+addEventListener("offline",draw);
 
-/* ---------- short description of the spot, from OpenStreetMap data ---------- */
-const DIR8=["Z","ZA","A","DA","D","DR","R","ZR"];
+/* ---------- address and short description ---------- */
 function distM(a,b,c,d){const R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
-function bearing(a,b,c,d){const r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);return (Math.atan2(y,x)/r+360)%360}
+function dir8(a,b,c,d){const r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);return DIR8[Math.round(((Math.atan2(y,x)/r+360)%360)/45)%8]}
 function fmtD(m){return m<950?`${Math.max(100,Math.round(m/100)*100)} m`:`${(m/1000).toFixed(m<9500?1:0).replace(".",",")} km`}
-const OVERPASS=["https://overpass-api.de/api/interpreter","https://maps.mail.ru/osm/tools/overpass/api/interpreter","https://overpass.private.coffee/api/interpreter","https://overpass.kumi.systems/api/interpreter"];
-const DBG=[];
-async function overpass(q){
-  for(const url of OVERPASS){
-    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),14000);
+const fromTown=(n,la,lo,p)=>{const d=distM(la,lo,p.lat,p.lon);return d<700?`${n} centrā`:`${fmtD(d)} uz ${dir8(la,lo,p.lat,p.lon)} no ${n}`};
+async function fetchJson(u,ms,opt){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(u,{...opt,signal:ac.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(tm)}}
+const OVERPASS=["https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter"];
+async function describePlace(){
+  const p=S.pos,same=()=>S.pos&&S.pos.lat===p.lat&&S.pos.lon===p.lon,facts={};
+  /* 1) nearest town from the list stored on the phone: works without internet */
+  try{
+    const L=await fetchJson("places.json",8000);let b=null;
+    for(const x of L){const d=distM(x[1],x[2],p.lat,p.lon);if(!b||d<b.d)b={x,d}}
+    if(b&&b.d<30000&&same()&&!S.desc){S.desc=fromTown(b.x[0],b.x[1],b.x[2],p);facts.tuvaka_vieta={nosaukums:b.x[0],attalums_m:Math.round(b.d),virziens_no_tas:dir8(b.x[1],b.x[2],p.lat,p.lon)};draw()}
+  }catch(e){}
+  if(!navigator.onLine||!same())return;
+  /* 2) street address */
+  try{
+    const j=await fetchJson(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&addressdetails=1&namedetails=1&accept-language=fr&lat=${p.lat}&lon=${p.lon}`,8000);
+    if(!same())return;
+    const a=j.address||{},ref=j.namedetails?.ref||"",town=a.village||a.town||a.city||a.hamlet||a.suburb||a.municipality||"";
+    S.place=[[...new Set([ref,a.road].filter(Boolean))].join(" "),town,a.postcode,town?"":(a.county||a.state)].filter(Boolean).join(", ")||j.display_name||"";
+    S.roadRef=ref;draw();
+  }catch(e){}
+  if(!same())return;
+  facts.adrese=S.place;facts.cels=S.roadRef;
+  /* 3) motorway exits, tunnels and passes nearby */
+  const q=`[out:json][timeout:12];(node(around:4000,${p.lat},${p.lon})[highway=motorway_junction];node(around:2000,${p.lat},${p.lon})[mountain_pass=yes][name];way(around:250,${p.lat},${p.lon})[highway][tunnel=yes][name];node(around:8000,${p.lat},${p.lon})[place~"^(city|town|village)$"][name];);out center tags;`;
+  for(const u of OVERPASS){
     try{
-      const r=await fetch(url+"?data="+encodeURIComponent(q.replace(/\n/g,"")),{signal:ac.signal});
-      clearTimeout(tm);if(!r.ok){DBG.push(url.split("/")[2]+" "+r.status);continue}
-      const j=await r.json();if(Array.isArray(j.elements)&&!j.remark)return j.elements;
-      DBG.push(url.split("/")[2]+" remark");
-    }catch(e){clearTimeout(tm);DBG.push(url.split("/")[2]+" "+e.name)}
+      const j=await fetchJson(u+"?data="+encodeURIComponent(q),12000);if(!Array.isArray(j.elements)||j.remark)continue;
+      if(!same())return;
+      const all=j.elements.map(e=>{const la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon;return{t:e.tags||{},la,lo,d:distM(p.lat,p.lon,la,lo)}}).filter(x=>x.la!=null).sort((a,b)=>a.d-b.d),out=[];
+      const tun=all.find(x=>x.t.tunnel==="yes"),pass=all.find(x=>x.t.mountain_pass==="yes"),jn=all.find(x=>x.t.highway==="motorway_junction"&&(/^A\s?\d/.test(S.roadRef)||x.d<1200));
+      if(tun){out.push(`pie tuneļa ${tun.t.name}`);facts.tunelis={nosaukums:tun.t.name,attalums_m:Math.round(tun.d)}}
+      if(pass){out.push(`pie pārejas ${pass.t.name}`);facts.pareja={nosaukums:pass.t.name,attalums_m:Math.round(pass.d)}}
+      if(jn){const n=jn.t.name||jn.t.destination||"";out.push(`${fmtD(jn.d)} no izbrauktuves${jn.t.ref?" "+jn.t.ref:""}${n?` (${n})`:""}`);facts.izbrauktuve={nr:jn.t.ref||"",nosaukums:n,attalums_m:Math.round(jn.d)}}
+      const pl=all.filter(x=>x.t.place),near=pl[0],big=pl.find(x=>/city|town/.test(x.t.place)),best=near&&near.d<1500?near:(big||near);
+      if(best){out.push(fromTown(best.t.name,best.la,best.lo,p));facts.tuvaka_vieta={nosaukums:best.t.name,attalums_m:Math.round(best.d),virziens_no_tas:dir8(best.la,best.lo,p.lat,p.lon)}}
+      if(out.length){S.desc=out.slice(0,3).join(", ");draw()}
+      break;
+    }catch(e){}
   }
-  throw new Error("no overpass");
+  if(same()){S.facts=facts;aiDescribe()}
 }
-/* ---------- AI description (optional, via our Cloudflare Worker) ---------- */
-const AI_URL=""; // e.g. "https://t4u-ai.<name>.workers.dev" — empty = AI off
+/* AI description, off until the Cloudflare Worker address is filled in, e.g. "https://t4u-ai.<name>.workers.dev" */
+const AI_URL="";
 async function aiDescribe(){
   if(!AI_URL||!S.pos||!S.facts)return;
-  const pos0=S.pos;
-  const f={...S.facts,brauc_virziena:S.dir?T.lv.dirs[S.dir]:"",kurss:S.pos.head!=null?COMPASS[Math.round(S.pos.head/45)%8]:""};
-  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
+  const p=S.pos;
   try{
-    const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(f),signal:ac.signal});
-    const j=await r.json();
-    if(j.text&&S.pos===pos0){S.desc=j.text.slice(0,200);S.aiDesc=true;renderLoc();renderPreview()}
-    else DBG.push("ai "+(j.error||"empty"));
-  }catch(e){DBG.push("ai "+e.name)}
-  clearTimeout(tm);
+    const j=await fetchJson(AI_URL,12000,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...S.facts,brauc_virziena:S.dir?DIRS[S.dir]:"",kurss:heading()})});
+    if(j.text&&S.pos===p){S.desc=j.text.slice(0,200);draw()}
+  }catch(e){}
 }
-let descAbort=null;
-async function describe(){
-  if(!S.pos)return;
-  const {lat,lon}=S.pos;S.desc="";
-  const pos0=S.pos;
-  const facts={adrese:S.place||"",cels:S.roadRef||""};
-  /* step 1 (fast): distance from the nearest town, from the address service */
-  try{
-    const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=12&accept-language=fr&lat=${lat}&lon=${lon}`);
-    const j=await r.json();const nm=j.name||j.address?.town||j.address?.city||j.address?.village;
-    if(nm&&j.lat&&S.pos===pos0){const d=distM(+j.lat,+j.lon,lat,lon);facts.tuvaka_vieta={nosaukums:nm,attalums_m:Math.round(d),virziens_no_tas:DIR8[Math.round(bearing(+j.lat,+j.lon,lat,lon)/45)%8]};S.desc=d<700?`${nm} centrā`:`${fmtD(d)} uz ${DIR8[Math.round(bearing(+j.lat,+j.lon,lat,lon)/45)%8]} no ${nm}`;renderLoc();renderPreview()}
-  }catch(e){DBG.push("nominatim "+e.name)}
-  /* step 2 (slow, optional): exits, tunnels and passes from Overpass */
-  descAbort?.abort();descAbort=new AbortController();const tm=setTimeout(()=>descAbort.abort(),45000);
-  const q=`[out:json][timeout:15];(
-node(around:4000,${lat},${lon})[highway=motorway_junction];
-node(around:2000,${lat},${lon})[mountain_pass=yes][name];
-way(around:250,${lat},${lon})[highway][tunnel=yes][name];
-node(around:8000,${lat},${lon})[place~"^(city|town|village)$"][name];
-);out center tags;`;
-  try{
-    const els=await overpass(q);
-    const pt=e=>{const la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon;return{e,d:distM(lat,lon,la,lo),la,lo}};
-    const all=els.map(pt).filter(x=>x.la!=null).sort((a,b)=>a.d-b.d);
-    const parts=[];
-    const tun=all.find(x=>x.e.type==="way"&&x.e.tags.tunnel==="yes");
-    if(tun){parts.push(`pie tuneļa ${tun.e.tags.name}`);facts.tunelis={nosaukums:tun.e.tags.name,attalums_m:Math.round(tun.d)}}
-    const pass=all.find(x=>x.e.tags.mountain_pass==="yes"||x.e.tags.natural==="saddle");
-    if(pass){parts.push(`${pass.d<300?"uz":"pie"} pārejas ${pass.e.tags.name}`);facts.pareja={nosaukums:pass.e.tags.name,attalums_m:Math.round(pass.d)}}
-    const motorway=/^A\s?\d/.test(S.roadRef||"");
-    const jn=all.find(x=>x.e.tags.highway==="motorway_junction"&&(motorway||x.d<1200));
-    if(jn){const t=jn.e.tags,nm=t.name||t.destination||"";facts.izbrauktuve={nr:t.ref||"",nosaukums:nm,attalums_m:Math.round(jn.d)};parts.push(`${fmtD(jn.d)} no izbrauktuves${t.ref?" "+t.ref:""}${nm?` (${nm})`:""}`)}
-    if(!tun){const br=all.find(x=>x.e.type==="way"&&x.e.tags.bridge==="yes");if(br&&br.d<150)parts.push(`uz tilta ${br.e.tags.name}`)}
-    const places=all.filter(x=>x.e.tags.place);
-    const big=places.find(x=>/city|town/.test(x.e.tags.place)&&x.d<12000);
-    const near=places[0];
-    const pl=near&&near.d<1500?near:(big||near);
-    if(pl){
-      facts.tuvaka_vieta={nosaukums:pl.e.tags.name,attalums_m:Math.round(pl.d),virziens_no_tas:DIR8[Math.round(bearing(pl.la,pl.lo,lat,lon)/45)%8]};
-      if(pl.d<700)parts.push(`${pl.e.tags.name} centrā`);
-      else parts.push(`${fmtD(pl.d)} uz ${DIR8[Math.round(bearing(pl.la,pl.lo,lat,lon)/45)%8]} no ${pl.e.tags.name}`);
-    }
-    if(parts.length&&S.pos===pos0)S.desc=parts.slice(0,3).join(", ");
-  }catch(e){/* keep the quick town description */}
-  if(S.pos===pos0){S.facts=facts;await aiDescribe()}
-  if(location.search.includes("debug"))S.desc=(S.desc||"")+" | DEBUG: "+DBG.join(" | ");
-  clearTimeout(tm);renderLoc();renderPreview();
-}
-
-/* ---------- photo ---------- */
-
-function shrink(file,max,q){return new Promise((res,rej)=>{
-  const img=new Image();img.onload=()=>{
-    const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");
-    c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-    c.toBlob(b=>b?res(new File([b],"t4u-traffic.jpg",{type:"image/jpeg"})):rej(),"image/jpeg",q);URL.revokeObjectURL(img.src)};
-  img.onerror=rej;img.src=URL.createObjectURL(file)})}
 
 /* ---------- sending ---------- */
-async function copyText(txt){try{await navigator.clipboard.writeText(txt);return true}catch(e){return false}}
-function reset(){S.ev=null;S.dir=null;S.chains=null;S.notes.clear();S.note="";$("note").value="";S.other="";$("other").value="";S.photo=null;render()}
-function toPng(file){return new Promise((res,rej)=>{
-  const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=img.width;c.height=img.height;c.getContext("2d").drawImage(img,0,0);c.toBlob(b=>b?res(b):rej(),"image/png");URL.revokeObjectURL(img.src)};
-  img.onerror=rej;img.src=URL.createObjectURL(file)})}
-async function send(){
-  const txt=buildText(),wa="https://wa.me/?text="+encodeURIComponent(txt);
-  if(S.photo){
-    /* 1) copy the photo, then open WhatsApp straight away with the text; the driver pastes the photo in the chat */
-    try{
-      if(!window.ClipboardItem||!navigator.clipboard?.write)throw 0;
-      await navigator.clipboard.write([new ClipboardItem({"image/png":toPng(S.photo)})]);
-      say("photoCopied");$("ver").textContent="versija 15 · foto kopēts";
-      setTimeout(()=>{location.href=wa},400);
-      setTimeout(reset,2500);return;
-    }catch(e){$("ver").textContent="versija 15 · kopēšana neizdevās: "+(e&&e.name||e)}
-    /* 2) fallback: the phone's share sheet */
-    if(navigator.canShare&&navigator.canShare({files:[S.photo]})){
-      const copied=await copyText(txt);
-      try{await navigator.share({files:[S.photo],text:txt});say(copied?"captionHint":"shared");reset();return}
-      catch(e){if(e.name==="AbortError")return}
-    }
-  }
-  location.href=wa;
-  setTimeout(reset,1500);
+function openWa(txt){
+  /* without internet the wa.me web address cannot load, so open the app directly; WhatsApp sends when there is signal */
+  location.href=(navigator.onLine?"https://wa.me/?text=":"whatsapp://send?text=")+encodeURIComponent(txt);
+}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+const DONE=ev=>ev==="help"?"Palīdzība vairs nav vajadzīga":ev==="police"||ev==="other"?"Vairs nav aktuāli":"Ceļš atkal brīvs";
+let last=null;try{last=JSON.parse(get("t4uLast")||"null")}catch(e){}
+function drawLast(){
+  if(last&&Date.now()-last.ts>LAST_KEEP){last=null;put("t4uLast",null)}
+  $("last").hidden=!last;if(!last)return;
+  set($("lastAge"),`Tavs pēdējais brīdinājums · pirms ${mins(Date.now()-last.ts)}`);
+  set($("lastTxt"),[last.name,last.where].filter(Boolean).join(", "));
+  set($("lastClearT"),DONE(last.ev));
+}
+function send(){
+  const txt=buildText();
+  last={ev:S.ev,name:S.ev==="other"?S.other.trim():NAMES[S.ev],where:S.pos?(S.place||coords()):S.manual.trim(),desc:S.pos?S.desc:"",man:S.pos?S.manual.trim():"",maps:S.pos?mapsUrl():"",txt,ts:Date.now()};
+  put("t4uLast",JSON.stringify(last));
+  openWa(txt);
+  setTimeout(()=>{
+    S.ev=S.dir=null;S.other=S.note=S.manual="";$("other").value=$("note").value="";
+    if(S.src==="map")dropPlace();
+    draw();drawLast();scrollTo(0,0);
+  },1500);
+}
+function clearedText(){
+  return[`✅ ${DONE(last.ev).toUpperCase()}`,`↩️ Iepriekš ziņots: ${last.name} (${hhmm(last.ts)})`,`📍 ${last.where}`,last.desc?`ℹ️ ${last.desc}`:"",last.man?`📝 ${last.man}`:"",last.maps?`🗺 ${last.maps}`:"",`🕒 ${hhmm(Date.now())}`].filter(Boolean).join("\n");
 }
 
-/* ---------- events ---------- */
+/* ---------- windows ---------- */
+let back=null;
+function openSheet(id,focus){back=document.activeElement;$(id).hidden=false;document.body.style.overflow="hidden";if(focus)$(focus).focus()}
+function closeSheets(){$("txtSheet").hidden=$("mapSheet").hidden=true;document.body.style.overflow="";back?.focus?.()}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!($("txtSheet").hidden&&$("mapSheet").hidden))closeSheets()});
+$("txtSheet").addEventListener("click",e=>{if(e.target===e.currentTarget)closeSheets()});
+
+/* ---------- day / night ---------- */
+const mq=matchMedia("(prefers-color-scheme:dark)");
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":mq.matches};
+function drawTheme(){$("theme").innerHTML=isDark()?SEND_ICONS.sun:SEND_ICONS.moon;$("theme").setAttribute("aria-label",isDark()?"Ieslēgt dienas režīmu":"Ieslēgt nakts režīmu");$("map").classList.toggle("darkmap",isDark())}
+mq.addEventListener?.("change",drawTheme);
+
+/* ---------- taps ---------- */
 document.addEventListener("click",async e=>{
   const x=e.target.closest("button");if(!x)return;
-  if(x.dataset.l){S.lang=x.dataset.l;try{localStorage.setItem("t4utraffic",JSON.stringify({lang:S.lang}))}catch(e){}render();if(S.pos)reverse();return}
-  if(x.dataset.ev){S.ev=S.ev===x.dataset.ev?null:x.dataset.ev;render();if(S.ev==="other")$("other").focus();return}
-  if(x.id==="optGps"){locate();return}
-  if(x.id==="locRetry"){if(S.geoState==="denied"){try{sessionStorage.setItem("t4uAsk","1")}catch(e){}location.reload()}else locate();return}
-  if(x.id==="optText"){$("manualTxt").value=S.manual;$("txtSheet").hidden=false;$("manualTxt").focus();return}
-  if(x.id==="txtSave"){S.manual=$("manualTxt").value;$("txtSheet").hidden=true;renderLoc();renderPreview();return}
-  if(x.id==="txtCancel"){$("txtSheet").hidden=true;return}
-  if(x.id==="optMap"){openMap();return}
-  if(x.id==="mapCancel"){$("mapSheet").hidden=true;return}
-  if(x.id==="mapUse"){useMap();return}
-  if(x.id==="locClear"){S.pos=null;S.place="";S.desc="";S.src="";S.manual="";S.geoState="off";renderLoc();renderPreview();return}
-  if(x.dataset.dir){S.dir=S.dir===x.dataset.dir?null:x.dataset.dir;render();aiDescribe();return}
-  if(x.dataset.ch){S.chains=S.chains===x.dataset.ch?null:x.dataset.ch;render();return}
-  if(x.dataset.note){const n=x.dataset.note;S.notes.has(n)?S.notes.delete(n):S.notes.add(n);render();return}
-  if(x.id==="copy"){if(await copyText(buildText()))say("copied");else{say("copyFail","var(--red)");const r=document.createRange();r.selectNodeContents($("preview"));const s=getSelection();s.removeAllRanges();s.addRange(r)}return}
-  if(x.id==="wa"){send();return}
+  if(x.dataset.ev){const on=S.ev!==x.dataset.ev;S.ev=on?x.dataset.ev:null;draw();if(on){placeForEvent();if(S.ev==="other")$("other").focus()}return}
+  if(x.dataset.dir){S.dir=S.dir===x.dataset.dir?null:x.dataset.dir;draw();aiDescribe();return}
+  switch(x.id){
+    case"theme":{const t=isDark()?"light":"dark";document.documentElement.dataset.theme=t;put("t4uTheme",t);drawTheme();return}
+    case"optGps":if(S.src==="map")dropPlace();locate();return;
+    case"optMap":openMap();return;
+    case"optText":$("manualTxt").value=S.manual;openSheet("txtSheet","manualTxt");return;
+    case"txtSave":S.manual=$("manualTxt").value;closeSheets();draw();return;
+    case"txtCancel":case"mapCancel":closeSheets();return;
+    case"mapUse":useMap();return;
+    case"locClear":dropPlace();S.manual="";draw();return;
+    case"locRetry":if(S.geo==="denied"){try{sessionStorage.setItem("t4uAsk",S.ev||"1")}catch(e){}location.reload()}else locate();return;
+    case"copy":say(await copyText(buildText())?"Nokopēts.":"Kopēšana neizdevās. Iezīmē ziņas tekstu un nokopē pats.");return;
+    case"lastX":last=null;put("t4uLast",null);drawLast();return;
+    case"lastAgain":openWa(last.txt);return;
+    case"lastClear":openWa(clearedText());return;
+    case"wa":{
+      const n=need();if(!n)return send();
+      if(n.go){$(n.go).scrollIntoView({behavior:"smooth",block:"start"});const el=$(n.el);el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");if(n.focus)el.focus({preventScroll:true})}
+    }
+  }
 });
-$("other").addEventListener("input",e=>{S.other=e.target.value;renderPreview()});
-$("note").addEventListener("input",e=>{S.note=e.target.value;renderPreview()});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.pos&&Date.now()-lastLoc>120000){lastLoc=Date.now();locate()}});
-let lastLoc=Date.now();
+$("other").addEventListener("input",e=>{S.other=e.target.value;draw()});
+$("note").addEventListener("input",e=>{S.note=e.target.value;draw()});
 
-/* ---------- map picker ---------- */
+/* ---------- map ---------- */
+const HINT="Pieskaries kartei, lai noliktu piespraudi. Velc to, lai precizētu.";
 let map=null,mk=null,pick=null,leaf=null;
 function loadLeaflet(){
-  if(leaf)return leaf;
-  leaf=new Promise((res,rej)=>{
-    const l=document.createElement("link");l.rel="stylesheet";l.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(l);
-    const sc=document.createElement("script");sc.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";sc.onload=res;sc.onerror=()=>{leaf=null;rej()};document.head.appendChild(sc);
-  });return leaf;
+  return leaf??=new Promise((res,rej)=>{
+    const l=document.createElement("link");l.rel="stylesheet";l.href="lib/leaflet.css";document.head.append(l);
+    const s=document.createElement("script");s.src="lib/leaflet.js";s.onload=res;s.onerror=()=>{leaf=null;rej()};document.head.append(s);
+  });
 }
-const PIN_ICON='<svg class="t4upin" viewBox="0 0 24 32" width="36" height="48"><path fill="currentColor" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 32 12 32s12-11.5 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.5" r="4.5" fill="#fff"/></svg>';
+const PIN='<svg class="t4upin" viewBox="0 0 24 32" width="36" height="48"><path fill="currentColor" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 32 12 32s12-11.5 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.5" r="4.5" fill="#fff"/></svg>';
 async function openMap(){
-  $("mapSheet").hidden=false;$("mapHint").textContent=t("mapHint");
-  try{await loadLeaflet()}catch(e){$("mapHint").textContent=t("mapFail");return}
-  const start=S.pos?[S.pos.lat,S.pos.lon]:[46.05,6.55],z=S.pos?15:9;
+  openSheet("mapSheet","mapCancel");set($("mapHint"),navigator.onLine?HINT:"Nav interneta: karte var neparādīties. Izmanto GPS vai ieraksti vietu pats.");
+  try{await loadLeaflet()}catch(e){set($("mapHint"),"Karte neielādējās. Pārbaudi savienojumu.");return}
+  const at=S.pos?[S.pos.lat,S.pos.lon]:[46.05,6.55],z=S.pos?15:9;
   if(!map){
-    map=L.map("map",{zoomControl:true}).setView(start,z);
+    map=L.map("map").setView(at,z);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
     map.on("click",e=>setPick(e.latlng));
-  }else map.setView(start,z);
+  }else map.setView(at,z);
   setTimeout(()=>map.invalidateSize(),60);
-  pick=null;if(mk){mk.remove();mk=null}
+  pick=null;mk?.remove();mk=null;$("mapUse").disabled=true;
   if(S.pos)setPick({lat:S.pos.lat,lng:S.pos.lon});
-  $("mapUse").setAttribute("aria-disabled",String(!pick));
 }
 function setPick(ll){
-  pick={lat:ll.lat,lng:ll.lng};
-  if(!mk){mk=L.marker(ll,{draggable:true,icon:L.divIcon({className:"",html:PIN_ICON,iconSize:[36,48],iconAnchor:[18,48]})}).addTo(map);mk.on("dragend",()=>{const p=mk.getLatLng();pick={lat:p.lat,lng:p.lng}})}
-  else mk.setLatLng(ll);
-  $("mapUse").setAttribute("aria-disabled","false");
+  pick={lat:ll.lat,lng:ll.lng};$("mapUse").disabled=false;
+  if(mk){mk.setLatLng(ll);return}
+  mk=L.marker(ll,{draggable:true,icon:L.divIcon({className:"",html:PIN,iconSize:[36,48],iconAnchor:[18,48]})}).addTo(map);
+  mk.on("dragend",()=>{const p=mk.getLatLng();pick={lat:p.lat,lng:p.lng}});
 }
 function useMap(){
-  if(!pick)return;
-  S.pos={lat:pick.lat,lon:pick.lng,acc:null,head:null};S.src="map";S.place="";S.desc="";S.geoState="ok";
-  $("mapSheet").hidden=true;renderLoc();renderPreview();reverse();
+  if(!pick)return;const p=pick;
+  dropPlace();S.pos={lat:p.lat,lon:p.lng,acc:null,head:null,ts:Date.now()};S.src="map";S.geo="ok";
+  closeSheets();draw();describePlace();
 }
 $("mapSearch").addEventListener("submit",async e=>{
   e.preventDefault();const q=$("mapQ").value.trim();if(!q||!map)return;
+  $("mapQ").blur();set($("mapHint"),"Meklē…");
   try{
-    const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=fr,ch,it&accept-language=${S.lang==="fr"?"fr":"en"}&q=${encodeURIComponent(q)}`);
-    const j=await r.json();
-    if(!j.length){$("mapHint").textContent=t("notFound");return}
-    const ll={lat:+j[0].lat,lng:+j[0].lon};map.setView(ll,15);setPick(ll);$("mapHint").textContent=t("mapHint");
-  }catch(err){$("mapHint").textContent=t("notFound")}
+    const j=await fetchJson(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=fr,ch,it&accept-language=fr&q=${encodeURIComponent(q)}`,10000);
+    if(!j.length){set($("mapHint"),"Nekas netika atrasts. Pamēģini citu nosaukumu.");return}
+    const ll={lat:+j[0].lat,lng:+j[0].lon};map.setView(ll,15);setPick(ll);set($("mapHint"),HINT);
+  }catch(err){set($("mapHint"),"Meklēšana neizdevās. Pārbaudi savienojumu.")}
 });
 
-render();
+/* ---------- start ---------- */
+drawTheme();draw();drawLast();
 (async()=>{
-  let st="";try{st=(await navigator.permissions.query({name:"geolocation"})).state}catch(e){}
-  let known=false;try{known=localStorage.getItem("t4uLoc")==="1"}catch(e){}
-  let ask=false;try{ask=sessionStorage.getItem("t4uAsk")==="1";sessionStorage.removeItem("t4uAsk")}catch(e){}
-  if(ask||st==="granted"||(!st&&known))locate();
+  let st="",ask="";try{st=(await navigator.permissions.query({name:"geolocation"})).state}catch(e){}
+  try{ask=sessionStorage.getItem("t4uAsk")||"";sessionStorage.removeItem("t4uAsk")}catch(e){}
+  if(NAMES[ask]){S.ev=ask;draw()}
+  if(ask||st==="granted"||(!st&&get("t4uLoc")==="1"))locate();
 })();
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker?.register("sw.js").catch(()=>{});
 }
 </script>
 </body>
