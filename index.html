@@ -157,6 +157,10 @@ header h1 span{color:#fff}
 .mbot p{margin-bottom:8px;font-size:15px;color:var(--mute);text-align:center}
 .mbot .btn{width:100%;background:var(--sel);color:var(--onsel)}
 .t4upin{color:var(--red);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.leaflet-container{font:inherit}.leaflet-container .leaflet-control-attribution{font-size:11px}
+.msheet:focus,.sheet:focus{outline:0}
+.trbtn{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:#0b3536;font:700 15px/1 "Source Sans 3",system-ui,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+.trbtn::before{content:"";width:12px;height:12px;border-radius:50%;background:#b8c2c1}.trbtn[aria-pressed=true]{background:#0b3536;color:#fdf1c4}.trbtn[aria-pressed=true]::before{background:linear-gradient(90deg,#2ae57b 34%,#ffc105 34% 67%,#fb2d09 67%)}
 .darkmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.88)}
 </style>
 </head>
@@ -213,7 +217,7 @@ header h1 span{color:#fff}
   <textarea id="note" maxlength="300" rows="3" placeholder="Piem., viena josla slēgta, rinda 20 min"></textarea>
 
   <div id="prevBox" hidden><h2>Tāda būs ziņa</h2><div class="preview" id="preview"></div></div>
-  <p class="ver">versija 18 · vietu dati: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, GeoNames</p>
+  <p class="ver">versija 19 · vietu dati: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, GeoNames</p>
 </main>
 
 <div class="sheet" id="txtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="txtT"><div class="box">
@@ -509,7 +513,7 @@ async function refresh(){
   try{
     await flush();if(!code)return;
     const r=await api({op:"list"}),gone=new Set(queue.filter(q=>q.op==="gone").map(q=>q.id));
-    shared={at:Date.now(),a:r.alerts.filter(a=>!gone.has(a.id))};put("t4uShared",JSON.stringify(shared));
+    shared={at:Date.now(),a:r.alerts.filter(a=>!gone.has(a.id))};traffic=r.traffic||"";if(!$("shSheet").hidden)drawTraffic();put("t4uShared",JSON.stringify(shared));
   }catch(e){if(e.status===401)dropCode()}
   finally{refreshing=false;drawShared();drawLast()}
 }
@@ -553,20 +557,19 @@ function drawSheet(A){
 }
 let L_=null;
 async function openShared(){
-  openSheet("shSheet",code?"shX":"shCodeI");fitted=false;onId="";drawShared();refresh();
+  openSheet("shSheet",code?"":"shCodeI");fitted=false;onId="";drawShared();refresh();
   if(!code)return;
   try{await loadLeaflet()}catch(e){return}
   L_=window.L;
   if(!smap){
-    smap=L_.map("shMap").setView([46.05,6.6],8);
-    L_.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(smap);layer=L_.layerGroup().addTo(smap);
+    smap=L_.map("shMap",{maxZoom:18}).setView([46.05,6.6],8);baseMap(smap);trafficButton();layer=L_.layerGroup().addTo(smap);
   }
-  smap.invalidateSize();drawShared();
+  smap.invalidateSize();drawTraffic();drawShared();
 }
 $("shCode").addEventListener("submit",async e=>{
   e.preventDefault();const c=cleanCode($("shCodeI").value);if(!c)return;
   set($("shErr"),"Pārbauda…");code=c;
-  try{const r=await api({op:"list"});put("t4uCode",c);shared={at:Date.now(),a:r.alerts};put("t4uShared",JSON.stringify(shared));set($("shErr"),"");$("shCodeI").value="";openShared()}
+  try{const r=await api({op:"list"});traffic=r.traffic||"";put("t4uCode",c);shared={at:Date.now(),a:r.alerts};put("t4uShared",JSON.stringify(shared));set($("shErr"),"");$("shCodeI").value="";openShared()}
   catch(x){code="";set($("shErr"),x.status===401?"Kods nav pareizs. Pārbaudi un ievadi vēlreiz.":x.status===429?"Par daudz mēģinājumu. Pamēģini pēc minūtes.":"Neizdevās savienoties. Pārbaudi internetu.")}
 });
 $("shItems").addEventListener("click",e=>{
@@ -583,7 +586,7 @@ addEventListener("online",refresh);
 
 /* ---------- windows ---------- */
 let back=null;
-function openSheet(id,focus){back=document.activeElement;$(id).hidden=false;document.body.style.overflow="hidden";if(focus)$(focus).focus()}
+function openSheet(id,focus){back=document.activeElement;const w=$(id);w.hidden=false;w.tabIndex=-1;document.body.style.overflow="hidden";(focus?$(focus):w).focus()}
 function closeSheets(){$("txtSheet").hidden=$("mapSheet").hidden=$("shSheet").hidden=true;document.body.style.overflow="";back?.focus?.()}
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!($("txtSheet").hidden&&$("mapSheet").hidden&&$("shSheet").hidden))closeSheets()});
 $("txtSheet").addEventListener("click",e=>{if(e.target===e.currentTarget)closeSheets()});
@@ -591,7 +594,7 @@ $("txtSheet").addEventListener("click",e=>{if(e.target===e.currentTarget)closeSh
 /* ---------- day / night ---------- */
 const mq=matchMedia("(prefers-color-scheme:dark)");
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":mq.matches};
-function drawTheme(){$("theme").innerHTML=isDark()?SEND_ICONS.sun:SEND_ICONS.moon;$("theme").setAttribute("aria-label",isDark()?"Ieslēgt dienas režīmu":"Ieslēgt nakts režīmu");for(const m of["map","shMap"])$(m).classList.toggle("darkmap",isDark())}
+function drawTheme(){$("theme").innerHTML=isDark()?SEND_ICONS.sun:SEND_ICONS.moon;$("theme").setAttribute("aria-label",isDark()?"Ieslēgt dienas režīmu":"Ieslēgt nakts režīmu");for(const m of["map","shMap"])$(m).classList.toggle("darkmap",isDark());drawTraffic()}
 mq.addEventListener?.("change",drawTheme);
 
 /* ---------- taps ---------- */
@@ -634,14 +637,68 @@ function loadLeaflet(){
     const s=document.createElement("script");s.src="lib/leaflet.js";s.onload=res;s.onerror=()=>{leaf=null;rej()};document.head.append(s);
   });
 }
+/* map look: free OpenFreeMap vector map, recoloured; plain OpenStreetMap pictures if that cannot load */
+const script=src=>new Promise((res,rej)=>{const e=document.createElement("script");e.src=src;e.onload=res;e.onerror=()=>{e.remove();rej(new Error(src))};document.head.append(e)});
+let glReady=null,mapStyle=null;
+function loadGl(){return glReady??=(async()=>{
+  const l=document.createElement("link");l.rel="stylesheet";l.href="lib/maplibre-gl.css";document.head.append(l);
+  await script("lib/maplibre-gl.js");await script("lib/leaflet-maplibre-gl.js");
+  mapStyle=recolour(await fetchJson("https://tiles.openfreemap.org/styles/liberty",12000));
+})().catch(e=>{glReady=null;throw e})}
+function recolour(st){
+  const C={land:"#f3f3f1",green:"#cfeac5",water:"#9ed7f2",road:"#ffffff",edge:"#d3d9de",main:"#fff2b8",mainEdge:"#e6cf7c",fast:"#fcd66b",fastEdge:"#e2a93c"};
+  st.layers=st.layers.filter(l=>!/building-3d|natural_earth|rail_hatching|one_way|^poi_r|road_area_pattern/.test(l.id));
+  for(const l of st.layers){
+    const p=l.paint??={},id=l.id,edge=/casing/.test(id);
+    if(id==="background")p["background-color"]=C.land;
+    else if(/^(park|landcover_wood|landcover_grass)$/.test(id)){p["fill-color"]=C.green;p["fill-opacity"]=id==="landcover_wood"?.75:.55;delete p["fill-outline-color"]}
+    else if(id==="water")p["fill-color"]=C.water;
+    else if(/^waterway_(river|other|tunnel)$/.test(id))p["line-color"]=C.water;
+    else if(id==="landuse_residential"){p["fill-color"]="#e9ebed";p["fill-opacity"]=.8}
+    else if(/^(road|bridge|tunnel)_/.test(id)&&l.type==="line"){
+      if(/motorway/.test(id))p["line-color"]=edge?C.fastEdge:C.fast;
+      else if(/trunk_primary|_link/.test(id))p["line-color"]=edge?C.mainEdge:C.main;
+      else if(!/rail|path/.test(id))p["line-color"]=edge?C.edge:C.road;
+    }
+    /* local names: Genève, not Geneva */
+    if(l.layout?.["text-field"]&&JSON.stringify(l.layout["text-field"]).includes("name_en"))l.layout["text-field"]=["coalesce",["get","name"],["get","name_en"]];
+  }
+  return st;
+}
+async function baseMap(m){
+  let g=null;
+  try{
+    await loadGl();
+    g=L.maplibreGL({style:mapStyle,attribution:'<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
+  }catch(e){
+    try{g?.remove()}catch(x){}
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);
+  }
+}
+/* live traffic colours on the shared map; the server adds them only when it has a TomTom key */
+let traffic="",trLayer=null,trBtn=null;
+function trafficButton(){
+  smap.createPane("traffic").style.zIndex=350;smap.getPane("traffic").style.pointerEvents="none";
+  const c=L.control({position:"topright"});
+  c.onAdd=()=>{trBtn=document.createElement("button");trBtn.type="button";trBtn.className="trbtn";trBtn.textContent="Sastrēgumi";L.DomEvent.disableClickPropagation(trBtn);
+    trBtn.addEventListener("click",()=>{put("t4uTraffic",get("t4uTraffic")==="0"?null:"0");drawTraffic()});return trBtn};
+  c.addTo(smap);drawTraffic();
+}
+function drawTraffic(fresh){
+  if(!trBtn)return;const on=!!traffic&&get("t4uTraffic")!=="0";
+  trBtn.hidden=!traffic;trBtn.setAttribute("aria-pressed",String(on));
+  const url=`${API}traffic/{z}/{x}/{y}?t=${traffic}&s=${isDark()?"dark":"light"}&m=${Math.floor(Date.now()/180000)}`;
+  if(!on){trLayer?.remove();trLayer=null}
+  else if(!trLayer)trLayer=L.tileLayer(url,{pane:"traffic",tileSize:512,zoomOffset:-1,minZoom:7,maxZoom:18,maxNativeZoom:17,opacity:.85,attribution:"© TomTom"}).addTo(smap);
+  else if(trLayer._url!==url)trLayer.setUrl(url);
+}
 const PIN='<svg class="t4upin" viewBox="0 0 24 32" width="36" height="48"><path fill="currentColor" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 32 12 32s12-11.5 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.5" r="4.5" fill="#fff"/></svg>';
 async function openMap(){
-  openSheet("mapSheet","mapCancel");set($("mapHint"),navigator.onLine?HINT:"Nav interneta: karte var neparādīties. Izmanto GPS vai ieraksti vietu pats.");
+  openSheet("mapSheet");set($("mapHint"),navigator.onLine?HINT:"Nav interneta: karte var neparādīties. Izmanto GPS vai ieraksti vietu pats.");
   try{await loadLeaflet()}catch(e){set($("mapHint"),"Karte neielādējās. Pārbaudi savienojumu.");return}
   const at=S.pos?[S.pos.lat,S.pos.lon]:[46.05,6.55],z=S.pos?15:9;
   if(!map){
-    map=L.map("map").setView(at,z);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+    map=L.map("map",{maxZoom:18}).setView(at,z);baseMap(map);
     map.on("click",e=>setPick(e.latlng));
   }else map.setView(at,z);
   setTimeout(()=>map.invalidateSize(),60);

@@ -1,5 +1,6 @@
 // T4U TRAFFIC: kopīgās kartes serveris (Cloudflare Worker "karte" + D1 datubāze "t4u-karte").
-// Bindings: DB (D1), DRIVER_CODE (secret), LIMIT and WRITES (rate limits). No secrets belong in this file.
+// Bindings: DB (D1), DRIVER_CODE (secret), TOMTOM_KEY (secret, optional: live traffic), LIMIT and WRITES (rate limits).
+// No secrets belong in this file.
 // Every call is a POST with a text/plain JSON body {code, op, ...}: browsers send it without a preflight request.
 
 const ORIGIN = "https://transfer4yo-traffic.github.io";
@@ -19,6 +20,30 @@ async function sameSecret(given, secret) {
 }
 function reply(status, data) {
   return Response.json(data, { status, headers: { "Access-Control-Allow-Origin": ORIGIN, "Vary": "Origin", "Cache-Control": "no-store" } });
+}
+
+// Map pictures cannot carry the drivers' code, so the list hands out a pass that is valid for this day and the next.
+async function trafficPass(env, now) {
+  const day = new Date(now).toISOString().slice(0, 10);
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(env.DRIVER_CODE + "|traffic|" + day));
+  return [...new Uint8Array(h).slice(0, 10)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+async function trafficTile(request, env, url) {
+  const m = url.pathname.match(/^\/traffic\/(\d{1,2})\/(\d{1,6})\/(\d{1,6})$/), pass = url.searchParams.get("t"), now = Date.now();
+  if (!m || !env.TOMTOM_KEY) return new Response(null, { status: 404 });
+  if (pass !== (await trafficPass(env, now)) && pass !== (await trafficPass(env, now - 24 * HOUR))) return new Response(null, { status: 403 });
+  const [z, x, y] = m.slice(1).map(Number), n = 2 ** z;
+  // only the area where the drivers work, so that the free monthly amount is not wasted
+  const lon = v => (v / n) * 360 - 180, lat = v => (Math.atan(Math.sinh(Math.PI * (1 - (2 * v) / n))) * 180) / Math.PI;
+  if (z < 5 || z > 17 || lon(x + 1) < 4 || lon(x) > 9.5 || lat(y) < 43.5 || lat(y + 1) > 47.8) return new Response(null, { status: 204 });
+  if (env.TILES && !(await env.TILES.limit({ key: request.headers.get("CF-Connecting-IP") ?? "" })).success) return new Response(null, { status: 429 });
+  const style = url.searchParams.get("s") === "dark" ? "dark" : "light";
+  const r = await fetch("https://api.tomtom.com/maps/orbis/traffic/flow/raster/tile/" + z + "/" + x + "/" + y + "?apiVersion=2&tileSize=512&style=" + style, { headers: { "TomTom-Api-Key": env.TOMTOM_KEY } });
+  if (!r.ok) {
+    console.error(JSON.stringify({ tomtom: r.status, error: (await r.text()).slice(0, 200) }));
+    return new Response(null, { status: 502 });
+  }
+  return new Response(r.body, { headers: { "Content-Type": r.headers.get("Content-Type") ?? "image/png", "Cache-Control": "public, max-age=180" } });
 }
 
 async function add(env, b, now) {
@@ -47,6 +72,8 @@ async function add(env, b, now) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname.startsWith("/traffic/")) return trafficTile(request, env, url);
     if (request.method !== "POST" || request.headers.get("Origin") !== ORIGIN) return reply(403, { error: "forbidden" });
     const ip = request.headers.get("CF-Connecting-IP") ?? "";
     if (env.LIMIT && !(await env.LIMIT.limit({ key: ip })).success) return reply(429, { error: "slow down" });
@@ -61,7 +88,7 @@ export default {
         const { results } = await env.DB.prepare(
           "SELECT id,ev,title,place,descr,note,dir,lat,lon,created,seen,expires FROM alerts WHERE cleared IS NULL AND expires>? ORDER BY seen DESC LIMIT 200"
         ).bind(now).all();
-        return reply(200, { alerts: results });
+        return reply(200, { alerts: results, traffic: env.TOMTOM_KEY ? await trafficPass(env, now) : null });
       }
       if (env.WRITES && !(await env.WRITES.limit({ key: ip })).success) return reply(429, { error: "slow down" });
       if (b.op === "add") return await add(env, b, now);

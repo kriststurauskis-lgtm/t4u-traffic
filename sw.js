@@ -1,6 +1,6 @@
 // T4U TRAFFIC: keeps the page on the phone so that it opens without internet.
 // Change V whenever any file in FILES changes.
-const V = "t4u-18";
+const V = "t4u-19";
 const FILES = ["./", "manifest.json", "places.json", "favicon.png", "apple-touch-icon.png", "icon-192.png",
   "lib/leaflet.js", "lib/leaflet.css", "fonts/gilda.woff2",
   ...["400", "600", "700"].flatMap(w => [`fonts/ss3-latin-${w}.woff2`, `fonts/ss3-latin-ext-${w}.woff2`])];
