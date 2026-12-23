@@ -1,0 +1,18 @@
+feature,area,priority,original,clone,notes
+Report a hazard with a few taps,reports,must,yes,yes,
+Location is added by itself,reports,must,yes,yes,
+See other drivers' reports on a map,map,must,yes,yes,
+Confirm a report or say it is gone,reports,must,yes,yes,asked only near the alert
+Old reports disappear by themselves,reports,must,yes,yes,4 h; closed road 12 h
+Live traffic jams,map,must,yes,partial,ready; needs a TomTom key
+Accidents and closures from outside sources,map,should,yes,no,TomTom or French state data
+Hazard types for mountain roads (chains; ice; rocks),reports,must,yes,yes,
+Night map,map,should,yes,yes,
+Search a place,map,should,yes,yes,
+Reports sent to the team chat,reports,should,no,yes,WhatsApp
+Warning while driving towards a hazard,driving,should,yes,no,a web page cannot do this with the screen off
+Names and points for reporters,community,could,yes,no,the shared map sends no names today
+Ask for help from other drivers,community,should,yes,yes,
+Turn by turn navigation,navigation,skip,yes,skip,Waze does it; opened with one tap
+Waze's own reports,data,skip,yes,skip,belongs to Waze; shown only inside Waze's own map
+Speed cameras and police,driving,skip,yes,skip,police goes to WhatsApp only

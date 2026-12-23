@@ -6,18 +6,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="T4U TRAFFIC">
+<meta name="apple-mobile-web-app-title" content="T4U TESTS">
 <meta name="theme-color" content="#0b3536">
-<title>T4U TRAFFIC</title>
+<title>T4U TESTS</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="Ceļu brīdinājumi Transfer4yo šoferiem">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://transfer4yo-traffic.github.io/">
-<meta property="og:title" content="T4U TRAFFIC">
-<meta property="og:description" content="Ceļu brīdinājumi Transfer4yo šoferiem">
-<meta property="og:image" content="https://transfer4yo-traffic.github.io/preview.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.json">
@@ -161,17 +154,38 @@ header h1 span{color:#fff}
 .msheet:focus,.sheet:focus{outline:0}
 .trbtn{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:#0b3536;font:700 15px/1 "Source Sans 3",system-ui,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 .trbtn::before{content:"";width:12px;height:12px;border-radius:50%;background:#b8c2c1}.trbtn[aria-pressed=true]{background:#0b3536;color:#fdf1c4}.trbtn[aria-pressed=true]::before{background:linear-gradient(90deg,#2ae57b 34%,#ffc105 34% 67%,#fb2d09 67%)}
+.tst{font:700 14px/1 "Source Sans 3",system-ui,sans-serif;letter-spacing:.06em;background:#f2b632;color:#2b2000;border-radius:6px;padding:4px 7px;vertical-align:middle}
+.ask{margin-top:14px;padding:14px;border-radius:14px;background:var(--card);border:2px solid var(--c,var(--line));box-shadow:var(--shadow)}
+.shlist .ask{margin:0 auto 12px}
+.ask .h{display:flex;gap:10px;align-items:center}.ask .h>div{flex:1}.ask i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--c);color:#fff}.ask.amb i{color:#2b2000}
+.ask b{display:block;font-size:20px;line-height:1.2}.ask small{display:block;font-size:15px;color:var(--mute);line-height:1.3}
+.ask .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ask button{min-height:52px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:700;font-size:17px;padding:0 12px}
+.ask button.yes{background:var(--sel);border-color:var(--sel);color:var(--onsel)}
+.ask button.dk{grid-column:1/-1;min-height:44px;border:0;color:var(--mute);font-weight:600;font-size:16px}
+.ask .done{display:flex;gap:10px;align-items:center;justify-content:space-between}.ask .done b{font-size:17px}
+.al .row>*{flex:1 1 calc(50% - 4px)}
+#ourPane{display:contents}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px;padding:4px;border-radius:999px;background:rgba(0,0,0,.25)}
+.tabs button{min-height:44px;border:0;border-radius:999px;background:none;color:#fff;font-weight:700;font-size:16px}.tabs button[aria-pressed=true]{background:var(--cream);color:#0b3536}
+#wazePane{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+#wazeBox{flex:1;min-height:0;background:#dfe5e3}#wazeBox iframe{display:block;width:100%;height:100%;border:0}
+#wazePane p{padding:10px 16px 0;font-size:15px;color:var(--mute);text-align:center}
+#wazePane a{margin:10px 16px calc(14px + env(safe-area-inset-bottom));min-height:48px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}
+.tstbox{margin-top:24px;padding:14px;border:2px dashed var(--line);border-radius:14px}.tstbox p{margin:6px 0 10px;font-size:15px;color:var(--mute)}
+.tstbox button{min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
 .darkmap:not(.gl) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.88)}
 </style>
 </head>
 <body>
 <header><svg class="bglogo" viewBox="270 80 228 360" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="278" y="88" width="211" height="341" rx="105.5"/><path d="M281,305 C295,275 315,250 333,226 L344,204 L360,198 L385,176 L398,198 L409,222 L431,235 L444,252 L469,265 L488,276"/><path d="M385,176 L370,215 L384,250 L352,295 L340,336 L312,348 L302,395"/><path d="M340,336 C362,345 375,370 382,422"/><path d="M384,250 L438,290 L486,318"/><path d="M438,290 L444,330 L434,406"/></svg><div class="wrap">
-  <div class="brandtxt"><h1>T4U <span>TRAFFIC</span></h1><p class="sub">Ceļu brīdinājumi Transfer4yo šoferiem</p></div>
+  <div class="brandtxt"><h1>T4U <span>TRAFFIC</span> <em class="tst">TESTS</em></h1><p class="sub">Ceļu brīdinājumi Transfer4yo šoferiem</p></div>
   <button class="theme" id="theme" aria-label="Pārslēgt nakts režīmu"></button>
 </div></header>
 
 <main class="wrap">
   <button class="shbar" id="shBar"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5" /> <path d="M9 4v13" /> <path d="M15 7v5.5" /> <path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879" /> <path d="M19 18v.01" /></svg><span><b id="shT">Kopīgā karte</b><small id="shS"></small></span><span class="n" id="shN" style="flex:none" hidden></span></button>
+  <section class="ask" id="ask" hidden aria-live="polite"></section>
   <section class="last" id="last" hidden aria-label="Tavs pēdējais brīdinājums">
     <div class="top"><div><small id="lastAge"></small><b id="lastTxt"></b></div><button class="x" id="lastX" aria-label="Aizvērt"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></svg></button></div>
     <div class="row"><button class="ok" id="lastClear"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg><span id="lastClearT"></span></button><button id="lastAgain">Sūtīt vēlreiz</button></div>
@@ -217,7 +231,8 @@ header h1 span{color:#fff}
   <textarea id="note" maxlength="300" rows="3" placeholder="Piem., viena josla slēgta, rinda 20 min"></textarea>
 
   <div id="prevBox" hidden><h2>Tāda būs ziņa</h2><div class="preview" id="preview"></div></div>
-  <p class="ver">versija 20 · vietu dati: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, GeoNames</p>
+  <section class="tstbox" id="tstBox"><b>Izmēģināšanai</b><p>Ieliek kartē izdomātu apledojumu 400 m no tevis, it kā to pirms 20 minūtēm būtu ziņojis cits šoferis. Tad lapa pajautās, vai tas vēl tur ir.</p><button id="demo">Ielikt izdomātu brīdinājumu</button><p id="demoT" role="status"></p></section>
+  <p class="ver">testa versija 1 · vietu dati: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, GeoNames</p>
 </main>
 
 <div class="sheet" id="txtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="txtT"><div class="box">
@@ -237,9 +252,13 @@ header h1 span{color:#fff}
 </div>
 
 <div class="msheet" id="shSheet" hidden role="dialog" aria-modal="true" aria-labelledby="shH">
-  <div class="mtop"><div class="mhead"><h2 id="shH">Kopīgā karte</h2><button class="x" id="shX" aria-label="Aizvērt karti"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></svg></button></div></div>
+  <div class="mtop"><div class="mhead"><h2 id="shH">Kopīgā karte</h2><button class="x" id="shX" aria-label="Aizvērt karti"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></svg></button></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Kuru karti rādīt"><button id="tabOur" aria-pressed="true">Mūsu karte</button><button id="tabWaze" aria-pressed="false">Waze karte</button></div></div>
+  <div id="wazePane" hidden><div id="wazeBox"></div><p>Šo karti rāda pats Waze. Jūsu šoferu brīdinājumi ir cilnē "Mūsu karte".</p><a id="wazeApp" target="_blank" rel="noopener">Atvērt Waze aplikāciju</a></div>
+  <div id="ourPane">
   <div id="shMap"></div>
   <div class="shlist">
+    <section class="ask" id="ask2" hidden aria-live="polite"></section>
     <form class="codef" id="shCode" hidden>
       <label for="shCodeI">Ievadi šoferu kodu</label>
       <input id="shCodeI" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XXXX-XXXX">
@@ -251,6 +270,7 @@ header h1 span{color:#fff}
     <p class="shinfo" id="shInfo" role="status"></p>
     <div id="shItems"></div>
     <p class="shinfo" id="shPriv" hidden>Kartē nonāk notikums, vieta un komentārs, bet ne tavs vārds. Brīdinājums pazūd pēc 4 stundām, slēgts ceļš pēc 12. Policijas kontroles kartē nerāda.</p>
+  </div>
   </div>
 </div>
 
@@ -294,8 +314,9 @@ function need(){
 /* first line, bold in WhatsApp: event and place, so the phone's notification already says both */
 const headline=(emo,what,where)=>`${emo} *${[what.toLocaleUpperCase("lv"),where].filter(Boolean).join(" – ").replace(/[*\s]+/g," ").trim()}*`;
 const cap=t=>t&&t[0].toLocaleUpperCase("lv")+t.slice(1);
+const TEST="🧪 TESTS, nav īsts brīdinājums";
 function buildText(){
-  const l=[headline(EMO[S.ev],S.ev==="other"?(S.other.trim()||NAMES.other):NAMES[S.ev],S.pos?S.short:"")];
+  const l=[TEST,headline(EMO[S.ev],S.ev==="other"?(S.other.trim()||NAMES.other):NAMES[S.ev],S.pos?S.short:"")];
   if(S.pos&&S.desc)l.push(cap(S.desc));
   if(S.manual.trim())l.push(S.manual.trim());
   const d=S.dir?DIRTXT[S.dir]:cap(heading());if(d)l.push(d);
@@ -307,8 +328,8 @@ function buildText(){
 }
 function drawMsg(el,t){
   if(el.dataset.t===t)return;el.dataset.t=t;
-  const [h,...rest]=t.split("\n"),m=h.match(/^(\S+) \*(.*)\*$/),b=document.createElement("b");b.textContent=m[2];
-  el.replaceChildren(m[1]+" ",b,rest.length?"\n"+rest.join("\n"):"");
+  const lines=t.split("\n"),mark=lines[0]===TEST?lines.shift()+"\n":"",[h,...rest]=lines,m=h.match(/^(\S+) \*(.*)\*$/),b=document.createElement("b");b.textContent=m[2];
+  el.replaceChildren(mark+m[1]+" ",b,rest.length?"\n"+rest.join("\n"):"");
 }
 
 /* ---------- drawing ---------- */
@@ -474,11 +495,11 @@ function send(){
   },1500);
 }
 function clearedText(){
-  return[headline("✅",DONE[last.ev],last.short),last.ev==="other"?last.name:"",cap(last.desc),last.man,DIRTXT[last.dir],`Iepriekš ziņots ${hhmm(last.ts)}`,last.maps?`📍 ${last.maps}`:""].filter(Boolean).join("\n");
+  return[TEST,headline("✅",DONE[last.ev],last.short),last.ev==="other"?last.name:"",cap(last.desc),last.man,DIRTXT[last.dir],`Iepriekš ziņots ${hhmm(last.ts)}`,last.maps?`📍 ${last.maps}`:""].filter(Boolean).join("\n");
 }
 
 /* ---------- shared map ---------- */
-const API="https://karte.t4u-traffic.workers.dev/";
+const API=location.origin+"/";
 const load=(k,d)=>{try{return JSON.parse(get(k))??d}catch(e){return d}};
 const newId=()=>crypto.randomUUID?.()??"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
 const cleanCode=t=>t.toUpperCase().replace(/[^A-Z0-9]/g,"");
@@ -496,7 +517,7 @@ function flush(){return flushing??=(async()=>{
     const op=queue[0];
     if(Date.now()-op.at<6*3600000){
       try{
-        const r=await api(op);
+        const r=await api(op);if(op.op==="add"&&!op.demo)asked(r.id);
         if(op.op==="add"&&r.id!==op.id){queue.forEach(q=>{if(q.id===op.id)q.id=r.id});if(last?.id===op.id){last.id=r.id;put("t4uLast",JSON.stringify(last))}}
       }catch(e){
         if(e.status===401)return dropCode();
@@ -529,8 +550,10 @@ function drawShared(){
   set($("shT"),sos?"Kolēģim vajag palīdzību":"Kopīgā karte");
   set($("shS"),!code?"Ievadi šoferu kodu, lai redzētu citu brīdinājumus":sos?[sos.place,`pirms ${mins(Date.now()-sos.seen)}`].filter(Boolean).join(" · "):near?`Tuvākais: ${titleOf(near)}, ${fmtD(far(near))}`:A.length?`Jaunākais: ${titleOf(A[0])}${A[0].place?", "+A[0].place:""}`:shared.at?"Aktīvu brīdinājumu nav":"Ielādē…");
   if(!$("shSheet").hidden)drawSheet(A);
+  drawAsk();lookAround();
 }
 function drawSheet(A){
+  $("tabs").hidden=!code;
   $("shCode").hidden=!!code;$("shMap").hidden=$("shPriv").hidden=$("shInfo").hidden=!code;
   if(!code){$("shItems").replaceChildren();return}
   const old=Date.now()-shared.at>150000;
@@ -543,7 +566,7 @@ function drawSheet(A){
     if(a.note)c.append(el("p","",`💬 ${a.note}`));
     c.append(el("small","",`Ziņots pirms ${mins(Date.now()-a.created)}`+(a.seen-a.created>60000?`, apstiprināts pirms ${mins(Date.now()-a.seen)}`:"")));
     const row=el("div","row"),still=el("button","","Joprojām tur"),gone=el("button","","Vairs nav");still.dataset.still=gone.dataset.gone=a.id;row.append(still,gone);
-    if(a.lat!=null){const m=el("a","","Google Maps");m.href=`https://maps.google.com/?q=${a.lat.toFixed(5)},${a.lon.toFixed(5)}`;m.target="_blank";m.rel="noopener";row.append(m)}
+    if(a.lat!=null){const m=el("a","","Google Maps");m.href=`https://maps.google.com/?q=${a.lat.toFixed(5)},${a.lon.toFixed(5)}`;m.target="_blank";m.rel="noopener";const w=el("a","","Atvērt Waze");w.href=wazeUrl(a);w.target="_blank";w.rel="noopener";row.append(w,m)}
     c.append(row);return c}));
   if(!smap)return;
   layer.clearLayers();const pts=[];
@@ -557,7 +580,7 @@ function drawSheet(A){
 }
 let L_=null;
 async function openShared(){
-  openSheet("shSheet",code?"":"shCodeI");fitted=false;onId="";drawShared();refresh();
+  openSheet("shSheet",code?"":"shCodeI");showTab(false);fitted=false;onId="";drawShared();refresh();
   if(!code)return;
   try{await loadLeaflet()}catch(e){return}
   L_=window.L;
@@ -572,10 +595,73 @@ $("shCode").addEventListener("submit",async e=>{
   try{const r=await api({op:"list"});traffic=r.traffic||"";put("t4uCode",c);shared={at:Date.now(),a:r.alerts};put("t4uShared",JSON.stringify(shared));set($("shErr"),"");$("shCodeI").value="";openShared()}
   catch(x){code="";set($("shErr"),x.status===401?"Kods nav pareizs. Pārbaudi un ievadi vēlreiz.":x.status===429?"Par daudz mēģinājumu. Pamēģini pēc minūtes.":"Neizdevās savienoties. Pārbaudi internetu.")}
 });
+function answer(a,still){
+  asked(a.id);
+  if(still){a.seen=Date.now();undo=null;enqueue({op:"still",id:a.id})}
+  else{undo=a;shared.a=shared.a.filter(x=>x!==a);enqueue({op:"gone",id:a.id})}
+}
+/* ---------- "is it still there?": asked once, only close to an alert that nobody has confirmed for a while ---------- */
+const ASK={near:1500,old:10*60000,again:60*60000};
+let here=null,askDone=null,askKey="";
+const wazeUrl=a=>`https://waze.com/ul?ll=${a.lat.toFixed(6)},${a.lon.toFixed(6)}${a.ev==="help"?"&navigate=yes":""}`;
+function asked(id){const o=load("t4uAsked",{});for(const k in o)if(Date.now()-o[k]>864e5)delete o[k];o[id]=Date.now();put("t4uAsked",JSON.stringify(o))}
+/* a quiet look at where the phone is now; the permission itself is asked for only by the main location button */
+function lookAround(){
+  if(!code||document.hidden||get("t4uLoc")!=="1"||!active().some(a=>a.lat!=null)||here&&Date.now()-here.ts<50000)return;
+  navigator.geolocation?.getCurrentPosition(p=>{here={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,ts:Date.now()};drawAsk()},()=>{},{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
+}
+function toAsk(){
+  if(S.src==="gps"&&S.pos&&(!here||S.pos.ts>here.ts))here={lat:S.pos.lat,lon:S.pos.lon,acc:S.pos.acc,ts:S.pos.ts};
+  if(!code||!here||Date.now()-here.ts>180000||here.acc>500)return null;
+  const o=load("t4uAsked",{}),now=Date.now();
+  return active().filter(a=>a.lat!=null&&now-a.seen>ASK.old&&now-(o[a.id]||0)>ASK.again).map(a=>({a,d:distM(here.lat,here.lon,a.lat,a.lon)})).filter(x=>x.d<=ASK.near).sort((x,y)=>x.d-y.d)[0]||null;
+}
+function drawAsk(){
+  const q=askDone?null:toAsk(),key=askDone?"done"+askDone.t:q?q.a.id+fmtD(q.d)+mins(Date.now()-q.a.seen):"";
+  if(key===askKey)return;askKey=key;
+  for(const id of["ask","ask2"]){
+    const box=$(id);box.hidden=!key;box.className="ask"+(q?" "+evCls(q.a.ev):"");
+    if(!key){box.replaceChildren();continue}
+    if(askDone){
+      const d=el("div","done",el("b","",askDone.t));if(askDone.undo){const u=el("button","","Atsaukt");u.dataset.ask="undo";d.append(u)}
+      box.replaceChildren(d);continue;
+    }
+    const a=q.a,row=el("div","row");
+    for(const[k,t,c]of[["yes",a.ev==="help"?"Jā, vēl vajag":"Jā, vēl ir","yes"],["no",a.ev==="help"?"Nē, vairs nevajag":"Nē, vairs nav",""],["dk","Nezinu","dk"]]){const b=el("button",c,t);b.dataset.ask=k;b.dataset.id=a.id;row.append(b)}
+    box.replaceChildren(el("div","h",icon(a.ev),el("div","",el("b","",a.ev==="help"?"Vai kolēģim vēl vajag palīdzību?":`${titleOf(a)}: vai joprojām tur?`),el("small","",[a.place,`${fmtD(q.d)} no tevis`,`ziņots pirms ${mins(Date.now()-a.seen)}`].filter(Boolean).join(" · ")))),row);
+  }
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-ask]");if(!b)return;const k=b.dataset.ask,a=shared.a.find(x=>x.id===b.dataset.id);
+  const done=(t,u)=>{askDone=t?{t,undo:u}:null;clearTimeout(drawAsk.tm);if(t)drawAsk.tm=setTimeout(()=>{askDone=null;drawAsk()},u?8000:4000)};
+  if(k==="undo"){if(undo){shared.a.push(undo);enqueue({op:"still",id:undo.id});undo=null}done("Atjaunots kartē.")}
+  else if(a&&k==="dk"){asked(a.id);done("")}
+  else if(a){answer(a,k==="yes");done(k==="yes"?"Paldies! Kolēģi to redzēs.":"Paldies! Noņemts no kartes.",k==="no")}
+  drawAsk();drawShared();
+});
+/* ---------- Waze's own map, shown untouched on its own tab; it loads only when the tab is opened ---------- */
+let wazeAt=0;
+function showTab(waze){
+  $("tabOur").setAttribute("aria-pressed",String(!waze));$("tabWaze").setAttribute("aria-pressed",String(waze));
+  $("ourPane").hidden=waze;$("wazePane").hidden=!waze;
+  if(!waze){smap?.invalidateSize();return}
+  const p=S.pos||here||{lat:46.12,lon:6.45},ll=`${p.lat.toFixed(4)},${p.lon.toFixed(4)}`;
+  $("wazeApp").href=`https://waze.com/ul?ll=${ll}`;
+  if(Date.now()-wazeAt<600000)return;wazeAt=Date.now();
+  const f=document.createElement("iframe");f.title="Waze karte";f.allow="geolocation";f.src=`https://embed.waze.com/iframe?zoom=12&lat=${p.lat.toFixed(4)}&lon=${p.lon.toFixed(4)}`;$("wazeBox").replaceChildren(f);
+}
+$("tabOur").addEventListener("click",()=>showTab(false));$("tabWaze").addEventListener("click",()=>showTab(true));
+/* ---------- test helper: an invented alert next to the phone ---------- */
+$("demo").addEventListener("click",()=>{
+  if(!code){openShared();return}
+  const p=S.src==="gps"&&S.pos||here;if(!p){set($("demoT"),"Vispirms nospied \"Mana atrašanās vieta\".");return}
+  enqueue({op:"add",demo:1,id:newId(),ev:"ice",title:"",place:"Izdomāts brīdinājums",descr:"",note:"Tests, īstenībā te nekā nav",dir:null,lat:p.lat+.0036,lon:p.lon,t:Date.now()-20*60000});
+  set($("demoT"),"Ielikts. Jautājums parādīsies lapas augšā.");setTimeout(()=>scrollTo({top:0,behavior:"smooth"}),900);
+});
 $("shItems").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const id=b.dataset.still||b.dataset.gone,a=shared.a.find(x=>x.id===id);if(!a)return;
-  if(b.dataset.still){a.seen=Date.now();enqueue({op:"still",id});undo=null;set($("shMsgT"),"Paldies, apstiprināts.");$("shUndo").hidden=true}
-  else{undo=a;shared.a=shared.a.filter(x=>x!==a);enqueue({op:"gone",id});set($("shMsgT"),"Noņemts no kartes visiem.");$("shUndo").hidden=false}
+  answer(a,!!b.dataset.still);
+  set($("shMsgT"),b.dataset.still?"Paldies, apstiprināts.":"Noņemts no kartes visiem.");$("shUndo").hidden=!!b.dataset.still;
   $("shMsg").hidden=false;$("shMsg").scrollIntoView({block:"nearest"});clearTimeout(drawShared.tm);drawShared.tm=setTimeout(()=>{$("shMsg").hidden=true},8000);drawShared();
 });
 /* a link that ends in #kods=XXXX-XXXX switches the shared map on with one tap */

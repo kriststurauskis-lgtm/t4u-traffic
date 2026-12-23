@@ -1,6 +1,6 @@
 {
- "name": "T4U TRAFFIC",
- "short_name": "T4U TRAFFIC",
+ "name": "T4U TESTS",
+ "short_name": "T4U TESTS",
  "description": "Ceļu brīdinājumi Transfer4yo šoferiem",
  "start_url": "./",
  "scope": "./",
