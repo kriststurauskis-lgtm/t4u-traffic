@@ -5,8 +5,8 @@
 
 const ORIGIN = "https://transfer4yo-traffic.github.io";
 const HOUR = 3600000;
-// Police checks are deliberately not accepted: they go to WhatsApp only.
-const LIFE = { help: 4, closed: 12, accident: 4, chains: 4, ice: 4, rock: 4, snow: 4, jam: 4, works: 4, other: 4 };
+// Police checks are accepted only in France: Swiss law (art. 98a LCR) bans warning a group about them.
+const LIFE = { help: 4, closed: 12, accident: 4, chains: 4, ice: 4, rock: 4, snow: 4, jam: 4, works: 4, police: 2, other: 4 };
 const NO_MERGE = ["help", "other"];
 
 const clip = (v, n) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : "");
@@ -51,6 +51,7 @@ async function add(env, b, now) {
   if (!life || !isId(b.id)) return reply(400, { error: "bad" });
   const lat = num(b.lat, 35, 60), lon = num(b.lon, -10, 20), hasPos = lat !== null && lon !== null;
   const place = clip(b.place, 160), note = clip(b.note, 300), dir = ["up", "down", "both"].includes(b.dir) ? b.dir : null;
+  if (b.ev === "police" && (b.cc !== "fr" || !hasPos)) return reply(400, { error: "bad" });
   if (!hasPos && !place) return reply(400, { error: "bad" });
   // an alert written without internet arrives later: keep the time when it was really reported
   const t = Math.min(now, Math.max(now - 6 * HOUR, num(b.t, 0, 1e14) ?? now));
