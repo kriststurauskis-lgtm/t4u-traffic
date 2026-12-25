@@ -217,7 +217,7 @@ header h1 span{color:#fff}
   <textarea id="note" maxlength="300" rows="3" placeholder="Piem., viena josla slēgta, rinda 20 min"></textarea>
 
   <div id="prevBox" hidden><h2>Tāda būs ziņa</h2><div class="preview" id="preview"></div></div>
-  <p class="ver">versija 21 · vietu dati: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, GeoNames</p>
+  <p class="ver">versija 22 · vietu dati: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, GeoNames</p>
 </main>
 
 <div class="sheet" id="txtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="txtT"><div class="box">
@@ -250,7 +250,7 @@ header h1 span{color:#fff}
     <div class="shmsg" id="shMsg" role="status" hidden><span id="shMsgT"></span><button id="shUndo">Atsaukt</button></div>
     <p class="shinfo" id="shInfo" role="status"></p>
     <div id="shItems"></div>
-    <p class="shinfo" id="shPriv" hidden>Kartē nonāk notikums, vieta un komentārs, bet ne tavs vārds. Brīdinājums pazūd pēc 4 stundām, slēgts ceļš pēc 12, policija pēc 2. Policiju karte rāda tikai Francijā, Šveicē to aizliedz likums.</p>
+    <p class="shinfo" id="shPriv" hidden>Kartē nonāk notikums, vieta un komentārs, bet ne tavs vārds. Brīdinājums pazūd pēc 4 stundām, slēgts ceļš pēc 12, policija pēc 2. Kartē ir tikai policija Francijā, jo Šveicē par to brīdināt aizliedz likums.</p>
   </div>
 </div>
 
@@ -412,7 +412,7 @@ async function describePlace(){
     if(!same())return;
     const a=j.address||{},ref=j.namedetails?.ref||"",town=a.village||a.town||a.city||a.hamlet||a.suburb||a.municipality||"";
     S.place=[[...new Set([ref,a.road].filter(Boolean))].join(" "),town,a.postcode,town?"":(a.county||a.state)].filter(Boolean).join(", ")||j.display_name||"";
-    S.cc=a.country_code||"";if(S.src==="gps"&&S.cc)put("t4uLand",S.cc);
+    S.cc=a.country_code||"";
     S.roadRef=ref;S.short=[ref||a.road,town].filter(Boolean).join(", ");draw();
   }catch(e){}
   if(!same())return;
@@ -462,7 +462,7 @@ function drawLast(){
   set($("lastTxt"),[last.name,last.where].filter(Boolean).join(", "));
   set($("lastClearT"),DONE[last.ev]);
 }
-/* Swiss law (art. 98a LCR) bans warning a group about police checks, so on the map they exist only in France */
+/* Swiss law (art. 98a LCR) bans warning a group about police checks, so only checks in France can be put on the map */
 const policeOk=()=>!!S.pos&&S.cc==="fr";
 function send(){
   const txt=buildText();
@@ -520,7 +520,7 @@ async function refresh(){
   }catch(e){if(e.status===401)dropCode()}
   finally{refreshing=false;drawShared();drawLast()}
 }
-const active=()=>shared.a.filter(a=>a.expires>Date.now()&&NAMES[a.ev]&&(a.ev!=="police"||get("t4uLand")!=="ch"));
+const active=()=>shared.a.filter(a=>a.expires>Date.now()&&NAMES[a.ev]);
 const far=a=>S.pos&&a.lat!=null?distM(S.pos.lat,S.pos.lon,a.lat,a.lon):null;
 const titleOf=a=>a.ev==="other"&&a.title?a.title:NAMES[a.ev];
 const evBtn=ev=>document.querySelector(`.ev[data-ev=${ev}]`),evCls=ev=>["red","org","amb","blu","tea"].find(c=>evBtn(ev).classList.contains(c));
