@@ -159,6 +159,10 @@ header h1 span{color:#fff}
 .t4upin{color:var(--red);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 .leaflet-container{font:inherit}.leaflet-container .leaflet-control-attribution{font-size:11px}
 .msheet:focus,.sheet:focus{outline:0}
+#offBox h3{font-size:19px;margin:18px 0 2px}#offBox>p{font-size:15px;color:var(--mute);margin:0 0 10px}
+#offAll{width:100%;min-height:48px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-weight:700}
+.mk.off{width:30px;height:30px;background:#fff;color:var(--c);border:2px solid var(--c);border-radius:9px}.mk.off svg{width:18px;height:18px}
+.al.off i{background:none;color:var(--c);border:2px solid var(--c)}
 .mebtn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#1a73e8;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 .trbtn{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:#0b3536;font:700 15px/1 "Source Sans 3",system-ui,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 .trbtn::before{content:"";width:12px;height:12px;border-radius:50%;background:#b8c2c1}.trbtn[aria-pressed=true]{background:#0b3536;color:#fdf1c4}.trbtn[aria-pressed=true]::before{background:linear-gradient(90deg,#2ae57b 34%,#ffc105 34% 67%,#fb2d09 67%)}
@@ -218,7 +222,7 @@ header h1 span{color:#fff}
   <textarea id="note" maxlength="300" rows="3" placeholder="Piem., viena josla slēgta, rinda 20 min"></textarea>
 
   <div id="prevBox" hidden><h2>Tāda būs ziņa</h2><div class="preview" id="preview"></div></div>
-  <p class="ver">versija 23 · vietu dati: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, GeoNames</p>
+  <p class="ver">versija 24 · vietu dati: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, GeoNames</p>
 </main>
 
 <div class="sheet" id="txtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="txtT"><div class="box">
@@ -251,6 +255,7 @@ header h1 span{color:#fff}
     <div class="shmsg" id="shMsg" role="status" hidden><span id="shMsgT"></span><button id="shUndo">Atsaukt</button></div>
     <p class="shinfo" id="shInfo" role="status"></p>
     <div id="shItems"></div>
+    <section id="offBox" hidden><h3>Oficiālās ceļu ziņas</h3><p id="offInfo"></p><div id="offItems"></div><button id="offAll" type="button"></button></section>
     <p class="shinfo" id="shPriv" hidden>Kartē nonāk notikums, vieta un komentārs, bet ne tavs vārds. Brīdinājums pazūd pēc 4 stundām, slēgts ceļš pēc 12, policija pēc 2. Kartē ir tikai policija Francijā, jo Šveicē par to brīdināt aizliedz likums.</p>
   </div>
 </div>
@@ -486,7 +491,7 @@ const API="https://karte.t4u-traffic.workers.dev/";
 const load=(k,d)=>{try{return JSON.parse(get(k))??d}catch(e){return d}};
 const newId=()=>crypto.randomUUID?.()??"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
 const cleanCode=t=>t.toUpperCase().replace(/[^A-Z0-9]/g,"");
-var code=get("t4uCode")||"",shared=load("t4uShared",{at:0,a:[]}),queue=load("t4uQueue",[]),undo=null,smap=null,layer=null,onId="",fitted=false,flushing=null,me=null,meErr="",meLayer=null,meWatch=null,meDrawn=null,follow=true;
+var code=get("t4uCode")||"",shared=load("t4uShared",{at:0,a:[],o:null}),queue=load("t4uQueue",[]),undo=null,smap=null,layer=null,onId="",fitted=false,flushing=null,me=null,meErr="",meLayer=null,meWatch=null,meDrawn=null,follow=true;
 async function api(op){
   const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({code,...op}),keepalive:true});
   if(!r.ok){const e=new Error("api "+r.status);e.status=r.status;throw e}
@@ -517,7 +522,7 @@ async function refresh(){
   try{
     await flush();if(!code)return;
     const r=await api({op:"list"}),gone=new Set(queue.filter(q=>q.op==="gone").map(q=>q.id));
-    shared={at:Date.now(),a:r.alerts.filter(a=>!gone.has(a.id))};traffic=r.traffic||"";if(!$("shSheet").hidden)drawTraffic();put("t4uShared",JSON.stringify(shared));
+    shared={at:Date.now(),a:r.alerts.filter(a=>!gone.has(a.id)),o:r.official||null};traffic=r.traffic||"";if(!$("shSheet").hidden)drawTraffic();put("t4uShared",JSON.stringify(shared));
   }catch(e){if(e.status===401)dropCode()}
   finally{refreshing=false;drawShared();drawLast()}
 }
@@ -536,9 +541,30 @@ function drawShared(){
   set($("shS"),!code?"Ievadi šoferu kodu, lai redzētu citu brīdinājumus":sos?[sos.place,`pirms ${mins(Date.now()-sos.seen)}`].filter(Boolean).join(" · "):near?`Tuvākais: ${titleOf(near)}, ${fmtD(far(near))}`:A.length?`Jaunākais: ${titleOf(A[0])}${A[0].place?", "+A[0].place:""}`:shared.at?"Aktīvu brīdinājumu nav":"Ielādē…");
   if(!$("shSheet").hidden)drawSheet(A);
 }
+/* ---------- official events from the French road service: shown apart from the drivers' own alerts ---------- */
+const OFF={jam:["Sastrēgums","jam"],accident:["Avārija","accident"],closed:["Ceļš slēgts","closed"],exits:["Slēgtas nobrauktuves","closed"],limit:["Satiksmes ierobežojums","works"],obstacle:["Šķērslis uz ceļa","rock"],works:["Ceļa darbi","works"],weather:["Laikapstākļi uz ceļa","snow"],pass:["Kalnu pāreja slēgta","closed"],info:["Ceļu ziņa","other"]};
+let offOn="",offMore=false;
+function official(){
+  if(!code||!shared.o||Date.now()-shared.o.at>216e5)return[];
+  const rank=Object.keys(OFF);
+  return shared.o.a.filter(o=>OFF[o.ev]).sort((x,y)=>(far(x)??1e9)-(far(y)??1e9)||rank.indexOf(x.ev)-rank.indexOf(y.ev)||y.t-x.t);
+}
+function drawOfficial(O){
+  $("offBox").hidden=!O.length;if(!O.length)return;
+  set($("offInfo"),`Avots: Bison Futé, Francija. Stāvoklis plkst. ${new Date(shared.o.at).toLocaleTimeString("lv",{hour:"2-digit",minute:"2-digit"})}, atjaunojas reizi stundā.`);
+  $("offItems").replaceChildren(...(offMore?O:O.slice(0,5)).map(o=>{
+    const d=far(o),ev=OFF[o.ev][1],c=el("article","al off "+evCls(ev)+(o.id===offOn?" on":""));c.id="off-"+o.id;
+    c.append(el("div","h",icon(ev),el("div","",el("b","",OFF[o.ev][0]),[o.road,o.town].filter(Boolean).join(", "))));
+    const w=o.way.match(/^De (.+) vers (.+)$/),ago=Date.now()-o.t;
+    c.append(el("small","",[d!=null?`${fmtD(d)} no tevis`:"",w?`${w[1]} → ${w[2]}`:"",o.queue?`rinda ${fmtD(o.queue)}`:"",`ziņots pirms ${ago<1728e5?mins(ago):(n=>n+(n%10===1&&n%100!==11?" dienas":" dienām"))(Math.floor(ago/864e5))}`].filter(Boolean).join(" · ")));
+    if(o.text){const p=el("p","",o.text);p.lang="fr";c.append(p)}
+    return c}));
+  $("offAll").hidden=O.length<=5;set($("offAll"),offMore?"Rādīt mazāk":`Rādīt visas (${O.length})`);
+}
+$("offAll").addEventListener("click",()=>{offMore=!offMore;drawSheet(active())});
 function drawSheet(A){
   $("shCode").hidden=!!code;$("shMap").hidden=$("shPriv").hidden=$("shInfo").hidden=!code;
-  if(!code){$("shItems").replaceChildren();return}
+  if(!code){$("shItems").replaceChildren();$("offBox").hidden=true;return}
   const old=Date.now()-shared.at>150000;
   set($("shInfo"),!shared.at?(navigator.onLine?"Ielādē…":"Nav interneta."):(A.length?"":"Aktīvu brīdinājumu nav. ")+(old?`Rāda stāvokli pirms ${mins(Date.now()-shared.at)}, jo nav savienojuma.`:A.length?"Tuvākie augšā. Atjaunojas pats katru minūti.":"Atjaunojas pats katru minūti.")+(meErr?" "+meErr:""));
   const L=[...A].sort((x,y)=>(y.ev==="help")-(x.ev==="help")||(far(x)??1e9)-(far(y)??1e9)||y.seen-x.seen);
@@ -551,8 +577,13 @@ function drawSheet(A){
     const row=el("div","row"),still=el("button","","Joprojām tur"),gone=el("button","","Vairs nav");still.dataset.still=gone.dataset.gone=a.id;row.append(still,gone);
     if(a.lat!=null){const m=el("a","","Google Maps");m.href=`https://maps.google.com/?q=${a.lat.toFixed(5)},${a.lon.toFixed(5)}`;m.target="_blank";m.rel="noopener";row.append(m)}
     c.append(row);return c}));
+  const O=official();drawOfficial(O);
   if(!smap)return;
   layer.clearLayers();const pts=[];
+  for(const o of O){
+    const m=el("div","mk off "+evCls(OFF[o.ev][1]));m.innerHTML=icon(OFF[o.ev][1]).innerHTML;
+    L_.marker([o.lat,o.lon],{zIndexOffset:-500,title:OFF[o.ev][0],alt:OFF[o.ev][0],icon:L_.divIcon({className:"",html:m,iconSize:[30,30],iconAnchor:[15,15]})}).addTo(layer).on("click",()=>{offOn=o.id;offMore=true;drawSheet(active());$("off-"+o.id)?.scrollIntoView({behavior:"smooth",block:"nearest"})});
+  }
   for(const a of L)if(a.lat!=null){
     pts.push([a.lat,a.lon]);
     const m=el("div","mk "+evCls(a.ev));m.innerHTML=icon(a.ev).innerHTML;
@@ -589,7 +620,7 @@ function meButton(){
   c.addTo(smap);
 }
 async function openShared(){
-  openSheet("shSheet",code?"":"shCodeI");fitted=false;follow=true;onId="";if(code)watchMe();drawShared();refresh();
+  openSheet("shSheet",code?"":"shCodeI");fitted=false;follow=true;onId=offOn="";offMore=false;if(code)watchMe();drawShared();refresh();
   if(!code)return;
   try{await loadLeaflet()}catch(e){return}
   L_=window.L;
@@ -603,7 +634,7 @@ async function openShared(){
 $("shCode").addEventListener("submit",async e=>{
   e.preventDefault();const c=cleanCode($("shCodeI").value);if(!c)return;
   set($("shErr"),"Pārbauda…");code=c;
-  try{const r=await api({op:"list"});traffic=r.traffic||"";put("t4uCode",c);shared={at:Date.now(),a:r.alerts};put("t4uShared",JSON.stringify(shared));set($("shErr"),"");$("shCodeI").value="";openShared()}
+  try{const r=await api({op:"list"});traffic=r.traffic||"";put("t4uCode",c);shared={at:Date.now(),a:r.alerts,o:r.official||null};put("t4uShared",JSON.stringify(shared));set($("shErr"),"");$("shCodeI").value="";openShared()}
   catch(x){code="";set($("shErr"),x.status===401?"Kods nav pareizs. Pārbaudi un ievadi vēlreiz.":x.status===429?"Par daudz mēģinājumu. Pamēģini pēc minūtes.":"Neizdevās savienoties. Pārbaudi internetu.")}
 });
 $("shItems").addEventListener("click",e=>{
