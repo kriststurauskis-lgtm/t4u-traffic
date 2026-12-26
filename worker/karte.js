@@ -38,9 +38,11 @@ async function trafficTile(request, env, url) {
   if (z < 5 || z > 17 || lon(x + 1) < 4 || lon(x) > 9.5 || lat(y) < 43.5 || lat(y + 1) > 47.8) return new Response(null, { status: 204 });
   if (env.TILES && !(await env.TILES.limit({ key: request.headers.get("CF-Connecting-IP") ?? "" })).success) return new Response(null, { status: 429 });
   const style = url.searchParams.get("s") === "dark" ? "dark" : "light";
-  const r = await fetch("https://api.tomtom.com/maps/orbis/traffic/flow/raster/tile/" + z + "/" + x + "/" + y + "?apiVersion=2&tileSize=512&style=" + style, { headers: { "TomTom-Api-Key": env.TOMTOM_KEY } });
+  const r = await fetch("https://api.tomtom.com/maps/orbis/traffic/flow/raster/tile/" + z + "/" + x + "/" + y + "?apiVersion=2&tileSize=512&style=" + style, { headers: { "TomTom-Api-Key": env.TOMTOM_KEY.trim() } });
   if (!r.ok) {
-    console.error(JSON.stringify({ tomtom: r.status, error: (await r.text()).slice(0, 200) }));
+    // never log the key itself, only what it looks like
+    const key = env.TOMTOM_KEY.trim();
+    console.error(JSON.stringify({ tomtom: r.status, error: (await r.text()).slice(0, 200), keyLength: key.length, keyIsUuid: /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(key), keyIsPlain: /^[A-Za-z0-9]+$/.test(key) }));
     return new Response(null, { status: 502 });
   }
   return new Response(r.body, { headers: { "Content-Type": r.headers.get("Content-Type") ?? "image/png", "Cache-Control": "public, max-age=180" } });
