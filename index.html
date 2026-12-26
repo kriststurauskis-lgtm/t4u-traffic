@@ -159,6 +159,7 @@ header h1 span{color:#fff}
 .t4upin{color:var(--red);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 .leaflet-container{font:inherit}.leaflet-container .leaflet-control-attribution{font-size:11px}
 .msheet:focus,.sheet:focus{outline:0}
+.mebtn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#1a73e8;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 .trbtn{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:#0b3536;font:700 15px/1 "Source Sans 3",system-ui,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 .trbtn::before{content:"";width:12px;height:12px;border-radius:50%;background:#b8c2c1}.trbtn[aria-pressed=true]{background:#0b3536;color:#fdf1c4}.trbtn[aria-pressed=true]::before{background:linear-gradient(90deg,#2ae57b 34%,#ffc105 34% 67%,#fb2d09 67%)}
 .darkmap:not(.gl) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.88)}
@@ -217,7 +218,7 @@ header h1 span{color:#fff}
   <textarea id="note" maxlength="300" rows="3" placeholder="Piem., viena josla slēgta, rinda 20 min"></textarea>
 
   <div id="prevBox" hidden><h2>Tāda būs ziņa</h2><div class="preview" id="preview"></div></div>
-  <p class="ver">versija 22 · vietu dati: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, GeoNames</p>
+  <p class="ver">versija 23 · vietu dati: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, GeoNames</p>
 </main>
 
 <div class="sheet" id="txtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="txtT"><div class="box">
@@ -485,7 +486,7 @@ const API="https://karte.t4u-traffic.workers.dev/";
 const load=(k,d)=>{try{return JSON.parse(get(k))??d}catch(e){return d}};
 const newId=()=>crypto.randomUUID?.()??"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
 const cleanCode=t=>t.toUpperCase().replace(/[^A-Z0-9]/g,"");
-var code=get("t4uCode")||"",shared=load("t4uShared",{at:0,a:[]}),queue=load("t4uQueue",[]),undo=null,smap=null,layer=null,onId="",fitted=false,flushing=null;
+var code=get("t4uCode")||"",shared=load("t4uShared",{at:0,a:[]}),queue=load("t4uQueue",[]),undo=null,smap=null,layer=null,onId="",fitted=false,flushing=null,me=null,meErr="",meLayer=null,meWatch=null,meDrawn=null,follow=true;
 async function api(op){
   const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({code,...op}),keepalive:true});
   if(!r.ok){const e=new Error("api "+r.status);e.status=r.status;throw e}
@@ -521,7 +522,9 @@ async function refresh(){
   finally{refreshing=false;drawShared();drawLast()}
 }
 const active=()=>shared.a.filter(a=>a.expires>Date.now()&&NAMES[a.ev]);
-const far=a=>S.pos&&a.lat!=null?distM(S.pos.lat,S.pos.lon,a.lat,a.lon):null;
+/* distances are from the live position while it is fresh, otherwise from the place chosen for the report */
+const live=()=>me&&Date.now()-me.ts<600000?me:null;
+const far=a=>{const p=live()||S.pos;return p&&a.lat!=null?distM(p.lat,p.lon,a.lat,a.lon):null};
 const titleOf=a=>a.ev==="other"&&a.title?a.title:NAMES[a.ev];
 const evBtn=ev=>document.querySelector(`.ev[data-ev=${ev}]`),evCls=ev=>["red","org","amb","blu","tea"].find(c=>evBtn(ev).classList.contains(c));
 function el(tag,cls,...kids){const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids.filter(k=>k!=null&&k!==""));return e}
@@ -537,12 +540,12 @@ function drawSheet(A){
   $("shCode").hidden=!!code;$("shMap").hidden=$("shPriv").hidden=$("shInfo").hidden=!code;
   if(!code){$("shItems").replaceChildren();return}
   const old=Date.now()-shared.at>150000;
-  set($("shInfo"),!shared.at?(navigator.onLine?"Ielādē…":"Nav interneta."):(A.length?"":"Aktīvu brīdinājumu nav. ")+(old?`Rāda stāvokli pirms ${mins(Date.now()-shared.at)}, jo nav savienojuma.`:A.length?"Tuvākie augšā. Atjaunojas pats katru minūti.":"Atjaunojas pats katru minūti."));
+  set($("shInfo"),!shared.at?(navigator.onLine?"Ielādē…":"Nav interneta."):(A.length?"":"Aktīvu brīdinājumu nav. ")+(old?`Rāda stāvokli pirms ${mins(Date.now()-shared.at)}, jo nav savienojuma.`:A.length?"Tuvākie augšā. Atjaunojas pats katru minūti.":"Atjaunojas pats katru minūti.")+(meErr?" "+meErr:""));
   const L=[...A].sort((x,y)=>(y.ev==="help")-(x.ev==="help")||(far(x)??1e9)-(far(y)??1e9)||y.seen-x.seen);
   $("shItems").replaceChildren(...L.map(a=>{
     const d=far(a),c=el("article","al "+evCls(a.ev)+(a.id===onId?" on":""));c.id="al-"+a.id;
     c.append(el("div","h",icon(a.ev),el("div","",el("b","",titleOf(a)),a.place)),
-      el("small","",[d!=null?`${fmtD(d)} no ${S.src==="map"?"piespraudes":"tevis"}`:"",a.descr,DIRTXT[a.dir]].filter(Boolean).join(" · ")));
+      el("small","",[d!=null?`${fmtD(d)} no ${!live()&&S.src==="map"?"piespraudes":"tevis"}`:"",a.descr,DIRTXT[a.dir]].filter(Boolean).join(" · ")));
     if(a.note)c.append(el("p","",`💬 ${a.note}`));
     c.append(el("small","",`Ziņots pirms ${mins(Date.now()-a.created)}`+(a.seen-a.created>60000?`, apstiprināts pirms ${mins(Date.now()-a.seen)}`:"")));
     const row=el("div","row"),still=el("button","","Joprojām tur"),gone=el("button","","Vairs nav");still.dataset.still=gone.dataset.gone=a.id;row.append(still,gone);
@@ -555,19 +558,47 @@ function drawSheet(A){
     const m=el("div","mk "+evCls(a.ev));m.innerHTML=icon(a.ev).innerHTML;
     L_.marker([a.lat,a.lon],{zIndexOffset:a.ev==="help"?1000:0,title:titleOf(a),alt:titleOf(a),icon:L_.divIcon({className:"",html:m,iconSize:[36,36],iconAnchor:[18,18]})}).addTo(layer).on("click",()=>{onId=a.id;drawSheet(active());$("al-"+a.id)?.scrollIntoView({behavior:"smooth",block:"nearest"})});
   }
-  if(S.pos&&S.src==="gps"){pts.push([S.pos.lat,S.pos.lon]);L_.circleMarker([S.pos.lat,S.pos.lon],{radius:8,color:"#fff",weight:3,fillColor:"#2a74b8",fillOpacity:1}).addTo(layer)}
-  if(!fitted&&shared.at){fitted=true;if(pts.length)smap.fitBounds(pts,{paddingTopLeft:[60,76],paddingBottomRight:[34,44],maxZoom:12})}
+  if(!fitted&&shared.at&&!(live()&&follow)){fitted=true;if(pts.length)smap.fitBounds(pts,{paddingTopLeft:[60,76],paddingBottomRight:[34,44],maxZoom:12})}
 }
 let L_=null;
+/* the driver's own place on the shared map: watched only while the map is open, never sent anywhere */
+function drawMe(){
+  const p=live();if(!smap||!meLayer)return;meLayer.clearLayers();if(!p)return;
+  if(p.acc>40)L_.circle([p.lat,p.lon],{radius:p.acc,stroke:false,fillColor:"#1a73e8",fillOpacity:.14,interactive:false}).addTo(meLayer);
+  L_.circleMarker([p.lat,p.lon],{radius:9,color:"#fff",weight:3,fillColor:"#1a73e8",fillOpacity:1,interactive:false}).addTo(meLayer);
+  if(follow){smap.setView([p.lat,p.lon],fitted==="me"?smap.getZoom():11,{animate:fitted==="me"});fitted="me"}
+}
+function watchMe(){
+  if(S.src==="gps"&&S.pos&&(!me||S.pos.ts>me.ts))me={lat:S.pos.lat,lon:S.pos.lon,acc:S.pos.acc,ts:S.pos.ts};
+  if(meWatch!=null||!("geolocation" in navigator))return;
+  meWatch=navigator.geolocation.watchPosition(p=>{
+    me={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,ts:Date.now()};meErr="";put("t4uLoc","1");drawMe();
+    if(!meDrawn||distM(meDrawn.lat,meDrawn.lon,me.lat,me.lon)>500){meDrawn=me;drawShared()}
+  },e=>{
+    if(e.code!==1&&live())return;
+    meErr=e.code===1?"Tavu vietu nerāda, jo telefonā tā nav atļauta.":"Tavu vietu vēl nevar noteikt.";
+    if(e.code===1)stopMe();drawShared();
+  },{enableHighAccuracy:true,maximumAge:10000,timeout:20000});
+}
+function stopMe(){if(meWatch!=null)navigator.geolocation.clearWatch(meWatch);meWatch=null;meDrawn=null}
+function meButton(){
+  const c=L_.control({position:"topleft"});
+  c.onAdd=()=>{const b=document.createElement("button");b.type="button";b.className="mebtn";b.setAttribute("aria-label","Rādīt manu vietu");b.innerHTML=$("optGps").querySelector("svg").outerHTML;
+    L_.DomEvent.disableClickPropagation(b);
+    b.addEventListener("click",()=>{follow=true;watchMe();if(live()){fitted="me";smap.setView([me.lat,me.lon],Math.max(smap.getZoom(),13));drawMe()}});return b};
+  c.addTo(smap);
+}
 async function openShared(){
-  openSheet("shSheet",code?"":"shCodeI");fitted=false;onId="";drawShared();refresh();
+  openSheet("shSheet",code?"":"shCodeI");fitted=false;follow=true;onId="";if(code)watchMe();drawShared();refresh();
   if(!code)return;
   try{await loadLeaflet()}catch(e){return}
   L_=window.L;
   if(!smap){
-    smap=L_.map("shMap",{maxZoom:18}).setView([46.05,6.6],8);baseMap(smap);trafficButton();layer=L_.layerGroup().addTo(smap);
+    smap=L_.map("shMap",{maxZoom:18}).setView([46.05,6.6],8);baseMap(smap);meButton();trafficButton();meLayer=L_.layerGroup().addTo(smap);layer=L_.layerGroup().addTo(smap);
+    /* once the driver moves the map himself, it stays where he put it */
+    smap.getContainer().addEventListener("pointerdown",e=>{if(!e.target.closest(".mebtn"))follow=false});
   }
-  smap.invalidateSize();drawTraffic();drawShared();
+  smap.invalidateSize();drawTraffic();drawShared();drawMe();
 }
 $("shCode").addEventListener("submit",async e=>{
   e.preventDefault();const c=cleanCode($("shCodeI").value);if(!c)return;
@@ -590,7 +621,7 @@ addEventListener("online",refresh);
 /* ---------- windows ---------- */
 let back=null;
 function openSheet(id,focus){back=document.activeElement;const w=$(id);w.hidden=false;w.tabIndex=-1;document.body.style.overflow="hidden";(focus?$(focus):w).focus()}
-function closeSheets(){$("txtSheet").hidden=$("mapSheet").hidden=$("shSheet").hidden=true;document.body.style.overflow="";back?.focus?.()}
+function closeSheets(){stopMe();$("txtSheet").hidden=$("mapSheet").hidden=$("shSheet").hidden=true;document.body.style.overflow="";back?.focus?.()}
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!($("txtSheet").hidden&&$("mapSheet").hidden&&$("shSheet").hidden))closeSheets()});
 $("txtSheet").addEventListener("click",e=>{if(e.target===e.currentTarget)closeSheets()});
 
